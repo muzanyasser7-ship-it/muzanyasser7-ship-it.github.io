@@ -1,7 +1,7 @@
 /* Service worker: app shell cache so the site reopens offline after first
    load. Slide images are cached (decoded) by the page itself in
    'hema-sheets-offline-v1' — not duplicated here. */
-var SHELL_CACHE = 'hema-shell-5c346c2cad87';
+var SHELL_CACHE = 'hema-shell-a10b385aa24e';
 var SHELL = ['./', 'index.html'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(SHELL_CACHE).then(function (c) { return c.addAll(SHELL); })
