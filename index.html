@@ -1390,7 +1390,13 @@ function ensurePlanLectures(){
 function planLecturesHTML(){
   ensurePlanLectures();
   var me=mePlayer();
-  var html='<h3>🎬 خطة المحاضرات — الاثنين والثلاثاء</h3>'+
+  var html='<style>#lecPlayer iframe{position:absolute;inset:0;width:100%!important;height:100%!important;border:0;display:block}'+
+    '.lec-thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;margin:0 0 10px;border-radius:14px;overflow:hidden;background:#111;cursor:pointer}'+
+    '.lec-thumb img{width:100%;height:100%;object-fit:cover;display:block}'+
+    '.lec-thumb .lec-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}'+
+    '.lec-thumb .lec-play i{width:62px;height:62px;border-radius:50%;background:rgba(190,30,45,.92);color:#fff;font-style:normal;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.45)}'+
+    '.lec-thumb .lec-dur{position:absolute;bottom:8px;inset-inline-end:8px;background:rgba(0,0,0,.78);color:#fff;border-radius:7px;padding:2px 8px;font-size:13px;font-weight:700}</style>'+
+    '<h3>🎬 خطة المحاضرات — الاثنين والثلاثاء</h3>'+
     '<p class="rules">دكتور أحمد عدلان أساساً عشان الفهم بالسوداني وبسرعة، وNinja Nerd للفجوات البما غطاها عدلان بس وبالإنجليزي زي الامتحان. الفيديو بيشتغل هنا جوا الموقع، وتقدم كل واحد فيكم بيظهر للتاني. المحاضرة المخلصة بـ20 نقطة.</p>'+
     '<p class="rules"><b>الاثنين:</b> 12 محاضرة، حوالي 4 ساعات و40 دقيقة بالسرعة العادية وحوالي 3 ساعات بسرعة 1.5x. <b>الثلاثاء:</b> 20 محاضرة، لكن الطويلة منها بتشاهدوا فصولها المهمة بس زي ما مكتوب تحتها، فالزمن الفعلي حوالي 5 ساعات ونص، و«لو في زمن» بتتأجل لو تعبتوا.</p>';
   chal.players.forEach(function(p){
@@ -1412,6 +1418,9 @@ function planLecturesHTML(){
       html+='<div class="daily-q"><p class="qt" dir="ltr" style="text-align:left;font-weight:700;margin:0 0 4px">'+esc(p.title)+'</p>'+
         '<p class="rules" style="margin:0 0 6px">'+esc(p.source)+' · ⏱ <bdi dir="ltr">'+esc(p.dur)+'</bdi> · شيت '+esc(p.sheets)+' · '+esc(p.prio)+'</p>'+
         '<p style="margin:0 0 8px">'+esc(p.why)+(p.note?' <b>'+esc(p.note)+'</b>':'')+'</p>'+
+        '<button type="button" class="lec-thumb" data-lecplay="'+p.id+'" aria-label="'+g('شغّلي','شغّل')+' '+esc(p.title)+'">'+
+        '<img src="https://i.ytimg.com/vi/'+p.vid+'/hqdefault.jpg" alt="" loading="lazy">'+
+        '<span class="lec-play"><i>▶</i></span><span class="lec-dur" dir="ltr">'+esc(p.dur)+'</span></button>'+
         '<div class="lanes" style="margin-bottom:10px">'+
         chal.players.map(function(pl){
           var pr=pl.lecProg[p.id],pct=lecIsDone(pl,l)?100:Math.round((pr&&pr.pct)||0);
@@ -2690,12 +2699,13 @@ function openLecture(id){
   var box=el('lecPlayer');if(!box)return;
   box.innerHTML='<p class="rules" style="font-weight:700;color:var(--ink)">بيشتغل هسي: '+esc(lec.title)+
     (start?' — مكمل من الدقيقة '+fmtTime(start):'')+'</p>'+
-    '<div style="position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;margin-bottom:14px">'+
+    '<div style="position:relative;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;background:#000;margin-bottom:14px">'+
     '<div id="ytFrame" style="position:absolute;inset:0"></div></div>';
   box.scrollIntoView({block:'center',behavior:'smooth'});
   function makePlayer(){
     if(ytTimer){clearInterval(ytTimer);ytTimer=null}
     ytPlayer=new YT.Player('ytFrame',{
+      width:'100%',height:'100%',
       host:'https://www.youtube-nocookie.com',
       videoId:lec.vid,
       playerVars:{start:start,rel:0,playsinline:1},
@@ -3117,10 +3127,14 @@ function linkSetMsg(m){
 function linkTouchSync(){link.lastSync=Date.now();linkSave();linkSetMsg(link.msg)}
 function linkEnsureClient(){
   if(link.client)return link.client;
-  link.client=HemaSync.createClient({
-    url:'wss://broker.emqx.io:8084/mqtt',topic:SYNC_TOPIC,keyB64:SYNC_KEY,deviceId:link.device,
+  /* عدة وسطاء عامين بالتوازي: لو شبكة تلفون حجبت منفذ وسيط، التاني يوصّل.
+     نفس الموضوع والمفتاح، والدمج تصاعدي فالتكرار ما بيضر. */
+  var urls=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt',
+            'wss://test.mosquitto.org:8081/mqtt'];
+  var clients=urls.map(function(u){return HemaSync.createClient({
+    url:u,topic:SYNC_TOPIC,keyB64:SYNC_KEY,deviceId:link.device,
     onStatus:function(st){
-      link.connected=(st==='connected');
+      link.connected=clients.some(function(c){return c.isConnected()});
       if(st==='connected')linkPublish();
       else linkSetMsg(link.msg);
     },
@@ -3139,13 +3153,26 @@ function linkEnsureClient(){
         linkSchedulePublish(); // نرجّع النسخة المدموجة عشان الطرفين يتطابقوا
       }
     }
-  });
+  })});
+  link.client={
+    connect:function(){clients.forEach(function(c){c.connect()})},
+    isConnected:function(){return clients.some(function(c){return c.isConnected()})},
+    publish:function(obj){
+      var live=clients.filter(function(c){return c.isConnected()});
+      if(!live.length)return Promise.reject(new Error('offline'));
+      return Promise.allSettled(live.map(function(c){return c.publish(obj)}))
+        .then(function(rs){
+          if(rs.some(function(r){return r.status==='fulfilled'}))return true;
+          throw new Error('publish failed');
+        });
+    }
+  };
   return link.client;
 }
 function linkSchedulePublish(){
   if(typeof link==='undefined'||!chal.started||link.suppress)return;
   clearTimeout(link.timer);
-  link.timer=setTimeout(function(){linkPublish()},3500);
+  link.timer=setTimeout(function(){linkPublish()},1500);
 }
 function linkPublish(){
   if(!chal.started)return Promise.resolve(false);
@@ -3171,7 +3198,7 @@ function linkInit(){
   linkEnsureClient().connect();
   setInterval(function(){
     if(document.visibilityState==='visible'&&chal.started)linkPublish();
-  },120000);
+  },60000);
   window.addEventListener('online',function(){linkSyncNow(false)});
   document.addEventListener('visibilitychange',function(){
     if(document.visibilityState==='visible')linkSyncNow(false);
