@@ -400,8 +400,8 @@ h1{font-size:1.25rem}
 
   <section class="screen" id="sec-lectures" aria-label="قسم محاضرات Ninja Nerd">
     <div class="card">
-      <h2>تحدي محاضرات Ninja Nerd</h2>
-      <p class="rules" style="margin:0">المرحلة التالتة بعد يومين الشيتات: المحاضرات كلها في يوم واحد، والفيديو بيشتغل هنا جوا الموقع.</p>
+      <h2>خطة المحاضرات — عدلان وNinja Nerd</h2>
+      <p class="rules" style="margin:0">الاثنين والثلاثاء قبل الامتحان: عدلان للفهم، وNinja Nerd للفجوات بس، والفيديو بيشتغل هنا جوا الموقع.</p>
     </div>
     <div class="card" id="lecBody"></div>
   </section>
@@ -1375,6 +1375,75 @@ function renderRevModule(host) {
     rr.lastAt = Date.now();
     saveChal(); renderRevision();
   });
+}
+
+</script>
+<script>
+/* خطة المحاضرات: عدلان للفهم + Ninja Nerd للفجوات */
+var LECTURE_PLAN=[{"id": "plan-nn-erythro", "title": "Hematology | Erythropoiesis: Red Blood Cell Formation", "vid": "kcnOXlr-9Ic", "dur": "29:51", "day": "mon", "source": "Ninja Nerd", "sheets": "1–2", "why": "أساس تكوين كريات الدم الحمراء والهيموغلوبين قبل ما تدخلوا الأنيميات.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-anemia1", "title": "Introduction To Anemia 1", "vid": "HNjfJPh8eHg", "dur": "23:44", "day": "mon", "source": "د. أحمد عدلان", "sheets": "2", "why": "مدخل الأنيميا وتصنيفها، بيخلي باقي محاضرات الأنيميا مترابطة.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-anemia2", "title": "Introduction To Anemia 2", "vid": "H97_WcZUI8E", "dur": "10:44", "day": "mon", "source": "د. أحمد عدلان", "sheets": "2", "why": "تكملة المدخل وطريقة التفكير في حالة أنيميا.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-iron", "title": "Iron Deficiency Anemia (IDA)", "vid": "Mc28NPViOJ8", "dur": "50:35", "day": "mon", "source": "د. أحمد عدلان", "sheets": "3", "why": "أهم أنيميا نقص، وأسبابها وعلاماتها وفحوصاتها بتتكرر في الكيسات.", "note": "أطول محاضرة عدلان؛ بسرعة 1.5x بتبقى حوالي 34 دقيقة.", "prio": "أساسية"}, {"id": "plan-ad-mega", "title": "Megaloblastic Anemia", "vid": "LVM8bwKp39s", "dur": "29:42", "day": "mon", "source": "د. أحمد عدلان", "sheets": "4", "why": "الفرق بين نقص B12 والفولات وليه النواة بتتأخر عن السيتوبلازم.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-g6pd", "title": "G6PD Deficiency Anemia", "vid": "D_Rp2FjdEHI", "dur": "13:53", "day": "mon", "source": "د. أحمد عدلان", "sheets": "5", "why": "تكسير الدم بعد محفزات، وبصمته في الفيلم والكيسة.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-hs", "title": "Hereditary Spherocytosis", "vid": "Obfx1GpbxUM", "dur": "12:24", "day": "mon", "source": "د. أحمد عدلان", "sheets": "5", "why": "الكريات الكروية وليه الطحال بيكسرها.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-pnh", "title": "Paroxysmal Nocturnal Haemoglobinuria", "vid": "dkhV0sqwKHE", "dur": "6:21", "day": "mon", "source": "د. أحمد عدلان", "sheets": "5", "why": "محاضرة قصيرة لموضوع بيتلخبط مع باقي التكسير.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-aiha", "title": "Autoimmune Hemolytic Anemia (AIHA)", "vid": "wBM_A7mlGRg", "dur": "16:55", "day": "mon", "source": "د. أحمد عدلان", "sheets": "5", "why": "التكسير المناعي وعلاقته باختبار Coombs.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-sickle", "title": "Sickle Cell Disease", "vid": "hklXgDpjadA", "dur": "25:46", "day": "mon", "source": "د. أحمد عدلان", "sheets": "6", "why": "الأزمات والمضاعفات، وموضوع أساسي في الكيسات.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-thal", "title": "Thalassemia", "vid": "LX7CpejXAvQ", "dur": "23:33", "day": "mon", "source": "د. أحمد عدلان", "sheets": "7", "why": "الفرق بين ألفا وبيتا ثلاسيميا وليه الأنيميا ميكروسيتيك.", "note": "", "prio": "أساسية"}, {"id": "plan-nn-leuko", "title": "Hematology | Leukopoiesis: White Blood Cell Formation", "vid": "nyKxu7Kkguo", "dur": "35:58", "day": "mon", "source": "Ninja Nerd", "sheets": "8–9", "why": "فجوة عدلان: تكوين الخلايا البيضاء ووظيفة كل نوع، وبالإنجليزي زي الامتحان.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-leuk-intro", "title": "Introduction To Leukemia's", "vid": "roL5muteDRc", "dur": "11:35", "day": "tue", "source": "د. أحمد عدلان", "sheets": "10", "why": "مدخل اللوكيميا قبل التفريق بين أنواعها الأربعة.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-all", "title": "Acute Lymphoblastic Leukemia (ALL)", "vid": "nstjOjBqr_4", "dur": "12:56", "day": "tue", "source": "د. أحمد عدلان", "sheets": "10", "why": "لوكيميا الأطفال الحادة وبصماتها.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-aml", "title": "Acute Myloid Leukemia (AML)", "vid": "yYDdUUeUU_Y", "dur": "11:12", "day": "tue", "source": "د. أحمد عدلان", "sheets": "10", "why": "Auer rods والفرق الحاسم من ALL.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-mpn", "title": "Myeloproliferative Disorders", "vid": "305ZVFKX41k", "dur": "18:25", "day": "tue", "source": "د. أحمد عدلان", "sheets": "11", "why": "PV وET وPMF في محاضرة واحدة قصيرة.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-cll", "title": "Chronic Lymphocytic Leukemia (CLL)", "vid": "SxtnSXBUcLM", "dur": "8:51", "day": "tue", "source": "د. أحمد عدلان", "sheets": "12", "why": "Smudge cells وصورة اللوكيميا المزمنة الليمفاوية.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-cml", "title": "Chronic Myloid Leukemia (CML)", "vid": "5AkSHp4Ci5E", "dur": "11:06", "day": "tue", "source": "د. أحمد عدلان", "sheets": "13", "why": "Philadelphia chromosome ومراحل المرض.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-hodgkin", "title": "Hodgkins Lymphoma", "vid": "RzRQF8T9G7Y", "dur": "19:20", "day": "tue", "source": "د. أحمد عدلان", "sheets": "14", "why": "Reed–Sternberg والفرق من Non-Hodgkin.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-nhl", "title": "Non-Hodgkin Lymphoma", "vid": "RllQ2tF70B0", "dur": "12:39", "day": "tue", "source": "د. أحمد عدلان", "sheets": "14", "why": "أنواع NHL والانتقالات الكروموسومية المشهورة.", "note": "", "prio": "أساسية"}, {"id": "plan-nn-plasma", "title": "Plasma Cell Disorders", "vid": "u2ACTdg0HsM", "dur": "1:19:59", "day": "tue", "source": "Ninja Nerd", "sheets": "19", "why": "فجوة عدلان: Multiple myeloma ومعايير CRAB.", "note": "ما تحضروها كلها: جزء Multiple Myeloma بس، وسرّعوا الباقي أو عدّوه.", "prio": "أساسية"}, {"id": "plan-nn-mds", "title": "Myelodysplastic Syndrome (MDS)", "vid": "HjyAGaUN_TY", "dur": "23:44", "day": "tue", "source": "Ninja Nerd", "sheets": "21", "why": "فجوة عدلان: نخاع بيصنع خلايا معيوبة وCytopenias.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-hem-intro", "title": "Introduction To Hemorrhagic Diseases", "vid": "5V5FRIGyP6Y", "dur": "27:28", "day": "tue", "source": "د. أحمد عدلان", "sheets": "15، 20", "why": "مدخل النزيف: صفائح ولا عوامل تجلط؟", "note": "", "prio": "أساسية"}, {"id": "plan-ad-purpura", "title": "Purpura", "vid": "vXNQzFfgurU", "dur": "20:34", "day": "tue", "source": "د. أحمد عدلان", "sheets": "20", "why": "أسباب الفرفرية والفرق بينها وبين نزيف التجلط.", "note": "", "prio": "لو في زمن"}, {"id": "plan-ad-hsp", "title": "Anaphlactoid Purpura (Henoch-Schonlein purpura)", "vid": "JgTRrLKS_DE", "dur": "14:35", "day": "tue", "source": "د. أحمد عدلان", "sheets": "20", "why": "IgA vasculitis بصورتها الكلاسيكية في الأطفال.", "note": "", "prio": "لو في زمن"}, {"id": "plan-ad-coag", "title": "Coagulation Disorders", "vid": "ZHJDBqasS0U", "dur": "12:18", "day": "tue", "source": "د. أحمد عدلان", "sheets": "15، 20", "why": "اضطرابات التجلط وPT وaPTT بمعناها.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-hema", "title": "Hemophilia A", "vid": "rv-HliTMCj0", "dur": "24:26", "day": "tue", "source": "د. أحمد عدلان", "sheets": "20", "why": "نقص Factor VIII ونزيف المفاصل.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-hembc", "title": "Hemophilia B & C", "vid": "QbNK8KEZH-k", "dur": "4:17", "day": "tue", "source": "د. أحمد عدلان", "sheets": "20", "why": "تكملة سريعة للهيموفيليا B وC.", "note": "", "prio": "لو في زمن"}, {"id": "plan-ad-vwd", "title": "Von Willebrand Disease (VWD)", "vid": "9lMbzSVaPQk", "dur": "12:55", "day": "tue", "source": "د. أحمد عدلان", "sheets": "20", "why": "أشهر اضطراب نزيف وراثي والفرق من الهيموفيليا.", "note": "", "prio": "أساسية"}, {"id": "plan-ad-dic", "title": "Disseminated Intravascular Coagulation (DIC)", "vid": "4fh-kPw_W7Y", "dur": "17:17", "day": "tue", "source": "د. أحمد عدلان", "sheets": "20", "why": "نزيف وتجلط في نفس الوقت، وكيف تتعرفوا عليه في الكيسة.", "note": "", "prio": "أساسية"}, {"id": "plan-nn-transfusion", "title": "Blood Transfusions", "vid": "zH_wtXAw4CU", "dur": "2:38:20", "day": "tue", "source": "Ninja Nerd", "sheets": "16–18", "why": "فجوة عدلان الكبيرة: نقل الدم ومكوناته وتفاعلاته في فيديو واحد.", "note": "ما تحضروه كله: فصول مكونات الدم وتفاعلات النقل بس من فصول الفيديو.", "prio": "أساسية"}, {"id": "plan-nn-thrombophilia", "title": "Hypercoagulable States (Thrombophilia)", "vid": "ujrWmhdUCoU", "dur": "1:19:33", "day": "tue", "source": "Ninja Nerd", "sheets": "22", "why": "فجوة عدلان: أسباب الجلطات الوراثية والمكتسبة.", "note": "بسرعة 1.5x، وركزوا على الأسباب المشهورة والفحوصات.", "prio": "أساسية"}];
+function ensurePlanLectures(){
+  LECTURE_PLAN.forEach(function(p){
+    if(!chal.lectures.some(function(l){return l.id===p.id}))
+      chal.lectures.push({id:p.id,title:p.title,url:'https://www.youtube.com/watch?v='+p.vid,vid:p.vid});
+  });
+}
+function planLecturesHTML(){
+  ensurePlanLectures();
+  var me=mePlayer();
+  var html='<h3>🎬 خطة المحاضرات — الاثنين والثلاثاء</h3>'+
+    '<p class="rules">دكتور أحمد عدلان أساساً عشان الفهم بالسوداني وبسرعة، وNinja Nerd للفجوات البما غطاها عدلان بس وبالإنجليزي زي الامتحان. الفيديو بيشتغل هنا جوا الموقع، وتقدم كل واحد فيكم بيظهر للتاني. المحاضرة المخلصة بـ20 نقطة.</p>'+
+    '<p class="rules"><b>الاثنين:</b> 12 محاضرة، حوالي 4 ساعات و40 دقيقة بالسرعة العادية وحوالي 3 ساعات بسرعة 1.5x. <b>الثلاثاء:</b> 20 محاضرة، لكن الطويلة منها بتشاهدوا فصولها المهمة بس زي ما مكتوب تحتها، فالزمن الفعلي حوالي 5 ساعات ونص، و«لو في زمن» بتتأجل لو تعبتوا.</p>';
+  chal.players.forEach(function(p){
+    var c=lecDoneCount(p),tot=chal.lectures.length,pct=tot?Math.round(c/tot*100):0;
+    html+='<div class="lane" style="margin-bottom:6px"><span class="dot '+p.id+'"></span><div class="bar"><i class="'+p.id+'" style="width:'+pct+'%"></i></div>'+
+      '<span class="lcount">'+c+' / '+tot+'</span><span class="rules">'+esc(p.name)+'</span></div>';
+  });
+  if(chal.stage3Badge){
+    var w=chal.players[chal.stage3Badge.player==='p2'?1:0];
+    html+='<p><span class="badge">★ شارة خطة المحاضرات — '+esc(w.name)+'</span></p>';
+  }
+  html+='<div id="lecPlayer"></div>';
+  [['mon','الاثنين 14 ديسمبر — الأنيميات والخلايا البيضاء'],
+   ['tue','الثلاثاء 15 ديسمبر — اللوكيميات والنزيف والفجوات']].forEach(function(day){
+    html+='<h3 style="margin-top:18px">'+day[1]+'</h3>';
+    LECTURE_PLAN.filter(function(p){return p.day===day[0]}).forEach(function(p){
+      var l=chal.lectures.filter(function(x){return x.id===p.id})[0]||p;
+      var mine=lecIsDone(me,l);
+      html+='<div class="daily-q"><p class="qt" dir="ltr" style="text-align:left;font-weight:700;margin:0 0 4px">'+esc(p.title)+'</p>'+
+        '<p class="rules" style="margin:0 0 6px">'+esc(p.source)+' · ⏱ <bdi dir="ltr">'+esc(p.dur)+'</bdi> · شيت '+esc(p.sheets)+' · '+esc(p.prio)+'</p>'+
+        '<p style="margin:0 0 8px">'+esc(p.why)+(p.note?' <b>'+esc(p.note)+'</b>':'')+'</p>'+
+        '<div class="lanes" style="margin-bottom:10px">'+
+        chal.players.map(function(pl){
+          var pr=pl.lecProg[p.id],pct=lecIsDone(pl,l)?100:Math.round((pr&&pr.pct)||0);
+          return '<div class="lane"><span class="dot '+pl.id+'"></span><div class="bar"><i class="'+pl.id+'" style="width:'+pct+'%"></i></div>'+
+            '<span class="rules" id="prog-'+p.id+'-'+pl.id+'">'+esc(pl.name)+': '+lecProgText(pl,l)+'</span></div>';
+        }).join('')+'</div>'+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
+        '<button type="button" class="btn primary" data-lecplay="'+p.id+'">'+g('شغّلي','شغّل')+' الفيديو هنا</button>'+
+        '<a class="btn" style="text-decoration:none" href="https://www.youtube.com/watch?v='+p.vid+'" target="_blank" rel="noopener">رابط YouTube</a>'+
+        '<button type="button" class="btn'+(mine?' primary':'')+'" data-lec="'+p.id+'">'+(mine?'خلّصتها ✓ — تراجع':g('علّمي','علّم')+' إني خلّصتها')+'</button>'+
+        '</div></div>';
+    });
+  });
+  var custom=chal.lectures.filter(function(l){return !LECTURE_PLAN.some(function(p){return p.id===l.id})});
+  if(custom.length){
+    html+='<h3 style="margin-top:18px">محاضرات ضفتوها براكم</h3>';
+    custom.forEach(function(l){
+      var mine=lecIsDone(me,l);
+      html+='<div class="daily-q"><p class="qt" style="font-weight:700;margin:0 0 8px">'+esc(l.title)+'</p>'+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
+        (l.vid?'<button type="button" class="btn primary" data-lecplay="'+l.id+'">'+g('شغّلي','شغّل')+' الفيديو هنا</button>':'')+
+        (l.url?'<a class="btn" style="text-decoration:none" href="'+esc(l.url)+'" target="_blank" rel="noopener">رابط YouTube</a>':'')+
+        '<button type="button" class="btn'+(mine?' primary':'')+'" data-lec="'+l.id+'">'+(mine?'خلّصتها ✓ — تراجع':g('علّمي','علّم')+' إني خلّصتها')+'</button>'+
+        '<button type="button" class="btn" data-lecdel="'+l.id+'" aria-label="حذف المحاضرة">حذف</button></div></div>';
+    });
+  }
+  html+='<div class="sync"><div class="row">'+
+    '<input id="lecTitle" type="text" placeholder="اسم محاضرة إضافية" aria-label="اسم المحاضرة" style="flex:1;min-width:160px;border:1.5px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--ink);padding:9px 12px;font:inherit;font-weight:700">'+
+    '<input id="lecUrl" type="url" placeholder="رابط YouTube" aria-label="رابط يوتيوب" style="flex:1;min-width:160px;border:1.5px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--ink);padding:9px 12px;font:inherit;font-weight:700;direction:ltr;text-align:left">'+
+    '<button type="button" class="btn primary" id="lecAdd">'+g('ضيفي','ضيف')+' المحاضرة</button></div>'+
+    '<p class="rules" id="lecMsg"></p></div>';
+  return html;
 }
 
 </script>
@@ -2531,7 +2600,7 @@ function playerCardHTML(p,isMe,leaderPts){
     '<div class="pstats">النقاط جاية من: صفحات '+pp.pages+' · أسئلة صح '+pp.quiz+' · بطاقات '+pp.cards+' · تحدي اليوم '+pp.daily+' · محاضرات '+pp.lec+'</div>'+
     '<div class="pstats">الليلة <bdi dir="ltr">1–11</bdi>: '+pg(p,'قرت','قرا')+' <bdi dir="ltr">'+dayRead(p,1)+' / '+dayPages(1)+'</bdi> صفحة · <bdi dir="ltr">'+daySheetsDone(p,1)+' / 11</bdi> شيت كامل<br>'+
     'بكرة <bdi dir="ltr">12–22</bdi>: '+pg(p,'قرت','قرا')+' <bdi dir="ltr">'+dayRead(p,2)+' / '+dayPages(2)+'</bdi> صفحة · <bdi dir="ltr">'+daySheetsDone(p,2)+' / 11</bdi> شيت كامل<br>'+
-    'محاضرات Ninja Nerd: <bdi dir="ltr">'+lecDoneCount(p)+' / '+chal.lectures.length+'</bdi><br>'+
+    'محاضرات الخطة: <bdi dir="ltr">'+lecDoneCount(p)+' / '+chal.lectures.length+'</bdi><br>'+
     'أسئلة صح من أول مرة: <bdi dir="ltr">'+qs.correct+' / '+qs.total+'</bdi><br>'+
     'بطاقات حفظ: '+Object.keys(p.cards).length+' · شارات شيتات: '+badges+'</div></div>';
 }
@@ -2927,11 +2996,11 @@ function renderChallenge(){
   el('chalBody').innerHTML=
     '<div class="card">'+alertHTML()+
     '<div class="players">'+playerCardHTML(chal.players[0],chal.me==='p1',leader)+playerCardHTML(chal.players[1],chal.me==='p2',leader)+'</div>'+
-    '<p class="rules">النقاط: صفحة اتعلّمت مقروءة بعد إكمالها (فتح الصفحة أو المرور عليها ما بيحسبها) = 1 · إجابة صح من أول مرة = 10 · بطاقة حفظ اتقلبت = 2 · إجابة صح في تحدي اليوم = 15 · محاضرة Ninja Nerd مخلصة = 20 · عبارة صحيحة في امتحان آخر يوم (أول محاولة مكتملة) = 1. إعادة الاختبار للمراجعة بس، النقاط بتتحسب من أول إجابة.</p></div>'+
+    '<p class="rules">النقاط: صفحة اتعلّمت مقروءة بعد إكمالها (فتح الصفحة أو المرور عليها ما بيحسبها) = 1 · إجابة صح من أول مرة = 10 · بطاقة حفظ اتقلبت = 2 · إجابة صح في تحدي اليوم = 15 · محاضرة من الخطة مخلصة = 20 · عبارة صحيحة في امتحان آخر يوم (أول محاولة مكتملة) = 1. إعادة الاختبار للمراجعة بس، النقاط بتتحسب من أول إجابة.</p></div>'+
     '<div class="card">'+raceHTML()+badgesHTML()+'</div>'+
     '<div class="card">'+dailyHTML()+'</div>'+
     '<div class="card">'+syncHTML()+'</div>';
-  el('lecBody').innerHTML=lecturesHTML();
+  el('lecBody').innerHTML=planLecturesHTML();
   bindChallenge();
   if(playingId&&el('lecPlayer')&&!el('lecPlayer').innerHTML)openLecture(playingId);
 }
@@ -3187,7 +3256,7 @@ function pickPlayer(id){
   try{linkSyncNow(false)}catch(e){}
   window.scrollTo({top:0,behavior:'smooth'});
 }
-var SEC_TITLES={sheets:['الشيتات','22 شيت مترجم — سلايد سلايد'],challenge:['التحدي','مزن ومحمد — 22 شيت في يومين'],revision:['مراجعة الثلاثاء','يوم الفهم الشامل — قصص وخرائط مقارنة'],exams:['الامتحانات','امتحانات هيما القديمة — آخر يوم في التحدي'],lectures:['محاضرات Ninja Nerd','المرحلة التالتة — يوم المحاضرات كلها']};
+var SEC_TITLES={sheets:['الشيتات','22 شيت مترجم — سلايد سلايد'],challenge:['التحدي','مزن ومحمد — 22 شيت في يومين'],revision:['مراجعة الثلاثاء','يوم الفهم الشامل — قصص وخرائط مقارنة'],exams:['الامتحانات','امتحانات هيما القديمة — آخر يوم في التحدي'],lectures:['المحاضرات','عدلان للفهم وNinja Nerd للفجوات — الاثنين والثلاثاء']};
 function showSec(name){
   state.sec=name;
   ['sheets','challenge','revision','exams','lectures'].forEach(function(k){
