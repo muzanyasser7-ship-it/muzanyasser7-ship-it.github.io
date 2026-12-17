@@ -3,82 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7a1f2b">
 <title>تحدي الموسكلو — مزن × محمد</title>
 <style>
-:root{--bg:#f7f2e7;--card:#fffdf7;--ink:#2b2118;--muted:#7a6a58;--burg:#7a1f2b;--gold:#c79a3b;--green:#2e6b4f;--line:#e7dcc6}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
-.wrap{max-width:640px;margin:0 auto;padding:18px 14px 60px}
-header{text-align:center;padding:22px 0 8px}
-h1{margin:0;font-size:30px;color:var(--burg)}
-.sub{color:var(--muted);margin-top:4px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(60,40,10,.05)}
-h2{margin:0 0 10px;font-size:19px;color:var(--burg)}
-.players{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.player{border:2px solid var(--line);border-radius:14px;padding:14px;text-align:center;background:#fff}
-.player.me{border-color:var(--burg)}
-.player .name{font-size:20px;font-weight:700}
-.player .pts{font-size:34px;font-weight:800;color:var(--burg);line-height:1.2}
-.player .meta{color:var(--muted);font-size:14px}
-.crown{font-size:20px;min-height:28px}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 18px;background:var(--burg);color:#fff;font-weight:700}
-button.ghost{background:#fff;color:var(--burg);border:2px solid var(--burg)}
-button:disabled{opacity:.45;cursor:default}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row button{flex:1}
-.sheet{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:#fff}
-.sheet .t{font-weight:700}
-.sheet .d{color:var(--muted);font-size:14px}
-.empty{text-align:center;color:var(--muted);padding:22px 10px}
-.badge{display:inline-block;background:#f3e5c8;color:#7a5a12;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
-.done{color:var(--green);font-weight:700}
-#syncState{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
-.q{margin:14px 0}.q .en{direction:ltr;text-align:left;font-weight:600}
-.opt{display:block;width:100%;text-align:left;direction:ltr;background:#fff;color:var(--ink);border:2px solid var(--line);margin:6px 0;font-weight:400}
+:root{--bg:#f6efe0;--paper:#fffdf6;--ink:#2b2118;--muted:#7a6a58;--burg:#7a1f2b;--burg2:#9b2c3d;--teal:#1f6f5c;--gold:#c79a3b;--gold2:#e8c877;--green:#2e6b4f;--line:#e7dcc6;--shadow:0 10px 28px rgba(90,55,15,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);line-height:1.7;
+background:
+ radial-gradient(circle at 12% 4%,rgba(199,154,59,.20),transparent 34%),
+ radial-gradient(circle at 92% 18%,rgba(31,111,92,.14),transparent 32%),
+ radial-gradient(circle at 50% 96%,rgba(122,31,43,.10),transparent 40%),
+ repeating-linear-gradient(0deg,transparent 0 27px,rgba(122,31,43,.045) 27px 28px),
+ var(--bg)}
+.wrap{max-width:660px;margin:0 auto;padding:16px 14px 64px}
+.hero{position:relative;text-align:center;padding:34px 18px 26px;margin-top:8px;border-radius:28px;overflow:hidden;
+background:linear-gradient(160deg,#8c2434,#671826 58%,#4d1220);color:#fff7e8;box-shadow:var(--shadow);border:1px solid rgba(232,200,119,.45)}
+.hero:before{content:"";position:absolute;inset:10px;border:1.5px dashed rgba(232,200,119,.55);border-radius:20px;pointer-events:none}
+.hero .bones{position:absolute;inset:auto -18px -34px auto;font-size:118px;opacity:.13;transform:rotate(-18deg);line-height:1}
+.hero .bones2{position:absolute;inset:-30px auto auto -14px;font-size:92px;opacity:.10;transform:rotate(24deg);line-height:1}
+.eyebrow{display:inline-block;letter-spacing:.14em;font-size:12px;font-weight:800;color:var(--gold2);border:1px solid rgba(232,200,119,.6);padding:3px 14px;border-radius:999px;direction:ltr}
+h1{margin:10px 0 2px;font-size:42px;line-height:1.25;font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.hero .en{direction:ltr;font-weight:700;color:#f3dfae;font-size:15px}
+.hero .sub{margin-top:8px;font-size:17px}
+.hero .sub b{color:var(--gold2)}
+.vsRow{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;font-weight:900;font-size:19px}
+.vs{width:46px;height:46px;border-radius:50%;background:var(--gold);color:#4d1220;display:grid;place-items:center;font-size:16px;box-shadow:0 0 0 5px rgba(232,200,119,.25);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px 18px;margin:16px 0;box-shadow:var(--shadow)}
+.card:before{content:"";position:absolute;top:0;right:22px;left:22px;height:5px;border-radius:0 0 8px 8px;background:repeating-linear-gradient(90deg,var(--burg) 0 18px,var(--gold) 18px 36px,var(--teal) 36px 54px)}
+h2{margin:2px 0 12px;font-size:21px;color:var(--burg);display:flex;align-items:center;gap:9px}
+h2 .ic{width:36px;height:36px;border-radius:12px;background:#f6e8c9;display:grid;place-items:center;font-size:19px;flex:none}
+.players{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.player{border:2px solid var(--line);border-radius:18px;padding:14px 8px 16px;text-align:center;background:#fff;transition:.25s}
+.player.me{transform:translateY(-3px)}
+#p1wrap .player,#card-p1{border-top:6px solid var(--burg)}
+#card-p2{border-top:6px solid var(--teal)}
+#card-p1.me{border-color:var(--burg);box-shadow:0 10px 22px rgba(122,31,43,.18)}
+#card-p2.me{border-color:var(--teal);box-shadow:0 10px 22px rgba(31,111,92,.18)}
+.player .avatar{font-size:34px;line-height:1.2}
+.player .name{font-size:21px;font-weight:900}
+.player .pts{font-size:44px;font-weight:900;line-height:1.15}
+#pts-p1{color:var(--burg)} #pts-p2{color:var(--teal)}
+.player .unit{color:var(--muted);font-size:13px;margin-top:-4px}
+.player .meta{color:var(--muted);font-size:13.5px;margin-top:6px}
+.crown{font-size:24px;min-height:32px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-4px) rotate(4deg)}}
+.vsMid{align-self:center;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--gold2);display:grid;place-items:center;font-weight:900;font-size:14px}
+.race{margin:16px 2px 4px}
+.raceBar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:#efe4cb;border:1px solid var(--line)}
+#raceP1{background:repeating-linear-gradient(45deg,var(--burg) 0 12px,var(--burg2) 12px 24px);width:50%;transition:width .7s ease}
+#raceP2{background:repeating-linear-gradient(45deg,var(--teal) 0 12px,#2a8a72 12px 24px);width:50%;transition:width .7s ease}
+#leadLine{text-align:center;font-weight:800;color:var(--burg);margin-top:7px}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:12px 18px;background:var(--burg);color:#fff;font-weight:800;transition:.18s;box-shadow:0 5px 14px rgba(122,31,43,.22)}
+button:hover{transform:translateY(-2px)} button:active{transform:scale(.98)}
+button.ghost{background:#fff;color:var(--burg);border:2px solid var(--burg);box-shadow:none}
+button.teal{background:var(--teal);box-shadow:0 5px 14px rgba(31,111,92,.22)}
+button.lecture{background:var(--gold);color:#4d3405;box-shadow:0 5px 14px rgba(199,154,59,.3)}
+button:disabled{opacity:.45;cursor:default;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1}
+#btnRead{font-size:18px;padding:15px;background:linear-gradient(160deg,var(--burg2),var(--burg))}
+.explain{color:var(--muted);font-size:15px}
+.rules{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.rule{flex:1;min-width:140px;background:#fbf3df;border:1px dashed var(--gold);border-radius:14px;padding:9px 12px;text-align:center;font-size:14.5px}
+.rule b{color:var(--burg);font-size:19px}
+.sheet{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;background:#fff;transition:.2s}
+.sheet:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:var(--shadow)}
+.sheet .t{font-weight:900;font-size:17px}.sheet .d{color:var(--muted);font-size:14px}
+.sheet .row{flex:none}.sheet .row button{padding:9px 14px;font-size:14.5px}
+.empty{text-align:center;color:var(--muted);padding:26px 12px;border:2px dashed var(--line);border-radius:18px;background:#fffaf0}
+.emptyBone{font-size:52px;animation:bob 2.2s ease-in-out infinite}
+.badge{display:inline-block;background:#f3e5c8;color:#7a5a12;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800;margin-top:8px}
+.done{color:var(--green);font-weight:800}
+#syncState{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+.q{margin:16px 0;padding:14px;border:1.5px solid var(--line);border-radius:16px;background:#fff}
+.q .en{direction:ltr;text-align:left;font-weight:700}
+.opt{display:block;width:100%;text-align:left;direction:ltr;background:#fffdf6;color:var(--ink);border:2px solid var(--line);margin:7px 0;font-weight:500;box-shadow:none;border-radius:14px}
 .opt.right{border-color:var(--green);background:#e9f4ee}
 .opt.wrong{border-color:#b03a3a;background:#fbeeee}
-.explain{color:var(--muted);font-size:15px}
-footer{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:24px;line-height:1.9}
+footer .heart{color:var(--burg)}
+@media(max-width:430px){h1{font-size:34px}.player .pts{font-size:36px}.players{gap:7px}.vsMid{width:34px;height:34px;font-size:12px}.sheet{flex-direction:column;align-items:stretch}.sheet .row{flex-direction:row!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
+<header class="hero">
+  <div class="bones">🦴</div><div class="bones2">🦴</div>
+  <span class="eyebrow">MUSCULOSKELETAL · ATLAS</span>
   <h1>تحدي الموسكلو</h1>
-  <div class="sub">Musculoskeletal Course Challenge</div>
-  <div class="sub">مزن × محمد — منو بيسبق التاني؟</div>
+  <div class="en">Musculoskeletal Course Challenge</div>
+  <div class="sub">عظام ومفاصل وعضلات… وسباق ما بيهدأ 🦴</div>
+  <div class="vsRow"><span>مزن</span><span class="vs">VS</span><span>محمد</span></div>
+  <div class="sub">منو بيسبق التاني؟ <b>الليلة بنعرف</b></div>
 </header>
 
 <div class="card" id="whoCard">
-  <h2>إنت منو؟</h2>
+  <h2><span class="ic">🎽</span>إنت منو؟</h2>
   <div class="row">
-    <button id="btnMuzn">أنا مزن</button>
-    <button id="btnMohamed" class="ghost">أنا محمد</button>
+    <button id="btnMuzn">أنا مزن 🦊</button>
+    <button id="btnMohamed" class="teal">أنا محمد</button>
   </div>
   <div id="syncState">المزامنة: جاري الاتصال…</div>
 </div>
 
 <div class="card">
-  <h2>لوحة الصدارة</h2>
+  <h2><span class="ic">🏆</span>لوحة الصدارة</h2>
   <div class="players">
-    <div class="player" id="card-p1"><div class="crown" id="crown-p1"></div><div class="name">مزن</div><div class="pts" id="pts-p1">0</div><div class="meta" id="meta-p1"></div></div>
-    <div class="player" id="card-p2"><div class="crown" id="crown-p2"></div><div class="name">محمد</div><div class="pts" id="pts-p2">0</div><div class="meta" id="meta-p2"></div></div>
+    <div class="player" id="card-p1"><div class="crown" id="crown-p1"></div><div class="avatar">🦊</div><div class="name">مزن</div><div class="pts" id="pts-p1">0</div><div class="unit">نقطة</div><div class="meta" id="meta-p1"></div></div>
+    <div class="vsMid">VS</div>
+    <div class="player" id="card-p2"><div class="crown" id="crown-p2"></div><div class="avatar">🧑‍⚕️</div><div class="name">محمد</div><div class="pts" id="pts-p2">0</div><div class="unit">نقطة</div><div class="meta" id="meta-p2"></div></div>
   </div>
-  <p class="explain">النقاط: قراية اليوم 10 نقاط، وكل إجابة صح في اختبار الشيت أول محاولة 5 نقاط.</p>
+  <div class="race"><div class="raceBar"><div id="raceP1"></div><div id="raceP2"></div></div><div id="leadLine"></div></div>
+  <div class="rules">
+    <div class="rule">📖 قراية اليوم<br><b>+10</b> نقاط</div>
+    <div class="rule">✅ إجابة صح أول محاولة<br><b>+5</b> نقاط</div>
+    <div class="rule">🔁 الإعادة<br><b>تدريب</b> بلا نقاط</div>
+  </div>
   <div class="row"><button id="btnRead">قريت الليلة ✓</button></div>
 </div>
 
 <div class="card">
-  <h2>شيتات الكورس</h2>
+  <h2><span class="ic">🦴</span>شيتات الكورس</h2>
+  <p class="explain">كل شيت ينزل بيظهر هنا طوالي: الأصلي، المترجم، المحاضرة، والاختبار.</p>
   <div id="sheets"></div>
 </div>
 
 <div class="card" id="quizCard" style="display:none">
-  <h2 id="quizTitle"></h2>
+  <h2><span class="ic">✍️</span><span id="quizTitle"></span></h2>
   <div id="quizBody"></div>
   <div class="row"><button id="btnCloseQuiz" class="ghost">اقفل الاختبار</button></div>
 </div>
 
-<footer>منصة منفصلة عن سبورة الهيما — كل شيت موسكلو ينزل بيظهر هنا أول بأول: أصلي، مترجم، واختبار.</footer>
+<footer>منصة منفصلة عن سبورة الهيما — تحدي الموسكلو بين مزن ومحمد <span class="heart">🧡</span><br>شيت أصلي + مترجم + محاضرة + اختبار، أول بأول.</footer>
 </div>
 
 <script>
@@ -131,6 +188,8 @@ function render(){
   });
   var a=points(state.p1), b=points(state.p2);
   document.getElementById('crown-p1').textContent = a>b ? '👑' : '';
+  var tot=Math.max(a+b,1); document.getElementById('raceP1').style.width=(a/tot*100)+'%'; document.getElementById('raceP2').style.width=(b/tot*100)+'%';
+  document.getElementById('leadLine').textContent = a===b ? (a===0?'السباق لسه في خط البداية — أول نقطة بتكسر التعادل':'تعادل! منو بيكسره الليلة؟') : ((a>b?'مزن متقدمة بـ':'محمد متقدم بـ')+Math.abs(a-b)+' نقطة');
   document.getElementById('crown-p2').textContent = b>a ? '👑' : '';
   var btn=document.getElementById('btnRead');
   if(!me){ btn.disabled=true; btn.textContent='اختار إنت منو أول'; }
@@ -141,7 +200,7 @@ function render(){
 function renderSheets(){
   var box=document.getElementById('sheets');
   if(!SHEETS.length){
-    box.innerHTML='<div class="empty">لسه ما نزل أول شيت في كورس الموسكلو.<br>أول ما ينزل بيظهر هنا طوالي: الأصلي والمترجم والاختبار.<br><span class="badge">التحدي شغال من اسي بنقاط قراية اليوم</span></div>';
+    box.innerHTML='<div class="empty"><div class="emptyBone">🦴</div>لسه ما نزل أول شيت في كورس الموسكلو.<br>أول ما ينزل بيظهر هنا طوالي: الأصلي والمترجم والاختبار.<br><span class="badge">التحدي شغال من اسي بنقاط قراية اليوم</span></div>';
     return;
   }
   box.innerHTML='';
@@ -157,6 +216,7 @@ function renderSheets(){
       bo.onclick=function(){ downloadSheet(s.originalUrl,(s.id||'sheet')+'-original.pdf'); }; col.appendChild(bo); }
     if(s.translatedUrl){ var bt=document.createElement('button'); bt.textContent='الشيت المترجم ⬇';
       bt.onclick=function(){ downloadSheet(s.translatedUrl,(s.id||'sheet')+'-translated.pdf'); }; col.appendChild(bt); }
+    if(s.lectureUrl){ var bl=document.createElement('button'); bl.className='lecture'; bl.textContent='المحاضرة ▶'; bl.onclick=function(){ window.open(s.lectureUrl,'_blank'); }; col.appendChild(bl); }
     if(s.quiz&&s.quiz.length){ var btn=document.createElement('button'); btn.className='ghost'; btn.textContent='الاختبار';
       btn.onclick=function(){ openQuiz(s); }; col.appendChild(btn); }
     div.appendChild(col); box.appendChild(div);
