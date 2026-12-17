@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحدي الموسكلو — مزن × محمد</title>
+<style>
+:root{--bg:#f7f2e7;--card:#fffdf7;--ink:#2b2118;--muted:#7a6a58;--burg:#7a1f2b;--gold:#c79a3b;--green:#2e6b4f;--line:#e7dcc6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;padding:18px 14px 60px}
+header{text-align:center;padding:22px 0 8px}
+h1{margin:0;font-size:30px;color:var(--burg)}
+.sub{color:var(--muted);margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 10px rgba(60,40,10,.05)}
+h2{margin:0 0 10px;font-size:19px;color:var(--burg)}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.player{border:2px solid var(--line);border-radius:14px;padding:14px;text-align:center;background:#fff}
+.player.me{border-color:var(--burg)}
+.player .name{font-size:20px;font-weight:700}
+.player .pts{font-size:34px;font-weight:800;color:var(--burg);line-height:1.2}
+.player .meta{color:var(--muted);font-size:14px}
+.crown{font-size:20px;min-height:28px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 18px;background:var(--burg);color:#fff;font-weight:700}
+button.ghost{background:#fff;color:var(--burg);border:2px solid var(--burg)}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row button{flex:1}
+.sheet{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:#fff}
+.sheet .t{font-weight:700}
+.sheet .d{color:var(--muted);font-size:14px}
+.empty{text-align:center;color:var(--muted);padding:22px 10px}
+.badge{display:inline-block;background:#f3e5c8;color:#7a5a12;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.done{color:var(--green);font-weight:700}
+#syncState{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+.q{margin:14px 0}.q .en{direction:ltr;text-align:left;font-weight:600}
+.opt{display:block;width:100%;text-align:left;direction:ltr;background:#fff;color:var(--ink);border:2px solid var(--line);margin:6px 0;font-weight:400}
+.opt.right{border-color:var(--green);background:#e9f4ee}
+.opt.wrong{border-color:#b03a3a;background:#fbeeee}
+.explain{color:var(--muted);font-size:15px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>تحدي الموسكلو</h1>
+  <div class="sub">Musculoskeletal Course Challenge</div>
+  <div class="sub">مزن × محمد — منو بيسبق التاني؟</div>
+</header>
+
+<div class="card" id="whoCard">
+  <h2>إنت منو؟</h2>
+  <div class="row">
+    <button id="btnMuzn">أنا مزن</button>
+    <button id="btnMohamed" class="ghost">أنا محمد</button>
+  </div>
+  <div id="syncState">المزامنة: جاري الاتصال…</div>
+</div>
+
+<div class="card">
+  <h2>لوحة الصدارة</h2>
+  <div class="players">
+    <div class="player" id="card-p1"><div class="crown" id="crown-p1"></div><div class="name">مزن</div><div class="pts" id="pts-p1">0</div><div class="meta" id="meta-p1"></div></div>
+    <div class="player" id="card-p2"><div class="crown" id="crown-p2"></div><div class="name">محمد</div><div class="pts" id="pts-p2">0</div><div class="meta" id="meta-p2"></div></div>
+  </div>
+  <p class="explain">النقاط: قراية اليوم 10 نقاط، وكل إجابة صح في اختبار الشيت أول محاولة 5 نقاط.</p>
+  <div class="row"><button id="btnRead">قريت الليلة ✓</button></div>
+</div>
+
+<div class="card">
+  <h2>شيتات الكورس</h2>
+  <div id="sheets"></div>
+</div>
+
+<div class="card" id="quizCard" style="display:none">
+  <h2 id="quizTitle"></h2>
+  <div id="quizBody"></div>
+  <div class="row"><button id="btnCloseQuiz" class="ghost">اقفل الاختبار</button></div>
+</div>
+
+<footer>منصة منفصلة عن سبورة الهيما — كل شيت موسكلو ينزل بيظهر هنا أول بأول: أصلي، مترجم، واختبار.</footer>
+</div>
+
+<script>
+'use strict';
+/* ===== بيانات الشيتات: كل شيت جديد ينضاف هنا بنفس الشكل =====
+   {id:'sheet-01', title:'...', titleEn:'...', pages:12,
+    originalUrl:'', translatedUrl:'',
+    quiz:[{q:'English question', options:['A','B','C','D','E'], answer:0, why:'شرح عربي'}]} */
+var SHEETS = [];
+
+var KEY = 'musculo-challenge-v1';
+var TOPIC = 'musculo-challenge/muzn-mohamed-7f3a9c/state';
+var me = localStorage.getItem(KEY + ':me') || '';
+var state = load();
+
+function blank(){ return {p1:{readDays:{},quiz:{}}, p2:{readDays:{},quiz:{}}, updatedAt:0}; }
+function load(){ try{ var s = JSON.parse(localStorage.getItem(KEY)); if(s && s.p1 && s.p2) return s; }catch(e){} return blank(); }
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+function points(p){
+  var n = Object.keys(p.readDays||{}).length * 10;
+  Object.keys(p.quiz||{}).forEach(function(k){ n += (p.quiz[k].score||0) * 5; });
+  return n;
+}
+function sheetsDone(p){ return Object.keys(p.quiz||{}).filter(function(k){return p.quiz[k].done;}).length; }
+
+/* دمج تصاعدي: القراية تتحد، وأول محاولة اختبار مكتملة هي المحسوبة */
+function merge(a,b){
+  var out = JSON.parse(JSON.stringify(a));
+  ['p1','p2'].forEach(function(pid){
+    var x=out[pid], y=(b&&b[pid])||{};
+    Object.keys(y.readDays||{}).forEach(function(d){ x.readDays[d]=1; });
+    Object.keys(y.quiz||{}).forEach(function(k){
+      var cur=x.quiz[k], inc=y.quiz[k];
+      if(!cur || (inc.done && (!cur.done || (inc.at||0)<(cur.at||0)))) x.quiz[k]=JSON.parse(JSON.stringify(inc));
+    });
+  });
+  out.updatedAt = Math.max(a.updatedAt||0, (b&&b.updatedAt)||0);
+  return out;
+}
+
+function render(){
+  ['p1','p2'].forEach(function(pid){
+    document.getElementById('pts-'+pid).textContent = points(state[pid]);
+    document.getElementById('meta-'+pid).textContent =
+      'أيام قراية: '+Object.keys(state[pid].readDays).length+' · شيتات مخلصة: '+sheetsDone(state[pid])+'/'+SHEETS.length;
+    document.getElementById('card-'+pid).classList.toggle('me', me===pid);
+  });
+  var a=points(state.p1), b=points(state.p2);
+  document.getElementById('crown-p1').textContent = a>b ? '👑' : '';
+  document.getElementById('crown-p2').textContent = b>a ? '👑' : '';
+  var btn=document.getElementById('btnRead');
+  if(!me){ btn.disabled=true; btn.textContent='اختار إنت منو أول'; }
+  else if(state[me].readDays[today()]){ btn.disabled=true; btn.textContent='قريت الليلة ✓ اتحسبت'; }
+  else { btn.disabled=false; btn.textContent='قريت الليلة ✓ (+10)'; }
+  renderSheets();
+}
+function renderSheets(){
+  var box=document.getElementById('sheets');
+  if(!SHEETS.length){
+    box.innerHTML='<div class="empty">لسه ما نزل أول شيت في كورس الموسكلو.<br>أول ما ينزل بيظهر هنا طوالي: الأصلي والمترجم والاختبار.<br><span class="badge">التحدي شغال من اسي بنقاط قراية اليوم</span></div>';
+    return;
+  }
+  box.innerHTML='';
+  SHEETS.forEach(function(s,i){
+    var div=document.createElement('div'); div.className='sheet';
+    var mine = me && state[me].quiz[s.id];
+    var other = state[me==='p1'?'p2':'p1'].quiz[s.id];
+    div.innerHTML='<div><div class="t">'+(i+1)+'. '+s.title+'</div><div class="d" dir="ltr" style="text-align:right">'+(s.titleEn||'')+'</div>'+
+      '<div class="d">'+(mine&&mine.done?'<span class="done">إنت خلصته ✓ '+mine.score+'/'+s.quiz.length+'</span>':'لسه ما خلصته')+
+      ' · '+(other&&other.done?'هو خلصه ✓':'هو لسه')+'</div></div>';
+    var btn=document.createElement('button'); btn.textContent='الاختبار';
+    btn.onclick=function(){ openQuiz(s); };
+    div.appendChild(btn); box.appendChild(div);
+  });
+}
+
+var curSheet=null, curAnswers={};
+function openQuiz(s){
+  if(!me){ alert('اختار إنت منو أول'); return; }
+  curSheet=s; curAnswers={};
+  document.getElementById('quizCard').style.display='';
+  document.getElementById('quizTitle').textContent='اختبار: '+s.title;
+  var body=document.getElementById('quizBody'); body.innerHTML='';
+  var first = !(state[me].quiz[s.id] && state[me].quiz[s.id].done);
+  s.quiz.forEach(function(q,qi){
+    var div=document.createElement('div'); div.className='q';
+    div.innerHTML='<div class="en">'+(qi+1)+'. '+q.q+'</div>';
+    q.options.forEach(function(opt,oi){
+      var b=document.createElement('button'); b.className='opt'; b.textContent='ABCDE'[oi]+'. '+opt;
+      b.onclick=function(){
+        if(curAnswers[qi]!=null) return;
+        curAnswers[qi]=oi;
+        b.classList.add(oi===q.answer?'right':'wrong');
+        if(oi!==q.answer) div.querySelectorAll('.opt')[q.answer].classList.add('right');
+        var ex=document.createElement('div'); ex.className='explain'; ex.textContent=q.why||''; div.appendChild(ex);
+        if(Object.keys(curAnswers).length===s.quiz.length) finishQuiz(first);
+      };
+      div.appendChild(b);
+    });
+    body.appendChild(div);
+  });
+  document.getElementById('quizCard').scrollIntoView({behavior:'smooth'});
+}
+function finishQuiz(first){
+  var score=0;
+  curSheet.quiz.forEach(function(q,qi){ if(curAnswers[qi]===q.answer) score++; });
+  if(first){
+    state[me].quiz[curSheet.id]={done:true,score:score,at:Date.now()};
+    state.updatedAt=Date.now(); save(); publish();
+  }
+  var d=document.createElement('div'); d.className='empty';
+  d.innerHTML='نتيجتك: <b>'+score+'/'+curSheet.quiz.length+'</b>'+(first?' — اتحسبت في التحدي ✓':' — دي إعادة تدريب، أول محاولة هي المحسوبة');
+  document.getElementById('quizBody').appendChild(d);
+  render();
+}
+
+document.getElementById('btnMuzn').onclick=function(){ me='p1'; localStorage.setItem(KEY+':me',me); render(); };
+document.getElementById('btnMohamed').onclick=function(){ me='p2'; localStorage.setItem(KEY+':me',me); render(); };
+document.getElementById('btnRead').onclick=function(){
+  if(!me) return;
+  state[me].readDays[today()]=1; state.updatedAt=Date.now(); save(); render(); publish();
+};
+document.getElementById('btnCloseQuiz').onclick=function(){ document.getElementById('quizCard').style.display='none'; };
+
+/* ===== مزامنة MQTT خفيفة (نفس فكرة سبورة الهيما، موضوع منفصل تماماً) ===== */
+var BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+var sockets=[];
+function encStr(s){ var b=new TextEncoder().encode(s); return [b.length>>8,b.length&255].concat(Array.from(b)); }
+function encLen(n){ var out=[]; do{ var d=n%128; n=Math.floor(n/128); if(n>0)d|=128; out.push(d);}while(n>0); return out; }
+function packet(type,body){ return new Uint8Array([type].concat(encLen(body.length),body)); }
+function publish(){
+  var payload=new TextEncoder().encode(JSON.stringify(state));
+  var body=encStr(TOPIC).concat(Array.from(payload));
+  sockets.forEach(function(ws){ if(ws.readyState===1) try{ws.send(packet(0x30,body));}catch(e){} });
+}
+function connect(url){
+  var ws; try{ ws=new WebSocket(url,'mqtt'); }catch(e){ return; }
+  ws.binaryType='arraybuffer'; sockets.push(ws);
+  ws.onopen=function(){
+    var cid='musculo-'+Math.random().toString(36).slice(2,10);
+    var body=[0,4,77,81,84,84,4,2,0,60].concat(encStr(cid));
+    ws.send(packet(0x10,body));
+  };
+  ws.onmessage=function(ev){
+    var buf=new Uint8Array(ev.data);
+    if(buf[0]>>4===2){ /* CONNACK */
+      var body=[0,1].concat(encStr(TOPIC),[0]);
+      ws.send(packet(0x82,body));
+      document.getElementById('syncState').textContent='المزامنة: شغالة ✓';
+      publish();
+    } else if(buf[0]>>4===3){ /* PUBLISH */
+      var i=1, mult=1, len=0;
+      while(true){ var d=buf[i++]; len+=(d&127)*mult; mult*=128; if(!(d&128))break; }
+      var tlen=(buf[i]<<8)|buf[i+1]; i+=2+tlen;
+      try{
+        var incoming=JSON.parse(new TextDecoder().decode(buf.slice(i)));
+        var merged=merge(state,incoming);
+        if(JSON.stringify(merged)!==JSON.stringify(state)){ state=merged; save(); render(); publish(); }
+      }catch(e){}
+    }
+  };
+  ws.onclose=function(){ sockets=sockets.filter(function(s){return s!==ws;}); setTimeout(function(){connect(url);},15000); };
+  ws.onerror=function(){ try{ws.close();}catch(e){} };
+}
+BROKERS.forEach(connect);
+setInterval(publish,60000);
+render();
+</script>
+</body>
+</html>
