@@ -878,7 +878,7 @@ function renderExams() {
   var html = '<div class="card"><h2>امتحانات آخر يوم</h2>' +
     '<p class="rules">دي امتحانات هيما القديمة من فولدر «امتحانات الهيما»: كل سؤال عبارات a–e، ' +
     g('احكمي', 'احكم') + ' على كل عبارة صح ولا خطأ. المؤقت ' + EXAMS[0].minutes + ' دقيقة للامتحان، ' +
-    'والتصحيح بيظهر بعد التسليم مع تعليل كل عبارة. النقاط: نقطة لكل عبارة صحيحة في <b>أول محاولة مكتملة</b> بس، ' +
+    'وتصحيح أي إجابة بيظهر فوراً تحتها مع التعليل، ما إلا تسلّمي الامتحان كامل. النقاط: نقطة لكل عبارة صحيحة في <b>أول محاولة مكتملة</b> بس، ' +
     'والإعادة بعدها تدريب بدون نقاط. الإجابات مراجعة من الشيتات — علامات الورق الأصلية ما كانت مفتاحاً رسمياً.</p></div>';
   EXAMS.forEach(function (ex) {
     var total = examTotal(ex), mine = examSaved(me, ex.id), theirs = examSaved(rv, ex.id);
@@ -979,7 +979,7 @@ function renderExamAttempt(host) {
         examFmtClock(Math.round((examSession.endsAt - Date.now()) / 1000)) + '</b></span>') +
     '</div><p class="rules" id="examProg">' +
     (done ? 'التصحيح تحت: الأخضر صح والأحمر خطأ، والتعليل جنب كل عبارة.'
-          : 'جاوبت ' + examAnsweredCount() + ' من ' + total + ' عبارة.') + '</p>' +
+          : 'جاوبت ' + examAnsweredCount() + ' من ' + total + ' عبارة — تصحيح كل إجابة بيظهر فوراً تحتها.') + '</p>' +
     '<div class="row">' +
     (done ? '<button type="button" class="btn primary" id="examRetake">أعد كتدريب (بدون نقاط)</button>'
           : '<button type="button" class="btn primary" id="examSubmit">تسليم وتصحيح</button>') +
@@ -1018,6 +1018,13 @@ function renderExamAttempt(host) {
           '" data-exam-q="' + key + '" data-exam-v="1" aria-pressed="' + (chosen === true) + '">صح ✓</button>' +
           '<button type="button" class="tfbtn' + (chosen === false ? ' on-false' : '') +
           '" data-exam-q="' + key + '" data-exam-v="0" aria-pressed="' + (chosen === false) + '">خطأ ✗</button></div>';
+        if (chosen !== undefined) {
+          var okNow = chosen === o.a;
+          html += '<p class="examverdict ' + (okNow ? 'ok' : 'no') + '">' +
+            (okNow ? 'إجابتك صح ✓ — ' : 'إجابتك خطأ ✗ — ') +
+            'الصح: <b>' + (o.a ? 'صح ✓' : 'خطأ ✗') + '</b>' +
+            (o.why ? '<span class="examwhy">' + esc(o.why) + '</span>' : '') + '</p>';
+        }
       } else {
         var ok = chosen === o.a;
         html += '<p class="examverdict ' + (ok ? 'ok' : 'no') + '">' +
