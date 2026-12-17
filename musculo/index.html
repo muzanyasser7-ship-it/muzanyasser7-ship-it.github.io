@@ -41,7 +41,16 @@ h2 .ic{width:36px;height:36px;border-radius:12px;background:#f6e8c9;display:grid
 #card-p2{border-top:6px solid var(--teal)}
 #card-p1.me{border-color:var(--burg);box-shadow:0 10px 22px rgba(122,31,43,.18)}
 #card-p2.me{border-color:var(--teal);box-shadow:0 10px 22px rgba(31,111,92,.18)}
-.player .avatar{font-size:34px;line-height:1.2}
+ .player .avatar{font-size:40px;line-height:1;width:76px;height:76px;margin:2px auto 6px;border-radius:50%;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 8px 18px rgba(90,55,15,.14),inset 0 -8px 16px rgba(255,255,255,.55)}
+.player .avatar.queen{background:radial-gradient(circle at 32% 28%,#fff0f6,#f8c8dc 55%,#eeb6d8)}
+.player .avatar.fox{background:radial-gradient(circle at 32% 28%,#fff4e0,#fbd9a8 55%,#f6c48f)}
+#card-p1{background:linear-gradient(180deg,#fff5f8,#fff)}
+#card-p2{background:linear-gradient(180deg,#fff6e8,#fff)}
+.vsRow .who{padding:5px 16px;border-radius:999px;color:#4d1220;border:2px solid rgba(255,255,255,.75);box-shadow:0 6px 14px rgba(0,0,0,.16)}
+.vsRow .who.queen{background:linear-gradient(135deg,#fde2ee,#f6c6dd)}
+.vsRow .who.fox{background:linear-gradient(135deg,#ffe9c9,#f8cf9e)}
+#btnMuzn{background:linear-gradient(135deg,#f8c8dc,#f3aecd);color:#6d1730;box-shadow:0 5px 14px rgba(243,174,205,.45)}
+#btnMohamed{background:linear-gradient(135deg,#fbd9a8,#f6c48f);color:#6b3d0d;box-shadow:0 5px 14px rgba(246,196,143,.5)}
 .player .name{font-size:21px;font-weight:900}
 .player .pts{font-size:44px;font-weight:900;line-height:1.15}
 #pts-p1{color:var(--burg)} #pts-p2{color:var(--teal)}
@@ -105,15 +114,15 @@ footer .heart{color:var(--burg)}
   <h1>تحدي الموسكلو</h1>
   <div class="en">Musculoskeletal Course Challenge</div>
   <div class="sub">عظام ومفاصل وعضلات… وسباق ما بيهدأ 🦴</div>
-  <div class="vsRow"><span>مزن</span><span class="vs">VS</span><span>محمد</span></div>
+  <div class="vsRow"><span class="who queen">مزن 👸</span><span class="vs">VS</span><span class="who fox">محمد 🦊</span></div>
   <div class="sub">منو بيسبق التاني؟ <b>الليلة بنعرف</b></div>
 </header>
 
 <div class="card" id="whoCard">
   <h2><span class="ic">🎽</span>إنت منو؟</h2>
   <div class="row">
-    <button id="btnMuzn">أنا مزن 🦊</button>
-    <button id="btnMohamed" class="teal">أنا محمد</button>
+    <button id="btnMuzn">أنا مزن 👸</button>
+    <button id="btnMohamed" class="teal">أنا محمد 🦊</button>
   </div>
   <div id="syncState">المزامنة: جاري الاتصال…</div>
 </div>
@@ -121,9 +130,9 @@ footer .heart{color:var(--burg)}
 <div class="card">
   <h2><span class="ic">🏆</span>لوحة الصدارة</h2>
   <div class="players">
-    <div class="player" id="card-p1"><div class="crown" id="crown-p1"></div><div class="avatar">🦊</div><div class="name">مزن</div><div class="pts" id="pts-p1">0</div><div class="unit">نقطة</div><div class="meta" id="meta-p1"></div></div>
+    <div class="player" id="card-p1"><div class="crown" id="crown-p1"></div><div class="avatar queen" aria-label="مزن الملكة">👸</div><div class="name">مزن</div><div class="pts" id="pts-p1">0</div><div class="unit">نقطة</div><div class="meta" id="meta-p1"></div></div>
     <div class="vsMid">VS</div>
-    <div class="player" id="card-p2"><div class="crown" id="crown-p2"></div><div class="avatar">🧑‍⚕️</div><div class="name">محمد</div><div class="pts" id="pts-p2">0</div><div class="unit">نقطة</div><div class="meta" id="meta-p2"></div></div>
+    <div class="player" id="card-p2"><div class="crown" id="crown-p2"></div><div class="avatar fox" aria-label="محمد الثعلب">🦊</div><div class="name">محمد</div><div class="pts" id="pts-p2">0</div><div class="unit">نقطة</div><div class="meta" id="meta-p2"></div></div>
   </div>
   <div class="race"><div class="raceBar"><div id="raceP1"></div><div id="raceP2"></div></div><div id="leadLine"></div></div>
   <div class="rules">
