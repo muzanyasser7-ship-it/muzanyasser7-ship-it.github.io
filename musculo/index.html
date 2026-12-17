@@ -81,6 +81,18 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 .opt{display:block;width:100%;text-align:left;direction:ltr;background:#fffdf6;color:var(--ink);border:2px solid var(--line);margin:7px 0;font-weight:500;box-shadow:none;border-radius:14px}
 .opt.right{border-color:var(--green);background:#e9f4ee}
 .opt.wrong{border-color:#b03a3a;background:#fbeeee}
+.flashWrap{perspective:900px;margin:14px 0}
+.flash{position:relative;min-height:230px;cursor:pointer;transform-style:preserve-3d;transition:transform .55s}
+.flash.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;border:2px solid var(--gold)}
+.face.front{background:linear-gradient(160deg,#8c2434,#671826);color:#fff7e8}
+.face.back{background:#fbf3df;color:var(--ink);transform:rotateY(180deg)}
+.face .lbl{font-size:12px;font-weight:900;letter-spacing:.12em;opacity:.75;margin-bottom:10px}
+.face .big{font-size:26px;font-weight:900;line-height:1.5}
+.face.front .big{direction:ltr}
+.face .hint{margin-top:12px;font-size:14px;opacity:.85}
+.flashMeta{text-align:center;color:var(--muted);font-weight:800;margin:8px 0}
+button.known{background:var(--green)}
 footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:24px;line-height:1.9}
 footer .heart{color:var(--burg)}
 @media(max-width:430px){h1{font-size:34px}.player .pts{font-size:36px}.players{gap:7px}.vsMid{width:34px;height:34px;font-size:12px}.sheet{flex-direction:column;align-items:stretch}.sheet .row{flex-direction:row!important}}
@@ -125,8 +137,27 @@ footer .heart{color:var(--burg)}
 
 <div class="card">
   <h2><span class="ic">🦴</span>شيتات الكورس</h2>
-  <p class="explain">كل شيت ينزل بيظهر هنا طوالي: الأصلي، المترجم، المحاضرة، والاختبار.</p>
+  <p class="explain">كل شيت ينزل بيظهر هنا طوالي: الأصلي، المترجم، المحاضرة، بطاقات الحفظ، والاختبار.</p>
   <div id="sheets"></div>
+</div>
+
+<div class="card" id="cardsCard" style="display:none">
+  <h2><span class="ic">🃏</span><span id="cardsTitle"></span></h2>
+  <p class="explain">اضغط البطاقة عشان تتقلب: قدام المصطلح بالإنجليزي، وورا معناه وشرحه بالعربي. علّم «عرفتها» عشان تقدمك يتحفظ ويتزامن.</p>
+  <div class="flashMeta" id="cardsMeta"></div>
+  <div class="flashWrap"><div class="flash" id="flashCard">
+    <div class="face front"><div class="lbl">ENGLISH · اضغط للقلب</div><div class="big" id="cardFront"></div><div class="hint" id="cardHint"></div></div>
+    <div class="face back"><div class="lbl">المعنى والشرح</div><div class="big" id="cardBack"></div></div>
+  </div></div>
+  <div class="row">
+    <button id="btnCardPrev" class="ghost">→ القبلها</button>
+    <button id="btnCardKnown" class="known">عرفتها ✓</button>
+    <button id="btnCardNext" class="ghost">البعدها ←</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <button id="btnCardShuffle" class="ghost">🔀 اخلط البطاقات</button>
+    <button id="btnCloseCards" class="ghost">اقفل البطاقات</button>
+  </div>
 </div>
 
 <div class="card" id="quizCard" style="display:none">
@@ -135,7 +166,7 @@ footer .heart{color:var(--burg)}
   <div class="row"><button id="btnCloseQuiz" class="ghost">اقفل الاختبار</button></div>
 </div>
 
-<footer>منصة منفصلة عن سبورة الهيما — تحدي الموسكلو بين مزن ومحمد <span class="heart">🧡</span><br>شيت أصلي + مترجم + محاضرة + اختبار، أول بأول.</footer>
+<footer>منصة منفصلة عن سبورة الهيما — تحدي الموسكلو بين مزن ومحمد <span class="heart">🧡</span><br>شيت أصلي + مترجم + محاضرة + بطاقات حفظ + اختبار، أول بأول.</footer>
 </div>
 
 <script>
@@ -143,6 +174,7 @@ footer .heart{color:var(--burg)}
 /* ===== بيانات الشيتات: كل شيت جديد ينضاف هنا بنفس الشكل =====
    {id:'sheet-01', title:'...', titleEn:'...', pages:12,
     originalUrl:'', translatedUrl:'',
+    flashcards:[{front:'English term', back:'المعنى والشرح بالعربي', hint:'تلميح اختياري'}],
     quiz:[{q:'English question', options:['A','B','C','D','E'], answer:0, why:'شرح عربي'}]} */
 var SHEETS = [];
 fetch('sheets.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){ SHEETS=d||[]; render(); }).catch(function(){});
@@ -152,8 +184,8 @@ var TOPIC = 'musculo-challenge/muzn-mohamed-7f3a9c/state';
 var me = localStorage.getItem(KEY + ':me') || '';
 var state = load();
 
-function blank(){ return {p1:{readDays:{},quiz:{}}, p2:{readDays:{},quiz:{}}, updatedAt:0}; }
-function load(){ try{ var s = JSON.parse(localStorage.getItem(KEY)); if(s && s.p1 && s.p2) return s; }catch(e){} return blank(); }
+function blank(){ return {p1:{readDays:{},quiz:{},cards:{}}, p2:{readDays:{},quiz:{},cards:{}}, updatedAt:0}; }
+function load(){ try{ var s = JSON.parse(localStorage.getItem(KEY)); if(s && s.p1 && s.p2){ ['p1','p2'].forEach(function(k){ s[k].readDays=s[k].readDays||{}; s[k].quiz=s[k].quiz||{}; s[k].cards=s[k].cards||{}; }); return s; } }catch(e){} return blank(); }
 function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
 function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 
@@ -173,6 +205,11 @@ function merge(a,b){
     Object.keys(y.quiz||{}).forEach(function(k){
       var cur=x.quiz[k], inc=y.quiz[k];
       if(!cur || (inc.done && (!cur.done || (inc.at||0)<(cur.at||0)))) x.quiz[k]=JSON.parse(JSON.stringify(inc));
+    });
+    x.cards=x.cards||{};
+    Object.keys(y.cards||{}).forEach(function(k){
+      var set={}; (x.cards[k]||[]).concat(y.cards[k]||[]).forEach(function(i){ set[i]=1; });
+      x.cards[k]=Object.keys(set).map(Number).sort(function(m,n){return m-n;});
     });
   });
   out.updatedAt = Math.max(a.updatedAt||0, (b&&b.updatedAt)||0);
@@ -200,7 +237,7 @@ function render(){
 function renderSheets(){
   var box=document.getElementById('sheets');
   if(!SHEETS.length){
-    box.innerHTML='<div class="empty"><div class="emptyBone">🦴</div>لسه ما نزل أول شيت في كورس الموسكلو.<br>أول ما ينزل بيظهر هنا طوالي: الأصلي والمترجم والاختبار.<br><span class="badge">التحدي شغال من اسي بنقاط قراية اليوم</span></div>';
+    box.innerHTML='<div class="empty"><div class="emptyBone">🦴</div>لسه ما نزل أول شيت في كورس الموسكلو.<br>أول ما ينزل بيظهر هنا طوالي: الأصلي والمترجم وبطاقات الحفظ والاختبار.<br><span class="badge">التحدي شغال من اسي بنقاط قراية اليوم</span></div>';
     return;
   }
   box.innerHTML='';
@@ -210,18 +247,59 @@ function renderSheets(){
     var other = state[me==='p1'?'p2':'p1'].quiz[s.id];
     div.innerHTML='<div><div class="t">'+(i+1)+'. '+s.title+'</div><div class="d" dir="ltr" style="text-align:right">'+(s.titleEn||'')+'</div>'+
       '<div class="d">'+(mine&&mine.done?'<span class="done">إنت خلصته ✓ '+mine.score+'/'+s.quiz.length+'</span>':'لسه ما خلصته')+
-      ' · '+(other&&other.done?'هو خلصه ✓':'هو لسه')+'</div></div>';
+      ' · '+(other&&other.done?'هو خلصه ✓':'هو لسه')+((s.flashcards&&s.flashcards.length)?' · 🃏 عرفت '+(((me&&state[me].cards&&state[me].cards[s.id])||[]).length)+'/'+s.flashcards.length+' بطاقة':'')+'</div></div>';
     var col=document.createElement('div'); col.className='row'; col.style.flexDirection='column';
     if(s.originalUrl){ var bo=document.createElement('button'); bo.className='ghost'; bo.textContent='الشيت الأصلي ⬇';
       bo.onclick=function(){ downloadSheet(s.originalUrl,(s.id||'sheet')+'-original.pdf'); }; col.appendChild(bo); }
     if(s.translatedUrl){ var bt=document.createElement('button'); bt.textContent='الشيت المترجم ⬇';
       bt.onclick=function(){ downloadSheet(s.translatedUrl,(s.id||'sheet')+'-translated.pdf'); }; col.appendChild(bt); }
     if(s.lectureUrl){ var bl=document.createElement('button'); bl.className='lecture'; bl.textContent='المحاضرة ▶'; bl.onclick=function(){ window.open(s.lectureUrl,'_blank'); }; col.appendChild(bl); }
+    if(s.flashcards&&s.flashcards.length){ var bc=document.createElement('button'); bc.className='teal'; bc.textContent='بطاقات الحفظ 🃏';
+      bc.onclick=function(){ openCards(s); }; col.appendChild(bc); }
     if(s.quiz&&s.quiz.length){ var btn=document.createElement('button'); btn.className='ghost'; btn.textContent='الاختبار';
       btn.onclick=function(){ openQuiz(s); }; col.appendChild(btn); }
     div.appendChild(col); box.appendChild(div);
   });
 }
+
+var cardSheet=null, cardOrder=[], cardPos=0;
+function knownSet(){ return (me&&cardSheet&&state[me].cards&&state[me].cards[cardSheet.id])||[]; }
+function openCards(s){
+  if(!me){ alert('اختار إنت منو أول'); return; }
+  cardSheet=s; cardOrder=s.flashcards.map(function(_,i){return i;}); cardPos=0;
+  document.getElementById('cardsCard').style.display='';
+  document.getElementById('cardsTitle').textContent='بطاقات حفظ: '+s.title;
+  showCard();
+  document.getElementById('cardsCard').scrollIntoView({behavior:'smooth'});
+}
+function showCard(){
+  if(!cardSheet) return;
+  var idx=cardOrder[cardPos], c=cardSheet.flashcards[idx];
+  var el=document.getElementById('flashCard'); el.classList.remove('flipped');
+  document.getElementById('cardFront').textContent=c.front||'';
+  document.getElementById('cardHint').textContent=c.hint||'';
+  document.getElementById('cardBack').textContent=c.back||'';
+  var known=knownSet().indexOf(idx)>=0;
+  document.getElementById('cardsMeta').textContent='بطاقة '+(cardPos+1)+' من '+cardOrder.length+' · عرفت '+knownSet().length+'/'+cardSheet.flashcards.length+(known?' · دي عرفتها ✓':'');
+  document.getElementById('btnCardKnown').textContent=known?'عرفتها ✓ (اضغط للإلغاء)':'عرفتها ✓';
+}
+document.getElementById('flashCard').onclick=function(){ this.classList.toggle('flipped'); };
+document.getElementById('btnCardNext').onclick=function(){ if(cardSheet){ cardPos=(cardPos+1)%cardOrder.length; showCard(); } };
+document.getElementById('btnCardPrev').onclick=function(){ if(cardSheet){ cardPos=(cardPos-1+cardOrder.length)%cardOrder.length; showCard(); } };
+document.getElementById('btnCardShuffle').onclick=function(){
+  for(var i=cardOrder.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=cardOrder[i]; cardOrder[i]=cardOrder[j]; cardOrder[j]=t; }
+  cardPos=0; showCard();
+};
+document.getElementById('btnCardKnown').onclick=function(){
+  if(!me||!cardSheet) return;
+  state[me].cards=state[me].cards||{};
+  var idx=cardOrder[cardPos], arr=state[me].cards[cardSheet.id]||[];
+  var at=arr.indexOf(idx);
+  if(at>=0) arr.splice(at,1); else arr.push(idx);
+  state[me].cards[cardSheet.id]=arr.sort(function(m,n){return m-n;});
+  state.updatedAt=Date.now(); save(); publish(); showCard(); renderSheets();
+};
+document.getElementById('btnCloseCards').onclick=function(){ document.getElementById('cardsCard').style.display='none'; };
 
 function downloadSheet(url,name){
   fetch(url).then(function(r){return r.text();}).then(function(b64){
