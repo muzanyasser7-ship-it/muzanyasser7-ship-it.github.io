@@ -62,7 +62,6 @@ button.teal{background:var(--teal);box-shadow:0 5px 14px rgba(31,111,92,.22)}
 button.lecture{background:var(--gold);color:#4d3405;box-shadow:0 5px 14px rgba(199,154,59,.3)}
 button:disabled{opacity:.45;cursor:default;transform:none}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row button{flex:1}
-#btnRead{font-size:18px;padding:15px;background:linear-gradient(160deg,var(--burg2),var(--burg))}
 .explain{color:var(--muted);font-size:15px}
 .rules{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
 .rule{flex:1;min-width:140px;background:#fbf3df;border:1px dashed var(--gold);border-radius:14px;padding:9px 12px;text-align:center;font-size:14.5px}
@@ -128,11 +127,11 @@ footer .heart{color:var(--burg)}
   </div>
   <div class="race"><div class="raceBar"><div id="raceP1"></div><div id="raceP2"></div></div><div id="leadLine"></div></div>
   <div class="rules">
-    <div class="rule">📖 قراية اليوم<br><b>+10</b> نقاط</div>
+    <div class="rule">📖 قراية الشيت<br><b>+10</b> نقاط</div>
+    <div class="rule">🎬 حضور المحاضرة<br><b>+10</b> نقاط</div>
     <div class="rule">✅ إجابة صح أول محاولة<br><b>+5</b> نقاط</div>
     <div class="rule">🔁 الإعادة<br><b>تدريب</b> بلا نقاط</div>
   </div>
-  <div class="row"><button id="btnRead">قريت الليلة ✓</button></div>
 </div>
 
 <div class="card">
@@ -184,13 +183,15 @@ var TOPIC = 'musculo-challenge/muzn-mohamed-7f3a9c/state';
 var me = localStorage.getItem(KEY + ':me') || '';
 var state = load();
 
-function blank(){ return {p1:{readDays:{},quiz:{},cards:{}}, p2:{readDays:{},quiz:{},cards:{}}, updatedAt:0}; }
-function load(){ try{ var s = JSON.parse(localStorage.getItem(KEY)); if(s && s.p1 && s.p2){ ['p1','p2'].forEach(function(k){ s[k].readDays=s[k].readDays||{}; s[k].quiz=s[k].quiz||{}; s[k].cards=s[k].cards||{}; }); return s; } }catch(e){} return blank(); }
+function blank(){ return {p1:{readDays:{},quiz:{},cards:{},readSheets:{},lectures:{}}, p2:{readDays:{},quiz:{},cards:{},readSheets:{},lectures:{}}, updatedAt:0}; }
+function load(){ try{ var s = JSON.parse(localStorage.getItem(KEY)); if(s && s.p1 && s.p2){ ['p1','p2'].forEach(function(k){ s[k].readDays=s[k].readDays||{}; s[k].quiz=s[k].quiz||{}; s[k].cards=s[k].cards||{}; s[k].readSheets=s[k].readSheets||{}; s[k].lectures=s[k].lectures||{}; }); return s; } }catch(e){} return blank(); }
 function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
 function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 
 function points(p){
-  var n = Object.keys(p.readDays||{}).length * 10;
+  var n = Object.keys(p.readDays||{}).length * 10
+        + Object.keys(p.readSheets||{}).length * 10
+        + Object.keys(p.lectures||{}).length * 10;
   Object.keys(p.quiz||{}).forEach(function(k){ n += (p.quiz[k].score||0) * 5; });
   return n;
 }
@@ -202,6 +203,9 @@ function merge(a,b){
   ['p1','p2'].forEach(function(pid){
     var x=out[pid], y=(b&&b[pid])||{};
     Object.keys(y.readDays||{}).forEach(function(d){ x.readDays[d]=1; });
+    x.readSheets=x.readSheets||{}; x.lectures=x.lectures||{};
+    Object.keys(y.readSheets||{}).forEach(function(d){ x.readSheets[d]=1; });
+    Object.keys(y.lectures||{}).forEach(function(d){ x.lectures[d]=1; });
     Object.keys(y.quiz||{}).forEach(function(k){
       var cur=x.quiz[k], inc=y.quiz[k];
       if(!cur || (inc.done && (!cur.done || (inc.at||0)<(cur.at||0)))) x.quiz[k]=JSON.parse(JSON.stringify(inc));
@@ -220,7 +224,7 @@ function render(){
   ['p1','p2'].forEach(function(pid){
     document.getElementById('pts-'+pid).textContent = points(state[pid]);
     document.getElementById('meta-'+pid).textContent =
-      'أيام قراية: '+Object.keys(state[pid].readDays).length+' · شيتات مخلصة: '+sheetsDone(state[pid])+'/'+SHEETS.length;
+      'شيتات مقروءة: '+Object.keys(state[pid].readSheets||{}).length+' · محاضرات: '+Object.keys(state[pid].lectures||{}).length+' · شيتات مخلصة: '+sheetsDone(state[pid])+'/'+SHEETS.length;
     document.getElementById('card-'+pid).classList.toggle('me', me===pid);
   });
   var a=points(state.p1), b=points(state.p2);
@@ -228,16 +232,12 @@ function render(){
   var tot=Math.max(a+b,1); document.getElementById('raceP1').style.width=(a/tot*100)+'%'; document.getElementById('raceP2').style.width=(b/tot*100)+'%';
   document.getElementById('leadLine').textContent = a===b ? (a===0?'السباق لسه في خط البداية — أول نقطة بتكسر التعادل':'تعادل! منو بيكسره الليلة؟') : ((a>b?'مزن متقدمة بـ':'محمد متقدم بـ')+Math.abs(a-b)+' نقطة');
   document.getElementById('crown-p2').textContent = b>a ? '👑' : '';
-  var btn=document.getElementById('btnRead');
-  if(!me){ btn.disabled=true; btn.textContent='اختار إنت منو أول'; }
-  else if(state[me].readDays[today()]){ btn.disabled=true; btn.textContent='قريت الليلة ✓ اتحسبت'; }
-  else { btn.disabled=false; btn.textContent='قريت الليلة ✓ (+10)'; }
   renderSheets();
 }
 function renderSheets(){
   var box=document.getElementById('sheets');
   if(!SHEETS.length){
-    box.innerHTML='<div class="empty"><div class="emptyBone">🦴</div>لسه ما نزل أول شيت في كورس الموسكلو.<br>أول ما ينزل بيظهر هنا طوالي: الأصلي والمترجم وبطاقات الحفظ والاختبار.<br><span class="badge">التحدي شغال من اسي بنقاط قراية اليوم</span></div>';
+    box.innerHTML='<div class="empty"><div class="emptyBone">🦴</div>لسه ما نزل أول شيت في كورس الموسكلو.<br>أول ما ينزل بيظهر هنا طوالي: الأصلي والمترجم وبطاقات الحفظ والاختبار.<br><span class="badge">التحدي بيبدأ أول ما ينزل أول شيت</span></div>';
     return;
   }
   box.innerHTML='';
@@ -247,13 +247,33 @@ function renderSheets(){
     var other = state[me==='p1'?'p2':'p1'].quiz[s.id];
     div.innerHTML='<div><div class="t">'+(i+1)+'. '+s.title+'</div><div class="d" dir="ltr" style="text-align:right">'+(s.titleEn||'')+'</div>'+
       '<div class="d">'+(mine&&mine.done?'<span class="done">إنت خلصته ✓ '+mine.score+'/'+s.quiz.length+'</span>':'لسه ما خلصته')+
-      ' · '+(other&&other.done?'هو خلصه ✓':'هو لسه')+((s.flashcards&&s.flashcards.length)?' · 🃏 عرفت '+(((me&&state[me].cards&&state[me].cards[s.id])||[]).length)+'/'+s.flashcards.length+' بطاقة':'')+'</div></div>';
+      ' · '+(other&&other.done?'هو خلصه ✓':'هو لسه')+
+      ' · '+((me&&state[me].readSheets&&state[me].readSheets[s.id])?'قريت الشيت ✓':'لسه ما قريت الشيت')+
+      (s.lectureUrl?(' · '+((me&&state[me].lectures&&state[me].lectures[s.id])?'حضرت المحاضرة ✓':'لسه ما حضرت المحاضرة')):'')+((s.flashcards&&s.flashcards.length)?' · 🃏 عرفت '+(((me&&state[me].cards&&state[me].cards[s.id])||[]).length)+'/'+s.flashcards.length+' بطاقة':'')+'</div></div>';
     var col=document.createElement('div'); col.className='row'; col.style.flexDirection='column';
     if(s.originalUrl){ var bo=document.createElement('button'); bo.className='ghost'; bo.textContent='الشيت الأصلي ⬇';
       bo.onclick=function(){ downloadSheet(s.originalUrl,(s.id||'sheet')+'-original.pdf'); }; col.appendChild(bo); }
     if(s.translatedUrl){ var bt=document.createElement('button'); bt.textContent='الشيت المترجم ⬇';
       bt.onclick=function(){ downloadSheet(s.translatedUrl,(s.id||'sheet')+'-translated.pdf'); }; col.appendChild(bt); }
     if(s.lectureUrl){ var bl=document.createElement('button'); bl.className='lecture'; bl.textContent='المحاضرة ▶'; bl.onclick=function(){ window.open(s.lectureUrl,'_blank'); }; col.appendChild(bl); }
+    var br=document.createElement('button');
+    var iRead = me&&state[me].readSheets&&state[me].readSheets[s.id];
+    br.className=iRead?'known':'ghost'; br.textContent=iRead?'قريت الشيت ✓':'خلصت قراية الشيت ✓ (+10)';
+    br.onclick=function(){
+      if(!me){ alert('اختار إنت منو أول'); return; }
+      state[me].readSheets=state[me].readSheets||{};
+      if(state[me].readSheets[s.id]) delete state[me].readSheets[s.id]; else state[me].readSheets[s.id]=1;
+      state.updatedAt=Date.now(); save(); render(); publish();
+    }; col.appendChild(br);
+    if(s.lectureUrl){ var bw=document.createElement('button');
+      var iWatched = me&&state[me].lectures&&state[me].lectures[s.id];
+      bw.className=iWatched?'known':'ghost'; bw.textContent=iWatched?'حضرت المحاضرة ✓':'خلصت المحاضرة ✓ (+10)';
+      bw.onclick=function(){
+        if(!me){ alert('اختار إنت منو أول'); return; }
+        state[me].lectures=state[me].lectures||{};
+        if(state[me].lectures[s.id]) delete state[me].lectures[s.id]; else state[me].lectures[s.id]=1;
+        state.updatedAt=Date.now(); save(); render(); publish();
+      }; col.appendChild(bw); }
     if(s.flashcards&&s.flashcards.length){ var bc=document.createElement('button'); bc.className='teal'; bc.textContent='بطاقات الحفظ 🃏';
       bc.onclick=function(){ openCards(s); }; col.appendChild(bc); }
     if(s.quiz&&s.quiz.length){ var btn=document.createElement('button'); btn.className='ghost'; btn.textContent='الاختبار';
@@ -352,10 +372,6 @@ function finishQuiz(first){
 
 document.getElementById('btnMuzn').onclick=function(){ me='p1'; localStorage.setItem(KEY+':me',me); render(); };
 document.getElementById('btnMohamed').onclick=function(){ me='p2'; localStorage.setItem(KEY+':me',me); render(); };
-document.getElementById('btnRead').onclick=function(){
-  if(!me) return;
-  state[me].readDays[today()]=1; state.updatedAt=Date.now(); save(); render(); publish();
-};
 document.getElementById('btnCloseQuiz').onclick=function(){ document.getElementById('quizCard').style.display='none'; };
 
 /* ===== مزامنة MQTT خفيفة (نفس فكرة سبورة الهيما، موضوع منفصل تماماً) ===== */
