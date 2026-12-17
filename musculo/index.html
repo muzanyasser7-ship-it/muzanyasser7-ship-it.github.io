@@ -88,6 +88,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
     originalUrl:'', translatedUrl:'',
     quiz:[{q:'English question', options:['A','B','C','D','E'], answer:0, why:'شرح عربي'}]} */
 var SHEETS = [];
+fetch('sheets.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){ SHEETS=d||[]; render(); }).catch(function(){});
 
 var KEY = 'musculo-challenge-v1';
 var TOPIC = 'musculo-challenge/muzn-mohamed-7f3a9c/state';
@@ -151,12 +152,26 @@ function renderSheets(){
     div.innerHTML='<div><div class="t">'+(i+1)+'. '+s.title+'</div><div class="d" dir="ltr" style="text-align:right">'+(s.titleEn||'')+'</div>'+
       '<div class="d">'+(mine&&mine.done?'<span class="done">إنت خلصته ✓ '+mine.score+'/'+s.quiz.length+'</span>':'لسه ما خلصته')+
       ' · '+(other&&other.done?'هو خلصه ✓':'هو لسه')+'</div></div>';
-    var btn=document.createElement('button'); btn.textContent='الاختبار';
-    btn.onclick=function(){ openQuiz(s); };
-    div.appendChild(btn); box.appendChild(div);
+    var col=document.createElement('div'); col.className='row'; col.style.flexDirection='column';
+    if(s.originalUrl){ var bo=document.createElement('button'); bo.className='ghost'; bo.textContent='الشيت الأصلي ⬇';
+      bo.onclick=function(){ downloadSheet(s.originalUrl,(s.id||'sheet')+'-original.pdf'); }; col.appendChild(bo); }
+    if(s.translatedUrl){ var bt=document.createElement('button'); bt.textContent='الشيت المترجم ⬇';
+      bt.onclick=function(){ downloadSheet(s.translatedUrl,(s.id||'sheet')+'-translated.pdf'); }; col.appendChild(bt); }
+    if(s.quiz&&s.quiz.length){ var btn=document.createElement('button'); btn.className='ghost'; btn.textContent='الاختبار';
+      btn.onclick=function(){ openQuiz(s); }; col.appendChild(btn); }
+    div.appendChild(col); box.appendChild(div);
   });
 }
 
+function downloadSheet(url,name){
+  fetch(url).then(function(r){return r.text();}).then(function(b64){
+    var bin=atob(b64.replace(/\s/g,'')); var bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+    a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  }).catch(function(){ alert('التنزيل ما ظبط، جربي تاني'); });
+}
 var curSheet=null, curAnswers={};
 function openQuiz(s){
   if(!me){ alert('اختار إنت منو أول'); return; }
