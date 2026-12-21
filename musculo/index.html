@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#7a1f2b">
-<title>تحدي الموسكلو — مزن × محمد</title>
+<title>تحدي الموسكلو والبيسيك سكيل — مزن × محمد</title>
 <style>
 :root{--bg:#f6efe0;--paper:#fffdf6;--ink:#2b2118;--muted:#7a6a58;--burg:#7a1f2b;--burg2:#9b2c3d;--teal:#1f6f5c;--gold:#c79a3b;--gold2:#e8c877;--green:#2e6b4f;--line:#e7dcc6;--shadow:0 10px 28px rgba(90,55,15,.12)}
 *{box-sizing:border-box}
@@ -110,10 +110,10 @@ footer .heart{color:var(--burg)}
 <div class="wrap">
 <header class="hero">
   <div class="bones">🦴</div><div class="bones2">🦴</div>
-  <span class="eyebrow">MUSCULOSKELETAL · ATLAS</span>
-  <h1>تحدي الموسكلو</h1>
-  <div class="en">Musculoskeletal Course Challenge</div>
-  <div class="sub">عظام ومفاصل وعضلات… وسباق ما بيهدأ 🦴</div>
+  <span class="eyebrow">MUSCULOSKELETAL · BASIC SKILL</span>
+  <h1>تحدي الموسكلو والبيسيك سكيل</h1>
+  <div class="en">Musculoskeletal + Basic Skill Challenge</div>
+  <div class="sub">كورسين ماشين سوا… وسباق واحد ما بيهدأ 🦴🩺</div>
   <div class="vsRow"><span class="who queen">مزن 👸</span><span class="vs">VS</span><span class="who fox">محمد 🦊</span></div>
   <div class="sub">منو بيسبق التاني؟ <b>الليلة بنعرف</b></div>
 </header>
@@ -144,9 +144,15 @@ footer .heart{color:var(--burg)}
 </div>
 
 <div class="card">
-  <h2><span class="ic">🦴</span>شيتات الكورس</h2>
+  <h2><span class="ic">🦴</span>شيتات الموسكلو</h2>
   <p class="explain">كل شيت ينزل بيظهر هنا طوالي: الأصلي، المترجم، المحاضرة، بطاقات الحفظ، والاختبار.</p>
   <div id="sheets"></div>
+</div>
+
+<div class="card">
+  <h2><span class="ic">🩺</span>شيتات البيسيك سكيل</h2>
+  <p class="explain">الكورس التاني ماشي مع الموسكلو في نفس المنصة ونفس التحدي، وشيتاته منفصلة هنا عشان ما تتلخبط. كل شيت ينزل بيظهر طوالي: الأصلي، المترجم، المحاضرة، بطاقات الحفظ، والاختبار.</p>
+  <div id="basicSheets"></div>
 </div>
 
 <div class="card" id="cardsCard" style="display:none">
@@ -174,7 +180,7 @@ footer .heart{color:var(--burg)}
   <div class="row"><button id="btnCloseQuiz" class="ghost">اقفل الاختبار</button></div>
 </div>
 
-<footer>منصة منفصلة عن سبورة الهيما — تحدي الموسكلو بين مزن ومحمد <span class="heart">🧡</span><br>شيت أصلي + مترجم + محاضرة + بطاقات حفظ + اختبار، أول بأول.</footer>
+<footer>منصة منفصلة عن سبورة الهيما — تحدي الموسكلو والبيسيك سكيل بين مزن ومحمد <span class="heart">🧡</span><br>شيت أصلي + مترجم + محاضرة + بطاقات حفظ + اختبار، أول بأول.</footer>
 </div>
 
 <script>
@@ -186,6 +192,8 @@ footer .heart{color:var(--burg)}
     quiz:[{q:'English question', options:['A','B','C','D','E'], answer:0, why:'شرح عربي'}]} */
 var SHEETS = [];
 fetch('sheets.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){ SHEETS=d||[]; render(); }).catch(function(){});
+var BASIC = [];
+fetch('basic-skill.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){ BASIC=d||[]; render(); }).catch(function(){});
 
 var KEY = 'musculo-challenge-v1';
 var TOPIC = 'musculo-challenge/muzn-mohamed-7f3a9c/state';
@@ -233,7 +241,7 @@ function render(){
   ['p1','p2'].forEach(function(pid){
     document.getElementById('pts-'+pid).textContent = points(state[pid]);
     document.getElementById('meta-'+pid).textContent =
-      'شيتات مقروءة: '+Object.keys(state[pid].readSheets||{}).length+' · محاضرات: '+Object.keys(state[pid].lectures||{}).length+' · شيتات مخلصة: '+sheetsDone(state[pid])+'/'+SHEETS.length;
+      'شيتات مقروءة: '+Object.keys(state[pid].readSheets||{}).length+' · محاضرات: '+Object.keys(state[pid].lectures||{}).length+' · شيتات مخلصة: '+sheetsDone(state[pid])+'/'+(SHEETS.length+BASIC.length);
     document.getElementById('card-'+pid).classList.toggle('me', me===pid);
   });
   var a=points(state.p1), b=points(state.p2);
@@ -244,13 +252,15 @@ function render(){
   renderSheets();
 }
 function renderSheets(){
-  var box=document.getElementById('sheets');
-  if(!SHEETS.length){
-    box.innerHTML='<div class="empty"><div class="emptyBone">🦴</div>لسه ما نزل أول شيت في كورس الموسكلو.<br>أول ما ينزل بيظهر هنا طوالي: الأصلي والمترجم وبطاقات الحفظ والاختبار.<br><span class="badge">التحدي بيبدأ أول ما ينزل أول شيت</span></div>';
-    return;
-  }
+  renderList('sheets', SHEETS, '<div class="empty"><div class="emptyBone">🦴</div>لسه ما نزل أول شيت في كورس الموسكلو.<br>أول ما ينزل بيظهر هنا طوالي: الأصلي والمترجم وبطاقات الحفظ والاختبار.<br><span class="badge">التحدي بيبدأ أول ما ينزل أول شيت</span></div>');
+  renderList('basicSheets', BASIC, '<div class="empty"><div class="emptyBone">🩺</div>لسه ما نزل أول شيت في كورس البيسيك سكيل.<br>الكورس بيبدأ بكرة الثلاثاء 22 ديسمبر الساعة 12 ظهراً في قاعة المكتبة مع د. بثينة.<br>أول ما ينزل الشيت بيظهر هنا طوالي: الأصلي والمترجم وبطاقات الحفظ والاختبار.<br><span class="badge">نقاط البيسيك سكيل بتتحسب في نفس لوحة الصدارة</span></div>');
+}
+function renderList(boxId, list, emptyHtml){
+  var box=document.getElementById(boxId);
+  if(!box) return;
+  if(!list.length){ box.innerHTML=emptyHtml; return; }
   box.innerHTML='';
-  SHEETS.forEach(function(s,i){
+  list.forEach(function(s,i){
     var div=document.createElement('div'); div.className='sheet';
     var mine = me && state[me].quiz[s.id];
     var other = state[me==='p1'?'p2':'p1'].quiz[s.id];
