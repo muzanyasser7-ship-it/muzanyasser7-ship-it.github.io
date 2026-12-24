@@ -1,1 +1,82 @@
-{"currentYear":2,"note":"بيت السبورات: سنة ← سمستر ← كورس ← سبورة. لإضافة كورس جديد أضف عنصراً في courses داخل السمستر المناسب، ولإضافة سنة أضف عنصراً في years. الشيت الجديد يدخل سبورة كورسه، وأسطورى يعرض الكورس فقط.","platform":"أسطوري","years":[{"label":"السنة الأولى","semesters":[{"courses":[],"label":"السمستر الأول","semester":1},{"courses":[],"label":"السمستر الثاني","semester":2}],"year":1},{"label":"السنة الثانية","semesters":[{"courses":[{"boardUrl":"https://muzanyasser7-ship-it.github.io/musculo/","color":"#6d1220","icon":"bone","id":"musculoskeletal","nameAr":"لوحات العضلات والعظام","nameEn":"Musculoskeletal","note":"سبورة رحلة الهيكل: محطات ومحاضرات وألعاب","progressKey":"musculo-challenge-v1","progressTotal":5,"sheets":2,"sheetsLabel":"شيتان حتى الآن"},{"boardUrl":"https://muzanyasser7-ship-it.github.io/","color":"#14555a","icon":"blood","id":"haematology","nameAr":"لوحات الدم","nameEn":"Haematology","note":"سبورة الهيما","sheets":22,"sheetsLabel":"22 شيتاً مترجماً"},{"boardUrl":"https://muzanyasser7-ship-it.github.io/musculo/","color":"#c98a2d","icon":"stethoscope","id":"basic-skill","nameAr":"المهارات الأساسية","nameEn":"Basic Skill","note":"بدأ مع الموسكلو، وشيتاته تنزل في قسمه هناك","sheets":0,"sheetsLabel":"قسمه داخل سبورة الموسكلو"}],"label":"السمستر الأول","semester":3},{"courses":[],"label":"السمستر الثاني","semester":4}],"year":2},{"label":"السنة الثالثة","semesters":[{"courses":[],"label":"السمستر الأول","semester":5},{"courses":[],"label":"السمستر الثاني","semester":6}],"year":3}]}
+{
+ "currentYear": 2,
+ "note": "بيت السبورات: سنة ← سمستر ← كورس ← سبورة. لإضافة كورس جديد أضف عنصراً في courses داخل السمستر المناسب، ولإضافة سنة أضف عنصراً في years. الشيت الجديد يدخل سبورة كورسه، وأسطورى يعرض الكورس فقط.",
+ "platform": "أسطوري",
+ "years": [
+  {
+   "label": "السنة الأولى",
+   "semesters": [
+    {
+     "courses": [],
+     "label": "السمستر الأول",
+     "semester": 1
+    },
+    {
+     "courses": [],
+     "label": "السمستر الثاني",
+     "semester": 2
+    }
+   ],
+   "year": 1
+  },
+  {
+   "label": "السنة الثانية",
+   "semesters": [
+    {
+     "courses": [
+      {
+       "boardUrl": "https://muzanyasser7-ship-it.github.io/musculo/",
+       "color": "#6d1220",
+       "icon": "bone",
+       "id": "musculoskeletal",
+       "nameAr": "لوحات العضلات والعظام",
+       "nameEn": "Musculoskeletal",
+       "note": "سبورة رحلة الهيكل: محطات ومحاضرات وألعاب",
+       "progressKey": "musculo-challenge-v1",
+       "progressTotal": 5,
+       "sheets": 2,
+       "sheetsLabel": "شيتان حتى الآن",
+       "cover": "assets/cover-musculo.webp.txt"
+      },
+      {
+       "boardUrl": "https://muzanyasser7-ship-it.github.io/musculo/",
+       "color": "#c98a2d",
+       "icon": "stethoscope",
+       "id": "basic-skill",
+       "nameAr": "المهارات الأساسية",
+       "nameEn": "Basic Skill",
+       "note": "بدأ مع الموسكلو، وشيتاته تنزل في قسمه هناك",
+       "sheets": 0,
+       "sheetsLabel": "قسمه داخل سبورة الموسكلو",
+       "cover": "assets/cover-basic.webp.txt"
+      }
+     ],
+     "label": "السمستر الأول",
+     "semester": 3
+    },
+    {
+     "courses": [],
+     "label": "السمستر الثاني",
+     "semester": 4
+    }
+   ],
+   "year": 2
+  },
+  {
+   "label": "السنة الثالثة",
+   "semesters": [
+    {
+     "courses": [],
+     "label": "السمستر الأول",
+     "semester": 5
+    },
+    {
+     "courses": [],
+     "label": "السمستر الثاني",
+     "semester": 6
+    }
+   ],
+   "year": 3
+  }
+ ]
+}
