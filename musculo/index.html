@@ -171,7 +171,7 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12
 .timebar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width 1s linear}
 .note{font-size:.88rem;color:var(--mut);margin-top:10px}
 /* memory */
-.memgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;position:relative}
+.memround{margin-top:10px;font-weight:800;color:var(--burg);text-align:center}.memgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;position:relative}
 .flipcard{perspective:800px;background:none;border:0;padding:0;min-height:118px}
 .flip-in{position:relative;display:block;width:100%;height:118px;transition:transform .5s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
 .flipcard.flipped .flip-in{transform:rotateY(180deg)}
@@ -314,7 +314,7 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12
 <div class="overlay" id="pickOverlay"><div class="pick"><h2>منو الداخل؟</h2><p>اختار اسمك عشان نقاطك وتقدمك يتحسبوا ليك انت.</p><button type="button" class="b1" onclick="pick('p1')">أنا مزن</button><button type="button" class="b2" onclick="pick('p2')">أنا محمد</button></div></div>
 <script>
 'use strict';
-var VERSION='2026-12-24-board18';
+var VERSION='2026-12-25-board19';
 var PUB=false;
 var BASE=PUB?'../':'';
 var KEY='musculo-challenge-v1';
@@ -588,7 +588,7 @@ function refreshOffline(){var el=document.getElementById('offStatus');if(!el)ret
  }).catch(function(){el.textContent='تعذر فحص المحفوظ.';});}
 /* ===== Games: real mechanics, not quizzes ===== */
 var GAMES=[
- {id:'memory',ar:'ذاكرة العظام',desc:'اقلب البطاقات وطابق صورة العظمة باسمها',max:5,icon:'M5 4h11v16H5zM19 7v13H8M9 9h3M9 13h3'},
+ {id:'memory',ar:'ذاكرة العظام',desc:'كل عظام الشيتين على ثلاث جولات — طابق صورة العظمة باسمها',max:5,icon:'M5 4h11v16H5zM19 7v13H8M9 9h3M9 13h3'},
  {id:'hunt',ar:'صيد المَعلم',desc:'اضغط مكان المَعلم في الرسم التشريحي قبل ما يخلص الوقت',max:5,icon:'M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'},
  {id:'color',ar:'لوّن العظمة',desc:'اضغط العظمة الصح في اللوحة التشريحية فتتلون',max:5,icon:'M12 3l7 7-9 9H5v-5zM14 5l5 5M5 21h14'},
  {id:'race',ar:'سباق الرحلة',desc:'ارمِ النرد وجاوب صح عشان تتحرك — الغلط يرجعك',max:5,icon:'M5 5h14v14H5zM9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01'},
@@ -631,23 +631,19 @@ function boneSvg(cls){return '<svg class="'+(cls||'')+'" viewBox="0 0 24 24" fil
 
 function startGame(id){clearGameTimer();view.game=id;view.screen='game';
  var g={done:false,score:0,msg:'',t0:Date.now()};
- if(id==='memory'){var sts=sample(stations(),Math.min(6,stations().length));if(sts.length<6)sts=sts.concat([{ar:'الهيكل العظمي',en:'Skeleton',img:'logo-bone'}].slice(0,6-sts.length));
-  g.cards=shuffle(sts.map(function(st,i){return{pair:i,kind:'img',img:st.img};})
-   .concat(sts.map(function(st,i){return{pair:i,kind:'name',ar:st.ar,en:st.en};})));
-  g.open=[];g.matched={};g.moves=0;g.lock=false;}
+ if(id==='memory'){g.round=0;g.moves=0;g.totalPairs=0;memoryRound(g);}
  else if(id==='wordsearch'){buildWordSearch(g);}
- else if(id==='race'){g.pos=0;g.opp=0;g.rolling=false;g.dice=1;g.stars=0;g.rolls=0;g.q=null;g.correct=0;g.wrong=0;g.pendingRoll=0;
+ else if(id==='race'){g.pos=0;g.opp=0;g.rolling=false;g.dice=1;g.stars=0;g.rolls=0;g.q=null;g.correct=0;g.wrong=0;g.streak=0;g.pendingRoll=0;
   g.tiles=raceTiles();}
- else if(id==='maze'){buildMaze(g);}
- else if(id==='color'){g.regions=shuffle(COLOR_REGIONS.slice());g.i=0;g.mistakes=0;g.filled={};}
- else if(id==='order'){do{g.items=shuffle(stations().map(function(st,i){return{st:st,ord:i};}));}
-  while(g.items.every(function(it,i){return it.ord===i;}));g.attempts=0;g.checked=null;}
- else if(id==='hunt'){g.targets=sample(HUNT_TARGETS,6);g.i=0;g.hits=0;g.time=45;g.lock=false;}
+ else if(id==='maze'){g.level=1;g.totalStars=0;buildMaze(g);}
+ else if(id==='color'){g.regions=shuffle(COLOR_REGIONS.slice());g.i=0;g.mistakes=0;g.filled={};g.phase=1;}
+ else if(id==='order'){g.round=1;g.attempts=0;g.checked=null;orderRound(g);}
+ else if(id==='hunt'){g.targets=sample(HUNT_TARGETS,8);g.i=0;g.hits=0;g.time=60;g.misses=0;g.lock=false;}
  else if(id==='whoami'){var wc=allCards();
-  g.items=sample(wc,5).map(function(c){return{card:c,
+  g.items=sample(wc,Math.min(8,wc.length)).map(function(c){return{card:c,
    opts:shuffle(sample(wc.filter(function(x){return x.front!==c.front;}),3).concat([c]))};});
   g.i=0;g.clue=0;g.score=0;g.lock=false;}
- else if(id==='match'){var mc=sample(allCards(),6);
+ else if(id==='match'){var mc=sample(allCards(),8);
   g.terms=shuffle(mc);g.defs=shuffle(mc);g.matched={};g.mistakes=0;g.drag=null;}
  else if(id==='bingo'){var bc=sample(allCards(),24);
   g.cells=bc.slice(0,12).concat([null]).concat(bc.slice(12));
@@ -655,28 +651,46 @@ function startGame(id){clearGameTimer();view.game=id;view.screen='game';
  else if(id==='minute'){g.items=shuffle(allQuiz());g.i=0;g.correct=0;g.streak=0;g.bestStreak=0;g.time=60;g.lock=false;}
  else if(id==='spot'){buildSpot(g);}
  else if(id==='sequence'){var sh=sample(SHEETS.filter(function(x){return (x.lectureParts||[]).length>=5;}),1)[0]||SHEETS[0];
-  var parts=(sh.lectureParts||[]).slice(0,6);
+  var parts=(sh.lectureParts||[]).slice(0,8);
   g.sheetTitle=sh.title;
   do{g.items=shuffle(parts.map(function(pt,i){return{label:pt.label,ord:i};}));}
   while(g.items.every(function(it,i){return it.ord===i;}));g.attempts=0;}
  else if(id==='swipe'){var cards=allCards();
   g.items=shuffle(cards.map(function(c,i){var truth=i%2===0;
    var other=sample(cards.filter(function(x){return x.front!==c.front;}),1)[0];
-   return{front:c.front,back:truth?c.back:other.back,truth:truth};})).slice(0,12);
-  g.i=0;g.correct=0;g.streak=0;g.bestStreak=0;g.time=45;g.lock=false;}
+   return{front:c.front,back:truth?c.back:other.back,truth:truth};})).slice(0,16);
+  g.i=0;g.correct=0;g.streak=0;g.bestStreak=0;g.time=60;g.lock=false;}
  view.gstate=g;render();window.scrollTo({top:0});}
 
-/* ---------- 1) Memory: flip cards, match bone image to name ---------- */
-function memoryHtml(st){var pairs=Object.keys(st.matched).length;
- return '<div class="ghud" id="ghud">'+memoryHud(st)+'</div><div class="memgrid" id="memGrid">'+
+/* ---------- 1) Memory: all bones of both sheets, three rounds ---------- */
+var MEMORY_ROUNDS=[
+ {ar:'العظام الرئيسية',bones:[
+  {ar:'الترقوة',en:'Clavicle',img:'clavicle'},{ar:'لوح الكتف',en:'Scapula',img:'scapula'},
+  {ar:'عظم العضد',en:'Humerus',img:'humerus'},{ar:'الكعبرة',en:'Radius',img:'radius'},
+  {ar:'الزند',en:'Ulna',img:'ulna'}]},
+ {ar:'عظام الرسغ — الصف القريب',bones:[
+  {ar:'العظم القاربي',en:'Scaphoid',img:'scaphoid'},{ar:'العظم الهلالي',en:'Lunate',img:'lunate'},
+  {ar:'العظم المثلثي',en:'Triquetrum',img:'triquetrum'},{ar:'العظم الحمصي',en:'Pisiform',img:'pisiform'}]},
+ {ar:'عظام الرسغ واليد',bones:[
+  {ar:'العظم المربعي',en:'Trapezium',img:'trapezium'},{ar:'العظم شبه المنحرف',en:'Trapezoid',img:'trapezoid'},
+  {ar:'العظم الكبير',en:'Capitate',img:'capitate'},{ar:'العظم الكلابي',en:'Hamate',img:'hamate'},
+  {ar:'عظام المشط',en:'Metacarpals',img:'metacarpals'},{ar:'السلاميات',en:'Phalanges',img:'phalanges'}]}];
+function memoryRound(g){var bones=MEMORY_ROUNDS[g.round].bones;
+ g.cards=shuffle(bones.map(function(b,i){return{pair:i,kind:'img',img:b.img};})
+  .concat(bones.map(function(b,i){return{pair:i,kind:'name',ar:b.ar,en:b.en};})));
+ g.open=[];g.matched={};g.lock=false;}
+function memoryHtml(st){var round=MEMORY_ROUNDS[st.round];
+ return '<div class="ghud" id="ghud">'+memoryHud(st)+'</div>'+
+ '<div class="memround">الجولة '+(st.round+1)+' من '+MEMORY_ROUNDS.length+' · '+round.ar+'</div>'+
+ '<div class="memgrid" id="memGrid">'+
  st.cards.map(function(c,i){var open=st.open.indexOf(i)>=0||st.matched[c.pair];
   var face=c.kind==='img'
-   ?'<img data-b64="'+BASE+'assets/journey/'+c.img+'.webp.txt" alt="">'
+   ?'<img data-b64="'+BASE+'assets/games/memory/'+c.img+'.webp.txt" alt="">'
    :'<span class="memname">'+esc(c.ar)+'</span><span class="en memen">'+esc(c.en)+'</span>';
   return '<button type="button" class="flipcard'+(open?' flipped':'')+(st.matched[c.pair]?' matched':'')+'" data-mem="'+i+'" aria-label="بطاقة">'+
    '<span class="flip-in"><span class="fface ffront">'+boneSvg('memicon')+'</span>'+
    '<span class="fface fback">'+face+'</span></span></button>';}).join('')+'</div>';}
-function memoryHud(st){return 'أزواج: <b>'+Object.keys(st.matched).length+' / '+(st.cards.length/2)+'</b><span>محاولات: '+st.moves+'</span>';}
+function memoryHud(st){return 'أزواج: <b>'+(st.totalPairs+Object.keys(st.matched).length)+' / 15</b><span>محاولات: '+st.moves+'</span>';}
 function bindMemory(st){
  document.querySelectorAll('[data-mem]').forEach(function(b){b.onclick=function(){
   if(st.lock)return;var i=Number(b.dataset.mem),c=st.cards[i];
@@ -691,9 +705,13 @@ function bindMemory(st){
     els.forEach(function(el){el.classList.add('matched');var r=el.getBoundingClientRect(),gr=document.getElementById('memGrid').getBoundingClientRect();
      burst(document.getElementById('memGrid'),r.left-gr.left+r.width/2,r.top-gr.top+r.height/2);});
     hud(memoryHud(st));toast('زوج صح',true);
-    if(Object.keys(st.matched).length===st.cards.length/2)
-     setTimeout(function(){finishGame('memory',st.moves<=7?5:(st.moves<=10?4:(st.moves<=14?3:2)));},650);
-   },420);}
+    if(Object.keys(st.matched).length===st.cards.length/2){
+     st.totalPairs+=st.cards.length/2;
+     if(st.round<MEMORY_ROUNDS.length-1){
+      setTimeout(function(){st.round++;memoryRound(st);render();
+       toast('الجولة '+(st.round+1)+': '+MEMORY_ROUNDS[st.round].ar,true);},950);}
+     else setTimeout(function(){finishGame('memory',st.moves<=18?5:(st.moves<=24?4:(st.moves<=32?3:2)));},650);}}
+   ,420);}
   else{st.lock=true;els.forEach(function(el){el.classList.add('wiggle');});
    setTimeout(function(){els.forEach(function(el){el.classList.remove('flipped','wiggle');});
     st.open=[];st.lock=false;},820);}};});}
@@ -703,11 +721,12 @@ function buildWordSearch(g){var pool={};
  stations().forEach(function(st){st.en.split(/[^A-Za-z]+/).forEach(function(w){if(w.length>=4)pool[w.toUpperCase()]=1;});});
  allCards().forEach(function(c){c.front.split(/[^A-Za-z]+/).forEach(function(w){
   if(w.length>=5&&w.length<=9)pool[w.toUpperCase()]=1;});});
- var words=sample(Object.keys(pool),8);
- var size=Math.max(11,Math.max.apply(null,words.map(function(w){return w.length;}))+2),grid=[],placed=[],dirs=[[0,1],[1,0],[1,1]];
+ MEMORY_ROUNDS.forEach(function(r){r.bones.forEach(function(b){pool[b.en.toUpperCase()]=1;});});
+ var words=sample(Object.keys(pool),10);
+ var size=Math.max(11,Math.max.apply(null,words.map(function(w){return w.length;}))+2),grid=[],placed=[],dirs=[[0,1],[1,0],[1,1],[0,-1],[-1,0],[-1,-1]];
  for(var r=0;r<size;r++){grid.push([]);for(var c=0;c<size;c++)grid[r].push('');}
  words.forEach(function(w){for(var tries=0;tries<300;tries++){var d=dirs[Math.floor(Math.random()*dirs.length)];
-   var row=Math.floor(Math.random()*(size-d[0]*(w.length-1))),col=Math.floor(Math.random()*(size-d[1]*(w.length-1))),ok=true,cells=[];
+   var row=d[0]>=0?Math.floor(Math.random()*(size-d[0]*(w.length-1))):(w.length-1)+Math.floor(Math.random()*(size-(w.length-1)));var col=d[1]>=0?Math.floor(Math.random()*(size-d[1]*(w.length-1))):(w.length-1)+Math.floor(Math.random()*(size-(w.length-1))),ok=true,cells=[];
    for(var i=0;i<w.length;i++){var rr=row+d[0]*i,cc=col+d[1]*i;
     if(grid[rr][cc]&&grid[rr][cc]!==w[i]){ok=false;break;}cells.push(rr*size+cc);}
    if(ok){cells.forEach(function(cell,i){grid[Math.floor(cell/size)][cell%size]=w[i];});
@@ -757,7 +776,7 @@ function bindWordsearch(st){var grid=document.getElementById('wsGrid');if(!grid)
    toast('اصطدت '+hit.word,true);
    if(st.words.every(function(w){return w.found;}))
     setTimeout(function(){var secs=(Date.now()-st.t0)/1000;
-     finishGame('wordsearch',secs<=90?4:(secs<=160?3:2));},700);}
+     finishGame('wordsearch',secs<=120?4:(secs<=200?3:2));},700);}
   else if(cells.length>2)toast('ما كلمة من القائمة',false);}
  grid.addEventListener('pointerup',endDrag);grid.addEventListener('pointercancel',endDrag);
  on('wsDone',function(){var found=st.words.filter(function(w){return w.found;}).length;
@@ -811,7 +830,7 @@ function bindRace(st){var btn=document.getElementById('rollBtn');if(!btn)return;
   else done();}
  function oppTurn(){if(st.pos>=23){endRace(true);return;}
   setBtn('دور المنافس…',true);
-  setTimeout(function(){var roll=1+Math.floor(Math.random()*6);
+  setTimeout(function(){var roll=1+Math.floor(Math.random()*5);
    var dice=document.getElementById('dice');dice.classList.add('rolling');
    setTimeout(function(){dice.innerHTML=diceFace(roll);dice.classList.remove('rolling');
     stepMove('opp',roll,function(){
@@ -833,12 +852,12 @@ function bindRace(st){var btn=document.getElementById('rollBtn');if(!btn)return;
    b.classList.add(ok?'right':'wrong');
    box.querySelectorAll('[data-rq]').forEach(function(x){x.disabled=true;});
    setTimeout(function(){box.innerHTML='';st.rolling=false;
-    if(ok){st.correct++;hud(raceHud(st));
-     toast('صح: امشِ '+roll+' خانات',true);
-     stepMove('me',roll,function(){
+    if(ok){st.correct++;st.streak++;hud(raceHud(st));
+     toast('صح: امشِ '+(roll+(st.streak>0&&st.streak%3===0?1:0))+' خانات'+(st.streak>0&&st.streak%3===0?' (سلسلة +1)':''),true);
+     stepMove('me',roll+(st.streak>0&&st.streak%3===0?1:0),function(){
       if(st.pos>=23){endRace(true);return;}
       tileEffect(function(){if(st.pos>=23)endRace(true);else oppTurn();});});}
-    else{st.wrong++;hud(raceHud(st));
+    else{st.wrong++;st.streak=0;hud(raceHud(st));
      toast('غلط: ما بتتحرك بالنرد، وارجع خطوة',false);
      stepMove('me',-1,function(){oppTurn();});}},700);};});}
  btn.onclick=function(){if(st.rolling)return;st.rolling=true;st.rolls++;
@@ -851,7 +870,7 @@ function bindRace(st){var btn=document.getElementById('rollBtn');if(!btn)return;
   },720);};}
 
 /* ---------- 4) Maze: move the bone from clavicle to hand ---------- */
-function buildMaze(g){var cols=8,rows=10,cells=[];
+function buildMaze(g){var cols=g.level===2?9:8,rows=g.level===2?11:10,cells=[];
  for(var r=0;r<rows;r++){cells.push([]);for(var c=0;c<cols;c++)
   cells[r].push({v:false,w:[1,1,1,1]});} /* top right bottom left */
  var stack=[[0,0]];cells[0][0].v=true;
@@ -869,8 +888,9 @@ function buildMaze(g){var cols=8,rows=10,cells=[];
   var nr2=br+[-1,0,1,0][bd],nc2=bc+[0,1,0,-1][bd];
   if(nr2>=0&&nc2>=0&&nr2<rows&&nc2<cols){cells[br][bc].w[bd]=0;cells[nr2][nc2].w[opp]=0;}}
  g.cols=cols;g.rows=rows;g.cells=cells;g.px=0;g.py=0;g.moves=0;g.bumps=0;
- var terms=sample(allCards().map(function(c){return c.front;}).filter(function(f){return f.length<=22;}),5);
- var spots=shuffle([[2,6],[5,2],[7,5],[4,4],[8,1],[6,7],[3,3],[9,3]]);
+ var nStars=g.level===2?7:5;
+ var terms=sample(allCards().map(function(c){return c.front;}).filter(function(f){return f.length<=22;}),nStars);
+ var spots=shuffle([[2,6],[5,2],[7,5],[4,4],[8,1],[6,7],[3,3],[9,3],[10,7],[1,4]]).filter(function(sp){return sp[0]<rows&&sp[1]<cols;});
  g.stars=terms.map(function(t,i){return{term:t,r:spots[i][0],c:spots[i][1],got:false};});}
 function mazeHtml(st){
  var cells='';
@@ -889,7 +909,7 @@ function mazeHtml(st){
  '<div class="note">حرّك بالأسهم أو اسحب على المتاهة. اجمع النجوم الخمسة واوصل لليد تحت يمين.</div>'+
  '<button type="button" class="act ghost" id="mzGiveUp">أنهي اللعبة</button>';}
 function mazeHud(st){var got=st.stars.filter(function(s){return s.got;}).length;
- return 'نجوم: <b>'+got+' / 5</b><span>حركات: '+st.moves+'</span>';}
+ return 'المستوى '+st.level+' · نجوم: <b>'+got+' / '+st.stars.length+'</b><span>حركات: '+st.moves+'</span>';}
 function bindMaze(st){var box=document.getElementById('mazeBox'),player=document.getElementById('mzPlayer');
  if(!box||!player)return;
  function place(){player.style.left=((st.px+0.5)/st.cols*100)+'%';
@@ -908,9 +928,12 @@ function bindMaze(st){var box=document.getElementById('mazeBox'),player=document
    toast('نجمة: '+s.term,true);hud(mazeHud(st));}});
   if(st.py===st.rows-1&&st.px===st.cols-1){
    var got=st.stars.filter(function(s){return s.got;}).length;
+   st.totalStars+=got;
    burst(box,box.clientWidth-30,box.clientHeight-30);
-   toast('وصلت لليد',true);
-   setTimeout(function(){finishGame('maze',got===5?5:(got>=3?4:3));},800);}}
+   if(st.level===1){toast('وصلت — المستوى الثاني أكبر',true);
+    setTimeout(function(){st.level=2;buildMaze(st);render();},950);}
+   else{toast('وصلت لليد',true);
+    setTimeout(function(){finishGame('maze',st.totalStars>=11?5:(st.totalStars>=8?4:3));},800);}}}
  document.querySelectorAll('[data-mz]').forEach(function(b){
   b.onclick=function(){move(Number(b.dataset.mz));};});
  var tx=null,ty=null;
@@ -920,7 +943,7 @@ function bindMaze(st){var box=document.getElementById('mazeBox'),player=document
   if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;
   move(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0));});
  on('mzGiveUp',function(){var got=st.stars.filter(function(s){return s.got;}).length;
-  finishGame('maze',got>=4?3:(got>=2?2:1));});}
+  finishGame('maze',(st.totalStars+got)>=8?3:((st.totalStars+got)>=4?2:1));});}
 
 /* ---------- 5) Coloring: detailed anatomical plate, tap region to fill ---------- */
 var COLOR_REGIONS=[
@@ -938,7 +961,7 @@ function colorRegionAt(x,y){
  return hit;}
 function colorHtml(st){var cur=st.regions[st.i];
  return '<div class="ghud" id="ghud">'+colorHud(st)+'</div>'+
- '<div class="colorprompt">لوّن: <b>'+esc(cur.ar)+'</b> <span class="en">'+esc(cur.en)+'</span></div>'+
+ '<div class="colorprompt">'+(st.phase===2?'الجولة الثانية — بالعربي بس · ':'')+'لوّن: <b>'+esc(cur.ar)+'</b>'+(st.phase===1?' <span class="en">'+esc(cur.en)+'</span>':'')+'</div>'+
  '<div class="platewrap" id="colorWrap">'+
  '<img class="platebase" data-b64="'+BASE+'assets/games/color-base.webp.txt" alt="لوحة عظام الطرف العلوي">'+
  COLOR_REGIONS.map(function(rg){
@@ -947,7 +970,7 @@ function colorHtml(st){var cur=st.regions[st.i];
    (st.filled[rg.id]?'<span class="platelabel" style="left:'+(rg.label[0]/900*100)+'%;top:'+(rg.label[1]/1180*100)+'%">'+rg.en+'</span>':'');}).join('')+
  '</div>'+
  '<div class="note">اضغط على العظمة المطلوبة في اللوحة. الصح يلونها، والغلط يهز اللوحة.</div>';}
-function colorHud(st){return 'لوّنت: <b>'+st.i+' / '+st.regions.length+'</b><span>أخطاء: '+st.mistakes+'</span>';}
+function colorHud(st){return 'الجولة '+st.phase+' · لوّنت: <b>'+st.i+' / '+st.regions.length+'</b><span>أخطاء: '+st.mistakes+'</span>';}
 function bindColor(st){var wrap=document.getElementById('colorWrap');if(!wrap)return;
  wrap.addEventListener('pointerdown',function(e){
   var r=wrap.getBoundingClientRect();
@@ -962,25 +985,34 @@ function bindColor(st){var wrap=document.getElementById('colorWrap');if(!wrap)re
    lab.textContent=cur.en;wrap.appendChild(lab);
    burst(wrap,e.clientX-r.left,e.clientY-r.top);
    toast(cur.en+' اتلونت',true);hud(colorHud(st));
-   if(st.i>=st.regions.length)
-    setTimeout(function(){finishGame('color',Math.max(2,5-st.mistakes));},850);
+   if(st.i>=st.regions.length){
+    if(st.phase===1)setTimeout(function(){st.phase=2;st.i=0;st.filled={};
+     st.regions=shuffle(COLOR_REGIONS.slice());render();
+     toast('الجولة الثانية: بالعربي بس',true);},950);
+    else setTimeout(function(){finishGame('color',Math.max(2,5-Math.floor(st.mistakes/2)));},850);}
    else{var prompt=document.querySelector('.colorprompt'),nx=st.regions[st.i];
-    if(prompt)prompt.innerHTML='لوّن: <b>'+esc(nx.ar)+'</b> <span class="en">'+esc(nx.en)+'</span>';}}
+    if(prompt)prompt.innerHTML=(st.phase===2?'الجولة الثانية — بالعربي بس · ':'')+'لوّن: <b>'+esc(nx.ar)+'</b>'+(st.phase===1?' <span class="en">'+esc(nx.en)+'</span>':'');}}
   else{st.mistakes++;hud(colorHud(st));
    wrap.classList.remove('shake');void wrap.getBoundingClientRect();wrap.classList.add('shake');
    toast('دي ما '+cur.ar,false);}});}
 
 /* ---------- 6) Order: drag stations into body order ---------- */
+function orderRound(g){var src=g.round===1
+  ?stations().map(function(st){return{ar:st.ar,en:st.en,img:'journey/'+st.img};})
+  :MEMORY_ROUNDS[1].bones.concat(MEMORY_ROUNDS[2].bones.slice(0,4))
+   .map(function(b){return{ar:b.ar,en:b.en,img:'games/memory/'+b.img};});
+ do{g.items=shuffle(src.map(function(st,i){return{st:st,ord:i};}));}
+ while(g.items.every(function(it,i){return it.ord===i;}));}
 function orderHtml(st){
- return '<div class="ghud" id="ghud">محاولات: <b>'+st.attempts+'</b><span>اسحب من المقبض</span></div>'+
+ return '<div class="ghud" id="ghud">الجولة '+st.round+' · محاولات: <b>'+st.attempts+'</b><span>اسحب من المقبض</span></div>'+
  '<div class="orderlist" id="orderList">'+
  st.items.map(function(it){var mark=st.checked?(st.checked[it.ord]?' ok':' no'):'';
   return '<div class="orderitem'+mark+'" data-ord="'+it.ord+'">'+
    '<span class="draghandle" aria-hidden="true">⠿</span>'+
-   '<img data-b64="'+BASE+'assets/journey/'+it.st.img+'.webp.txt" alt="">'+
+   '<img data-b64="'+BASE+'assets/'+it.st.img+'.webp.txt" alt="">'+
    '<span class="ordername">'+esc(it.st.ar)+'</span><span class="en orderen">'+esc(it.st.en)+'</span></div>';}).join('')+
  '</div><button type="button" class="act" id="orderCheck">اتأكد من الترتيب</button>'+
- '<div class="note">رتب المحطات من الكتف لليد بالسحب لفوق وتحت.</div>';}
+ '<div class="note">'+(st.round===1?'رتب المحطات من الكتف لليد بالسحب لفوق وتحت.':'رتب عظام الرسغ الثمانية: الصف القريب ثم البعيد، من الإبهام للخنصر.')+'</div>';}
 function bindOrder(st){var list=document.getElementById('orderList');if(!list)return;
  list.querySelectorAll('.orderitem').forEach(function(item){
   item.addEventListener('pointerdown',function(e){
@@ -1003,7 +1035,7 @@ function bindOrder(st){var list=document.getElementById('orderList');if(!list)re
     item.classList.remove('dragging');item.style.transform='';item.style.zIndex='';
     st.items=Array.prototype.slice.call(list.children).map(function(el){
      var ord=Number(el.dataset.ord);
-     return{ord:ord,st:stations()[ord]};});}
+     return{ord:ord,st:st.items.filter(function(x){return x.ord===ord;})[0].st};});}
    item.addEventListener('pointermove',mv);
    item.addEventListener('pointerup',up);
    item.addEventListener('pointercancel',up);});});
@@ -1014,8 +1046,11 @@ function bindOrder(st){var list=document.getElementById('orderList');if(!list)re
    el.classList.toggle('ok',Number(el.dataset.ord)===i);
    el.classList.toggle('no',Number(el.dataset.ord)!==i);});
   hud('محاولات: <b>'+st.attempts+'</b><span>'+(allOk?'الترتيب صح':'في محطات في غير مكانها')+'</span>');
-  if(allOk){burst(list,list.clientWidth/2,60);toast('رتبت الرحلة صح',true);
-   setTimeout(function(){finishGame('order',st.attempts===1?3:(st.attempts===2?2:1));},800);}
+  if(allOk){burst(list,list.clientWidth/2,60);
+   if(st.round===1){toast('صح — الجولة الثانية عظام الرسغ',true);
+    setTimeout(function(){st.round=2;orderRound(st);render();},950);}
+   else{toast('رتبت الرحلة والرسغ صح',true);
+    setTimeout(function(){finishGame('order',st.attempts<=2?3:(st.attempts<=4?2:1));},800);}}
   else toast('لسه في ترتيب غلط — الأخضر في مكانه',false);});}
 
 /* ---------- 7) Hunt: tap the landmark on the detailed plate ---------- */
@@ -1048,7 +1083,7 @@ function bindHunt(st){var wrap=document.getElementById('huntWrap');if(!wrap)retu
  view.gtimer=setInterval(function(){st.time--;
   var bar=document.getElementById('huntTime');
   if(!bar){clearGameTimer();return;}
-  bar.style.width=Math.max(0,st.time/45*100)+'%';hud(huntHud(st));
+  bar.style.width=Math.max(0,st.time/60*100)+'%';hud(huntHud(st));
   if(st.time<=0){clearGameTimer();toast('الوقت خلص',false);
    setTimeout(function(){finishGame('hunt',Math.round(st.hits/st.targets.length*5));},600);}},1000);
  wrap.addEventListener('pointerdown',function(e){if(st.lock||st.time<=0)return;
@@ -1068,10 +1103,10 @@ function bindHunt(st){var wrap=document.getElementById('huntWrap');if(!wrap)retu
    setTimeout(function(){st.i++;st.lock=false;
     if(st.i>=st.targets.length)finishGame('hunt',Math.round(st.hits/st.targets.length*5));
     else{render();}},1000);}
-  else{var miss=document.createElement('span');miss.className='huntmiss2';
+  else{st.misses++;st.time=Math.max(1,st.time-2);hud(huntHud(st));var miss=document.createElement('span');miss.className='huntmiss2';
    miss.style.left=(x/900*100)+'%';miss.style.top=(y/1050*100)+'%';
    marks.appendChild(miss);
-   toast(dist<=120?'سخن — قريب شديد':(dist<=220?'دافي — قرب أكتر':'بارد — بعيد'),false);
+   toast((dist<=120?'سخن — قريب شديد':(dist<=220?'دافي — قرب أكتر':'بارد — بعيد'))+' · نقصت ثانيتين',false);
    wrap.classList.remove('shake');void wrap.getBoundingClientRect();wrap.classList.add('shake');}});}
 
 /* ---------- 8) Swipe: drag the card right=true, left=false ---------- */
@@ -1094,7 +1129,7 @@ function bindSwipe(st){clearGameTimer();
  view.gtimer=setInterval(function(){st.time--;
   var bar=document.getElementById('swipeTime');
   if(!bar){clearGameTimer();return;}
-  bar.style.width=Math.max(0,st.time/45*100)+'%';hud(swipeHud(st));
+  bar.style.width=Math.max(0,st.time/60*100)+'%';hud(swipeHud(st));
   if(st.time<=0)swipeFinish(st);},1000);
  function swipeFinish(st2){clearGameTimer();
   var ratio=st2.i?st2.correct/st2.i:0;
@@ -1267,9 +1302,10 @@ var SPOT_LABELS=[
  {en:'Acromion',x:470,y:85},{en:'Coracoid process',x:433,y:186},
  {en:'Glenoid cavity',x:408,y:242},{en:'Spine of the scapula',x:226,y:129},
  {en:'Head of humerus',x:651,y:113},{en:'Greater tubercle',x:757,y:138},
- {en:'Medial epicondyle',x:595,y:948},{en:'Capitulum',x:763,y:948}];
+ {en:'Medial epicondyle',x:595,y:948},{en:'Capitulum',x:763,y:948},
+ {en:'Inferior angle',x:163,y:643},{en:'Surgical neck',x:682,y:244}];
 function buildSpot(g){var idx=shuffle(SPOT_LABELS.map(function(_,i){return i;}));
- var wrong=idx.slice(0,3);
+ var wrong=idx.slice(0,4);
  var swapped=wrong.map(function(i,k){return wrong[(k+1)%wrong.length];});
  g.labels=SPOT_LABELS.map(function(lb,i){
   var wi=wrong.indexOf(i);
