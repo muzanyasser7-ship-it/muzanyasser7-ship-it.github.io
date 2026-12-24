@@ -1,11 +1,190 @@
 [
  {
   "id": "sheet-01",
-  "quiz": [],
-  "flashcards": [],
+  "quiz": [
+   {
+    "q": "Which bone is the only long bone ossified intramembranously?",
+    "options": [
+     "Scapula",
+     "Clavicle",
+     "Humerus",
+     "Radius",
+     "Ulna"
+    ],
+    "answer": 1,
+    "why": "الترقوة هي العظمة الطويلة الوحيدة التي تتعظم تعظماً غشائياً، وهي أول عظمة تبدأ التعظم وآخرها اكتمالاً عند 21 سنة تقريباً."
+   },
+   {
+    "q": "The clavicle connects the upper limb to the axial skeleton by articulating medially with the:",
+    "options": [
+     "Acromion",
+     "Glenoid cavity",
+     "Sternum",
+     "Coracoid process",
+     "Humerus"
+    ],
+    "answer": 2,
+    "why": "من الداخل تتمفصل الترقوة مع عظمة القص في المفصل القصي الترقوي، ومن الخارج مع النتوء الأخرمي."
+   },
+   {
+    "q": "The spine of the scapula divides its posterior surface into:",
+    "options": [
+     "Subscapular and infraspinous fossae",
+     "Supraspinous and infraspinous fossae",
+     "Glenoid and coracoid fossae",
+     "Anterior and posterior fossae",
+     "Supraglenoid and infraglenoid fossae"
+    ],
+    "answer": 1,
+    "why": "الشوكة تقسم اللوح إلى حفرة فوق الشوكة وحفرة تحت الشوكة."
+   },
+   {
+    "q": "Which muscle inserts into the coracoid process?",
+    "options": [
+     "Deltoid",
+     "Trapezius",
+     "Pectoralis minor",
+     "Biceps brachii",
+     "Coracobrachialis"
+    ],
+    "answer": 2,
+    "why": "النتئ الغرابي مرتكز للصدرية الصغرى، ومنشأ للغرابية العضدية وذات الرأسين."
+   },
+   {
+    "q": "The scapular notch is converted into a foramen transmitting the:",
+    "options": [
+     "Axillary nerve",
+     "Radial nerve",
+     "Suprascapular nerve",
+     "Ulnar nerve",
+     "Median nerve"
+    ],
+    "answer": 2,
+    "why": "الرباط المستعرض العلوي يجسر الثلمة الكتفية ويمر العصب فوق الكتف من الثقب."
+   },
+   {
+    "q": "The glenoid cavity is deepened by the:",
+    "options": [
+     "Coracoid process",
+     "Glenoid labrum",
+     "Acromion",
+     "Spine of scapula",
+     "Subscapular fossa"
+    ],
+    "answer": 1,
+    "why": "الشفا العنابي يعمّق التجويف العنابي لاستيعاب رأس العضد."
+   },
+   {
+    "q": "The supraglenoid tubercle gives origin to the long head of:",
+    "options": [
+     "Triceps brachii",
+     "Deltoid",
+     "Biceps brachii",
+     "Coracobrachialis",
+     "Pectoralis minor"
+    ],
+    "answer": 2,
+    "why": "الحديبة فوق العنابية منشأ الرأس الطويل لذات الرأسين، وتحت العنابية منشأ الرأس الطويل لثلاثية الرؤوس."
+   },
+   {
+    "q": "In a fracture of the middle third of the clavicle, the proximal fragment is displaced upward by the:",
+    "options": [
+     "Deltoid",
+     "Trapezius",
+     "Sternocleidomastoid",
+     "Pectoralis major",
+     "Gravity"
+    ],
+    "answer": 2,
+    "why": "القصية الترقوية الخشائية ترفع القطعة الداخلية، والدالية والجاذبية تنزلان الخارجية."
+   },
+   {
+    "q": "A clavicle fracture may cause fatal hemorrhage from injury to the:",
+    "options": [
+     "Axillary artery",
+     "Subclavian vein",
+     "Brachial artery",
+     "Cephalic vein",
+     "Radial artery"
+    ],
+    "answer": 1,
+    "why": "قد يصاب الوريد تحت الترقوي فيسبب نزيفاً قاتلاً أو خثاراً يؤدي لانصمام رئوي."
+   },
+   {
+    "q": "Paresthesia after clavicle fracture in the medial arm and forearm suggests injury to the:",
+    "options": [
+     "Upper trunk of brachial plexus",
+     "Lower trunk of brachial plexus",
+     "Radial nerve",
+     "Axillary nerve",
+     "Median nerve"
+    ],
+    "answer": 1,
+    "why": "إصابة الجذع السفلي للضفيرة العضدية تسبب تنميلاً في منطقة العصبين الجلديين العضدي والساعدي الإنسيين."
+   }
+  ],
+  "flashcards": [
+   {
+    "front": "Clavicle (collarbone)",
+    "back": "عظمة الترقوة: عظمة شائعة الكسر، تشكّل مع لوح الكتف الحزام الصدري (الكتفي) وتربط الطرف العلوي بعظمة القص.",
+    "hint": "جسر التواصل بين الذراع والجذع"
+   },
+   {
+    "front": "Sternoclavicular joint",
+    "back": "المفصل القصي الترقوي: مفصل الترقوة مع عظمة القص من الداخل، ويربط الطرف العلوي بالهيكل العظمي المحوري.",
+    "hint": "الطرف الداخلي للترقوة"
+   },
+   {
+    "front": "Acromioclavicular joint",
+    "back": "المفصل الأخرمي الترقوي: مفصل الترقوة مع النتوء الأخرمي للوح الكتف من الخارج.",
+    "hint": "الطرف الخارجي للترقوة"
+   },
+   {
+    "front": "Intramembranous ossification",
+    "back": "التعظم الغشائي: الترقوة هي العظمة الطويلة الوحيدة التي تتعظم بهذه الطريقة، وأول عظمة تبدأ التعظم في الجنين وآخرها اكتمالاً عند عمر 21 سنة تقريباً.",
+    "hint": "أول ما يبدأ وآخر ما يكتمل"
+   },
+   {
+    "front": "Spine of the scapula",
+    "back": "شوكة لوح الكتف: بروز مثلث يستمر جانبياً ليكوّن النتوء الأخرمي، ويقسم اللوح إلى حفرة فوق الشوكة وحفرة تحتها.",
+    "hint": "تقسم اللوح لحفرتين"
+   },
+   {
+    "front": "Acromion",
+    "back": "النتوء الأخرمي: النهاية الجانبية لشوكة لوح الكتف، يتمفصل مع الترقوة، منشأ للعضلة الدالية ومرتكز للعضلة شبه المنحرفة.",
+    "hint": "سقف الكتف"
+   },
+   {
+    "front": "Coracoid process",
+    "back": "النتئ الغرابي: منشأ العضلتين الغرابية العضدية وذات الرأسين العضدية، ومرتكز العضلة الصدرية الصغرى، وموقع ارتباط الأربطة الغرابية الترقوية والغرابية العضدية والغرابية الأخرمية والغشاء الضلعي الغرابي.",
+    "hint": "منقار الغراب"
+   },
+   {
+    "front": "Scapular notch",
+    "back": "الثلمة الكتفية: يجسرها الرباط المستعرض العلوي للوح الكتف فتتحول إلى ثقب يمر من خلاله العصب فوق الكتف.",
+    "hint": "العصب يمر تحت الجسر"
+   },
+   {
+    "front": "Glenoid cavity",
+    "back": "التجويف العنابي (الكتفي): يُعمَّق بواسطة الشفا العنابي ليستوعب رأس عظمة العضد.",
+    "hint": "صحن صغير لرأس كبير"
+   },
+   {
+    "front": "Supraglenoid & infraglenoid tubercles",
+    "back": "الحديبة فوق العنابية منشأ وتر الرأس الطويل لذات الرأسين العضدية، والحديبة تحت العنابية منشأ وتر الرأس الطويل لثلاثية الرؤوس العضدية.",
+    "hint": "فوق = ذات رأسين، تحت = ثلاثية"
+   },
+   {
+    "front": "Middle third of the clavicle",
+    "back": "الثلث الأوسط للترقوة: أشيع موقع لكسرها؛ تُزاح القطعة الداخلية لأعلى بالعضلة القصية الترقوية الخشائية والخارجية لأسفل بالدالية والجاذبية.",
+    "hint": "أشيع موقع للكسر"
+   }
+  ],
   "originalUrl": "sheets/sheet-01/original.pdf.txt",
-  "title": " Bones of the shoulder Girdle",
-  "titleEn": " Bones of the shoulder Girdle"
+  "title": "عظام الحزام الكتفي",
+  "titleEn": "Bones of the Shoulder Girdle",
+  "pages": 24,
+  "translatedUrl": "sheets/sheet-01/translated.pdf.txt"
  },
  {
   "id": "sheet-02",
