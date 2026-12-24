@@ -184,7 +184,14 @@
   "title": "عظام الحزام الكتفي",
   "titleEn": "Bones of the Shoulder Girdle",
   "pages": 24,
-  "translatedUrl": "sheets/sheet-01/translated.pdf.txt"
+  "translatedUrl": "sheets/sheet-01/translated.pdf.txt",
+  "originalPages": 24,
+  "originalAssets": "assets/original/sheet-01",
+  "translatedPages": 24,
+  "translatedAssets": "assets/translated/sheet-01",
+  "lectureUrl": "https://www.youtube.com/watch?v=ErPHBoc4Q7M&list=PL5Ituyh1PACIJOatl6zx8LHBTNdwkkM7G",
+  "lectureTitle": "د. أيمن خنفور — Clavicle + Scapula",
+  "lectureMeta": "المدة الإجمالية 1:27:04 · Clavicle عند 38:40 ثم Scapula عند 48:24"
  },
  {
   "id": "sheet-02",
@@ -386,6 +393,13 @@
   "title": "عظام الذراع والساعد",
   "titleEn": "Bones of the Arm and Forearm",
   "pages": 24,
-  "translatedUrl": "sheets/sheet-02/translated.pdf.txt"
+  "translatedUrl": "sheets/sheet-02/translated.pdf.txt",
+  "originalPages": 31,
+  "originalAssets": "assets/original/sheet-02",
+  "translatedPages": 24,
+  "translatedAssets": "assets/translated/sheet-02",
+  "lectureUrl": "https://www.youtube.com/watch?v=MkTfkgxzKCs&list=PL5Ituyh1PACIJOatl6zx8LHBTNdwkkM7G",
+  "lectureTitle": "د. أيمن خنفور — Humerus + Ulna + Radius + Hand",
+  "lectureMeta": "المدة الإجمالية 1:43:21 · يبدأ Humerus عند 35:56 ثم Ulna وRadius واليد"
  }
 ]
