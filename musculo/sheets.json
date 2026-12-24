@@ -188,10 +188,204 @@
  },
  {
   "id": "sheet-02",
-  "quiz": [],
-  "flashcards": [],
+  "quiz": [
+   {
+    "q": "The surgical neck of the humerus is in contact with the:",
+    "options": [
+     "Radial nerve",
+     "Axillary nerve and posterior humeral circumflex artery",
+     "Ulnar nerve",
+     "Median nerve",
+     "Musculocutaneous nerve"
+    ],
+    "answer": 1,
+    "why": "العنق الجراحي موقع شائع للكسر وبملامسة العصب الإبطي والشريان المنعطف العضدي الخلفي."
+   },
+   {
+    "q": "Which muscle inserts into the lesser tubercle?",
+    "options": [
+     "Supraspinatus",
+     "Infraspinatus",
+     "Teres minor",
+     "Subscapularis",
+     "Deltoid"
+    ],
+    "answer": 3,
+    "why": "الحديبة الصغرى مرتكز تحت الكتف، والكبرى ترتبط بها فوق الشوكة وتحت الشوكة والمدورة الصغرى."
+   },
+   {
+    "q": "The spiral groove contains the:",
+    "options": [
+     "Ulnar nerve",
+     "Radial nerve",
+     "Axillary nerve",
+     "Median nerve",
+     "Brachial artery"
+    ],
+    "answer": 1,
+    "why": "التلم الحلزوني يحتوي العصب الكعبري ويفصل رأسي ثلاثية الرؤوس الجانبي والإنسي."
+   },
+   {
+    "q": "The capitulum articulates with the:",
+    "options": [
+     "Trochlear notch of ulna",
+     "Head of radius",
+     "Olecranon",
+     "Coronoid process",
+     "Scaphoid"
+    ],
+    "answer": 1,
+    "why": "الرؤيس سطح جانبي كروي يتمفصل مع رأس الكعبرة، والبكرة مع الثلمة البكرية للزند."
+   },
+   {
+    "q": "The groove behind the medial epicondyle transmits the:",
+    "options": [
+     "Radial nerve",
+     "Axillary nerve",
+     "Ulnar nerve",
+     "Median nerve",
+     "Cephalic vein"
+    ],
+    "answer": 2,
+    "why": "خلف اللقيمة الإنسية تلم للعصب الزندي والشريان الزندي الجانبي العلوي."
+   },
+   {
+    "q": "Colles's fracture is a fracture of the distal end of the:",
+    "options": [
+     "Ulna",
+     "Humerus",
+     "Radius with dorsal and radial displacement of the hand",
+     "Scaphoid",
+     "Clavicle"
+    ],
+    "answer": 2,
+    "why": "كسر النهاية البعيدة للكعبرة مع إزاحة اليد ظهرياً وكعبرياً."
+   },
+   {
+    "q": "The distal end of the radius articulates with all the following EXCEPT:",
+    "options": [
+     "Scaphoid",
+     "Lunate",
+     "Triquetral",
+     "Pisiform",
+     "Articular disk side"
+    ],
+    "answer": 3,
+    "why": "تتمفصل مع الزورقي والهلالي والمثلثي ولا تشمل الحمصي."
+   },
+   {
+    "q": "The olecranon provides attachment for the:",
+    "options": [
+     "Biceps brachii",
+     "Brachialis",
+     "Triceps tendon",
+     "Pronator teres",
+     "Brachioradialis"
+    ],
+    "answer": 2,
+    "why": "النتئ الزجي موقع ارتباط وتر ثلاثية الرؤوس."
+   },
+   {
+    "q": "The radial notch of the ulna accommodates the:",
+    "options": [
+     "Trochlea",
+     "Head of radius at the proximal radioulnar joint",
+     "Capitulum",
+     "Coronoid process",
+     "Styloid process"
+    ],
+    "answer": 1,
+    "why": "الثلمة الكعبرية تستوعب رأس الكعبرة في المفصل الكعبري الزندي الداني."
+   },
+   {
+    "q": "Which carpal bone is a sesamoid in the flexor carpi ulnaris tendon?",
+    "options": [
+     "Scaphoid",
+     "Lunate",
+     "Pisiform",
+     "Hamate",
+     "Capitate"
+    ],
+    "answer": 2,
+    "why": "الحمصي عظم سمسمي داخل وتر قابضة الرسغ الزندية."
+   }
+  ],
+  "flashcards": [
+   {
+    "front": "Head of humerus",
+    "back": "رأس عظمة العضد: يتمفصل مع لوح الكتف في المفصل الحقاني العضدي (مفصل الكتف).",
+    "hint": "كرة المفصل الكروي"
+   },
+   {
+    "front": "Anatomic neck",
+    "back": "العنق التشريحي: انخفاض أسفل الرأس مباشرة، موقع ارتباط المحفظة الليفية للمفصل.",
+    "hint": "تحت الرأس مباشرة"
+   },
+   {
+    "front": "Greater tubercle",
+    "back": "الحديبة الكبرى: جانبية وأسفل العنق التشريحي، ترتبط بها فوق الشوكة وتحت الشوكة والمدورة الصغرى.",
+    "hint": "ثلاث عضلات كفة مدورة"
+   },
+   {
+    "front": "Lesser tubercle",
+    "back": "الحديبة الصغرى: في الجهة الأمامية الإنسية أسفل العنق التشريحي، مرتكز العضلة تحت الكتف.",
+    "hint": "أمامية إنسية"
+   },
+   {
+    "front": "Intertubercular (bicipital) groove",
+    "back": "التلم بين الحديبتين: يسكنه وتر الرأس الطويل لذات الرأسين ويجسره الرباط العضدي المستعرض؛ الصدرية الكبرى على شفته الجانبية والمدورة الكبرى على الإنسيّة والظهرية العريضة في قاعه.",
+    "hint": "سيدة بين عظمتين كبيرتين"
+   },
+   {
+    "front": "Surgical neck",
+    "back": "العنق الجراحي: منطقة ضيقة أسفل الحديبتين، موقع شائع للكسر، بملامسة العصب الإبطي والشريان المنعطف العضدي الخلفي.",
+    "hint": "كسر يهدد العصب الإبطي"
+   },
+   {
+    "front": "Spiral groove",
+    "back": "التلم الحلزوني: يحتوي العصب الكعبري، ويفصل منشأ الرأس الجانبي لثلاثية الرؤوس فوقه عن الرأس الإنسي تحته.",
+    "hint": "عصب الكعبرة يلتف حول العضد"
+   },
+   {
+    "front": "Trochlea & capitulum",
+    "back": "البكرة سطح إنسي بشكل بكرة يتمفصل مع الثلمة البكرية للزند، والرؤيس سطح جانبي كروي يتمفصل مع رأس الكعبرة.",
+    "hint": "بكرة للزند ورؤيس للكعبرة"
+   },
+   {
+    "front": "Medial epicondyle",
+    "back": "اللقيمة الإنسية: خلفها تلم للعصب الزندي والشريان الزندي الجانبي العلوي، وترتبط بها الرباط الجانبي الزندي والكابة المدورة والوتر المشترك لعضلات الساعد القابضة.",
+    "hint": "عظم النكتة Funny bone"
+   },
+   {
+    "front": "Colles's fracture",
+    "back": "كسر كوليس: كسر النهاية البعيدة للكعبرة مع إزاحة اليد ظهرياً وكعبرياً (تشوه شوكة الطعام).",
+    "hint": "شوكة الطعام المقلوبة"
+   },
+   {
+    "front": "Radial tuberosity",
+    "back": "الأحدوبة الكعبرية: بروز بيضاوي أسفل عنق الكعبرة مباشرة، موقع ارتباط وتر ذات الرأسين العضدية.",
+    "hint": "وتر ذات الرأسين"
+   },
+   {
+    "front": "Olecranon",
+    "back": "النتئ الزجي (الأوليكرانون): البروز المنحني خلف الكوع، موقع ارتباط وتر ثلاثية الرؤوس العضدية.",
+    "hint": "نقطة الكوع"
+   },
+   {
+    "front": "Carpal bones",
+    "back": "عظام الرسغ: صفان من أربعة من الجانبي للإنسي: الزورقي، الهلالي، المثلثي، الحمصي، ثم شبه المنحرف، المنحرفي، الكبير، الكلابي.",
+    "hint": "Sandra Likes to Pat Tom's Two Cold Hands"
+   },
+   {
+    "front": "Pisiform",
+    "back": "العظم الحمصي: عظم سمسمي داخل وتر قابضة الرسغ الزندية، وهو الوحيد من الصف الداني الذي لا يتمفصل مع الكعبرة.",
+    "hint": "سمسمي في وتر"
+   }
+  ],
   "originalUrl": "sheets/sheet-02/original.pdf.txt",
-  "title": "BONES OF THE ARM AND FOREARM",
-  "titleEn": "BONES OF THE ARM AND FOREARM"
+  "title": "عظام الذراع والساعد",
+  "titleEn": "Bones of the Arm and Forearm",
+  "pages": 24,
+  "translatedUrl": "sheets/sheet-02/translated.pdf.txt"
  }
 ]
