@@ -72,7 +72,7 @@ button{font:inherit;cursor:pointer}
 .foot{text-align:center;color:var(--mut);font-size:.85rem;margin-top:14px}
 nav.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(255,250,241,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);z-index:40}
 nav.bottom .in{max-width:520px;margin:0 auto;display:flex}
-nav.bottom button{flex:1;background:none;border:0;padding:9px 2px 12px;color:var(--mut);font-weight:700;font-size:.82rem;min-height:62px}
+nav.bottom button{flex:1;background:none;border:0;padding:9px 1px 12px;color:var(--mut);font-weight:700;font-size:.76rem;min-height:62px;white-space:nowrap}
 nav.bottom button .ic{display:flex;justify-content:center;line-height:1.25}
 nav.bottom button .ic svg{width:23px;height:23px}
 .refcta .bk{width:22px;height:22px;vertical-align:-5px;margin-inline-end:7px}
@@ -146,6 +146,30 @@ th{color:var(--burg)}
 .pick .b1{background:var(--burg);color:#fff}
 .pick .b2{background:#fff;color:var(--burg);border:2px solid var(--gold)}
 iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12px;background:#000}
+
+.gamerow{display:flex;align-items:center;gap:12px;width:100%;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:11px;text-align:start;min-height:76px}
+.gnum{font-family:"El Messiri",serif;font-size:1.35rem;font-weight:800;color:var(--gold);width:26px;text-align:center;flex:none}
+.gic{width:50px;height:50px;flex:none;border-radius:50%;background:#fff;border:2px solid var(--goldsoft);display:grid;place-items:center;color:var(--burg)}
+.gic svg{width:26px;height:26px}
+.gmeta{flex:1;min-width:0}.gname{display:block;font-family:"El Messiri",serif;font-size:1.22rem;font-weight:800;color:var(--burg);line-height:1.4}
+.gdesc{display:block;color:var(--mut);font-size:.9rem}.gbest{display:block;font-size:.84rem;font-weight:700;color:#8a6420}
+.garr{color:var(--burg);font-weight:800;font-size:1.2rem}
+.gprog{height:8px;background:#eee0c6;border-radius:99px;margin:14px 0 4px;overflow:hidden}.gprog i{display:block;height:100%;background:var(--burg);border-radius:99px;transition:width .35s}
+.gfeed{margin-top:14px;border-radius:12px;padding:12px 15px;font-weight:800;text-align:center}
+.gfeed.ok{background:#e7f4ec;color:var(--green);border:1.5px solid #bfe3cf}
+.gfeed.no{background:#fbeeec;color:#a93226;border:1.5px solid #f0c9c2}
+.gstreak{display:inline-block;background:var(--goldsoft);color:#8a6420;font-weight:800;border-radius:8px;padding:1px 10px}
+.memgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.memcard{min-height:92px;border-radius:12px;border:1.5px solid var(--goldsoft);background:var(--burg);color:#f3dfae;font-size:1.5rem;font-weight:800;padding:8px;word-break:break-word}
+.memcard.open{background:var(--paper);color:var(--ink);font-size:.86rem}
+.memcard.matched{background:#e7f4ec;border-color:#bfe3cf;color:var(--green)}
+.wsgrid{display:grid;gap:3px;margin-top:14px;direction:ltr;width:100%}
+.wscell{aspect-ratio:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:5px;font-weight:800;font-size:.8rem;color:var(--ink);padding:0;min-height:26px}
+.wscell.sel{background:var(--goldsoft);border-color:var(--gold)}
+.wscell.found{background:var(--burg);color:#fff;border-color:var(--burg)}
+.wswords{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.wswords span{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:3px 11px;font-size:.86rem;font-weight:700}
+.wswords span.found{background:#e7f4ec;color:var(--green);text-decoration:line-through}
 .note{font-size:.88rem;color:var(--mut);margin-top:10px}
 </style>
 </head>
@@ -155,7 +179,7 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12
 
 <script>
 'use strict';
-var VERSION='2026-12-24-public12';
+var VERSION='2026-12-24-public13';
 var PUB=true;
 var BASE=PUB?'../':'';
 var KEY='musculo-public-v1';
@@ -166,9 +190,9 @@ var me='p1';
 var SHEETS=[],BASIC=[],REFERENCE={},loadErr='';
 var state=load();
 var view={screen:'home',sheetIdx:0,stationId:null,list:'sheets',tool:'sheet',kind:'translated',page:1,zoom:false,refPage:1,cardPos:0,cardOrder:null,cardFlip:false,quiz:{},yt:null};
-function blankP(){return{readDays:{},quiz:{},cards:{},readSheets:{},lectures:{},mistakes:{},fixed:{},unknownCards:{},cardFixed:{}};}
+function blankP(){return{readDays:{},quiz:{},cards:{},readSheets:{},lectures:{},mistakes:{},fixed:{},unknownCards:{},cardFixed:{},games:{}};}
 function blank(){return{p1:blankP(),p2:blankP(),updatedAt:0};}
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.p1&&s.p2){['p1','p2'].forEach(function(k){var p=s[k];['readDays','quiz','cards','readSheets','lectures','mistakes','fixed','unknownCards','cardFixed'].forEach(function(f){p[f]=p[f]||{};});});return s;}}catch(e){}return blank();}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.p1&&s.p2){['p1','p2'].forEach(function(k){var p=s[k];['readDays','quiz','cards','readSheets','lectures','mistakes','fixed','unknownCards','cardFixed','games'].forEach(function(f){p[f]=p[f]||{};});});return s;}}catch(e){}return blank();}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function myP(){return state[me||'p1'];}
@@ -225,7 +249,7 @@ function openSheet(list,idx){view.list=list;view.sheetIdx=idx;view.stationId=nul
 function openStation(i){var st=stations()[i];if(!st)return;
  view.list='sheets';view.sheetIdx=st.sheet;view.stationId=st.id;view.tool='sheet';view.kind='translated';view.zoom=false;view.cardPos=0;view.cardOrder=null;view.cardFlip=false;view.yt=null;view.refPage=1;
  var pages=stationPages(curSheet(),curStation(),'translated');view.page=pages[0]||1;go('sheet');}
-function navHtml(){var items=[['home','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>','الرئيسية'],['compare','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M16 4v16M8 8h8M8 16h8"/></svg>','المقارنة']];
+function navHtml(){var items=[['home','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>','الرئيسية'],['games','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v4M6 13h4M16 11h.01M18.5 14h.01"/></svg>','الألعاب'],['compare','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M16 4v16M8 8h8M8 16h8"/></svg>','المقارنة']];
  
  items.push(['basic','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>','Basic Skill'],['offline','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>','بدون نت']);
  return items.map(function(it){var on=view.screen===it[0]||(it[0]==='home'&&view.screen==='sheet');
@@ -235,6 +259,8 @@ function render(){var app=document.getElementById('app');
  document.querySelectorAll('[data-nav]').forEach(function(b){b.onclick=function(){go(b.dataset.nav);};});
  if(view.screen==='home')app.innerHTML=homeHtml();
  else if(view.screen==='sheet')app.innerHTML=sheetHtml();
+ else if(view.screen==='games')app.innerHTML=gamesHtml();
+ else if(view.screen==='game')app.innerHTML=gameHtml();
  else if(view.screen==='compare')app.innerHTML=compareHtml();
  
  else if(view.screen==='basic')app.innerHTML=basicHtml();
@@ -376,6 +402,166 @@ function refreshOffline(){var el=document.getElementById('offStatus');if(!el)ret
   var total=allPageUrls().length;
   el.textContent=keys.length?('محفوظ في جهازك: '+keys.length+' من '+total+' صفحة ✓'):'لسه ما في شي محفوظ — '+total+' صفحة جاهزة للتنزيل.';
  }).catch(function(){el.textContent='تعذر فحص المحفوظ.';});}
+/* ===== Games ===== */
+var GAMES=[
+ {id:'landmark',ar:'سمّي المَعلم',desc:'وصف من الشيت، وانت تختار اسم المَعلم الصح',max:5,icon:'M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'},
+ {id:'boss',ar:'الزعيم الأخير',desc:'عشرة أسئلة من الشيتين، والفوز من سبعة',max:8,icon:'M4 18h16M4 18L3 8l6 4 3-7 3 7 6-4-1 10z'},
+ {id:'truefalse',ar:'صح ولا غلط سريع',desc:'عبارات سريعة، قرر قبل ما تفكر كتير',max:4,icon:'M13 2L4 14h6l-1 8 9-12h-6z'},
+ {id:'whoami',ar:'من أنا؟',desc:'تلميحات بتزيد، وكل ما خمنت بدري كسبت أكتر',max:4,icon:'M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7M12 17h.01M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z'},
+ {id:'memory',ar:'الذاكرة',desc:'طابق المصطلح بمعناه من البطاقات المقلوبة',max:3,icon:'M5 4h11v16H5zM19 7v13H8M8 9h5M8 13h5'},
+ {id:'order',ar:'رتّب الرحلة',desc:'رتب محطات العظام بترتيب الجسم',max:3,icon:'M5 19c4-1 3-6 7-7s3-6 7-7M5 19h.01M12 12h.01M19 5h.01'},
+ {id:'spot',ar:'اكتشف الخطأ',desc:'عبارات فيها أخطاء مخبية، اضغط الغلط بس',max:3,icon:'M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15.5 15.5L21 21M8.5 11h5'},
+ {id:'wordsearch',ar:'بحث الكلمات',desc:'لقى مصطلحات الشيتين المخبية في الشبكة',max:3,icon:'M4 4h16v16H4zM4 9h16M4 14h16M9 4v16M14 4v16'}];
+function gameDef(id){return GAMES.filter(function(g){return g.id===id;})[0];}
+function allCards(){var out=[];SHEETS.forEach(function(s){(s.flashcards||[]).forEach(function(c){out.push(c);});});return out;}
+function allQuiz(){var out=[];SHEETS.forEach(function(s){(s.quiz||[]).forEach(function(q){out.push(q);});});return out;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function sample(a,n){return shuffle(a).slice(0,n);}
+function gameBest(id){var g=(myP().games||{})[id];return g?g.best||0:0;}
+function finishGame(id,score){var g=gameDef(id),pts=Math.max(0,Math.min(g.max,Math.round(score)));
+ var p=myP();p.games=p.games||{};var prev=(p.games[id]||{}).best||0;
+ if(pts>prev)p.games[id]={best:pts,at:Date.now()};
+ view.gstate.done=true;view.gstate.pts=pts;view.gstate.newBest=pts>prev;touch();render();}
+function startGame(id){view.game=id;view.screen='game';var cards=allCards(),quiz=allQuiz(),g={i:0,score:0,done:false,msg:''};
+ if(id==='landmark'){g.items=sample(cards,8).map(function(c){var opts=sample(cards.filter(function(x){return x.front!==c.front;}),3).concat([c]);return{c:c,opts:shuffle(opts)};});}
+ else if(id==='boss'){g.items=sample(quiz,10);}
+ else if(id==='truefalse'){g.items=sample(cards,10).map(function(c,i){var truth=i%2===0,other=sample(cards.filter(function(x){return x.front!==c.front;}),1)[0];
+   return{front:c.front,back:truth?c.back:other.back,truth:truth};});g.items=shuffle(g.items);}
+ else if(id==='whoami'){g.items=sample(cards.filter(function(c){return c.hint;}),5).map(function(c){var opts=sample(cards.filter(function(x){return x.front!==c.front;}),3).concat([c]);return{c:c,opts:shuffle(opts),hints:1};});}
+ else if(id==='memory'){var cs=sample(cards,6);g.cards=shuffle(cs.map(function(c,i){return{pair:i,txt:c.front,side:'f'};}).concat(cs.map(function(c,i){return{pair:i,txt:shortBack(c),side:'b'};})));
+  g.open=[];g.matched={};g.moves=0;}
+ else if(id==='order'){g.items=shuffle(stations().map(function(st,i){return{st:st,ord:i};}));g.picked=[];g.wrong=0;}
+ else if(id==='spot'){var cs2=sample(cards,8);g.items=cs2.map(function(c,i){var wrong=i<3,other=sample(cards.filter(function(x){return x.front!==c.front;}),1)[0];
+   return{front:c.front,back:wrong?other.back:c.back,wrong:wrong,found:false,hit:false};});g.items=shuffle(g.items);g.found=0;g.mistakes=0;}
+ else if(id==='wordsearch'){buildWordSearch(g);}
+ view.gstate=g;render();window.scrollTo({top:0});}
+function shortBack(c){return (c.hint||c.back||'').slice(0,64);}
+function buildWordSearch(g){var words=['CLAVICLE','SCAPULA','HUMERUS','RADIUS','ULNA','ACROMION','CORACOID','GLENOID','OLECRANON','PISIFORM'];
+ var size=12,grid=[],placed=[];
+ for(var r=0;r<size;r++){grid.push([]);for(var c=0;c<size;c++)grid[r].push('');}
+ words.forEach(function(w){for(var tries=0;tries<200;tries++){var horiz=Math.random()<0.5;
+   var row=Math.floor(Math.random()*(horiz?size:size-w.length)),col=Math.floor(Math.random()*(horiz?size-w.length:size)),ok=true,cells=[];
+   for(var i=0;i<w.length;i++){var rr=horiz?row:row+i,cc=horiz?col+i:col;
+    if(grid[rr][cc]&&grid[rr][cc]!==w[i]){ok=false;break;}cells.push(rr*size+cc);}
+   if(ok){cells.forEach(function(cell,i){grid[Math.floor(cell/size)][cell%size]=w[i];});
+    placed.push({word:w,cells:cells,found:false});break;}}});
+ var letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+ for(var r2=0;r2<size;r2++)for(var c2=0;c2<size;c2++)if(!grid[r2][c2])grid[r2][c2]=letters[Math.floor(Math.random()*26)];
+ g.grid=grid;g.words=placed;g.sel={};g.size=size;}
+function gamesHtml(){if(!SHEETS.length)return '<div class="empty">جاري تحميل الألعاب…</div>';
+ return '<h1 class="title">الألعاب</h1><div class="sub">مرتبة من الأحلى للأخف — اختار لعبتك والعب بمحتوى الشيتين</div>'+
+ GAMES.map(function(g,i){var best=gameBest(g.id);
+  return '<button type="button" class="gamerow" data-game="'+g.id+'"><span class="gnum">'+(i+1)+'</span>'+
+  '<span class="gic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+g.icon+'"/></svg></span>'+
+  '<span class="gmeta"><span class="gname">'+g.ar+'</span><span class="gdesc">'+g.desc+'</span>'+
+  '<span class="gbest">'+(best?('أفضل نتيجة: '+best+' / '+g.max):'لسه ما لعبتها')+'</span></span><span class="garr">←</span></button>';}).join('');}
+function gameHead(g){return '<button type="button" class="back" id="backGames">→ الألعاب</button><h1 class="title">'+g.ar+'</h1><div class="sub">'+g.desc+'</div>';}
+function gameDoneHtml(g){var st=view.gstate;
+ return '<div class="card" style="text-align:center"><h2>'+(st.win===false?'الزعيم كسب الجولة دي':'خلصت اللعبة')+'</h2>'+
+ '<div class="scorebox">نتيجتك: '+st.pts+' / '+g.max+(st.newBest?' · أفضل نتيجة جديدة':'')+'</div>'+
+ '<div class="row"><button type="button" class="act" id="gameAgain">العب تاني</button><button type="button" class="act ghost" id="backGames2">كل الألعاب</button></div></div>';}
+function gameHtml(){var g=gameDef(view.game),st=view.gstate;
+ if(!g||!st)return gamesHtml();
+ if(st.done)return gameHead(g)+gameDoneHtml(g);
+ var body='';
+ if(g.id==='landmark'||g.id==='whoami'){var it=st.items[st.i];
+  var clue=g.id==='landmark'?('<div class="why en">'+esc(it.c.back)+'</div>')
+   :('<div class="why en">'+esc(it.c.hint)+'</div>'+(it.hints>1?'<div class="why en">'+esc(it.c.back)+'</div>':'')+
+     (it.hints<2?'<button type="button" class="act ghost" id="moreHint">تلميح تاني (نقاط أقل)</button>':''));
+  body='<div class="note">سؤال '+(st.i+1)+' / '+st.items.length+' · صح لحدي اسّي: '+st.score+'</div>'+clue+
+   it.opts.map(function(o,oi){return '<button type="button" class="opt en" data-gopt="'+oi+'">'+esc(o.front)+'</button>';}).join('')+
+   (st.msg?'<div class="note">'+st.msg+'</div>':'');}
+ else if(g.id==='boss'){var q=st.items[st.i];
+  body='<div class="note">سؤال '+(st.i+1)+' / '+st.items.length+' · صح: '+st.score+' · الفوز من 7</div>'+
+  '<div class="q"><p class="qt en">'+esc(q.q)+'</p>'+
+  q.options.map(function(o,oi){return '<button type="button" class="opt en" data-gopt="'+oi+'"><span class="letter">'+'ABCDE'[oi]+'</span>'+esc(o)+'</button>';}).join('')+'</div>'+
+  (st.msg?'<div class="note">'+st.msg+'</div>':'');}
+ else if(g.id==='truefalse'){var t=st.items[st.i];
+  body='<div class="note">عبارة '+(st.i+1)+' / '+st.items.length+' · صح: '+st.score+'</div>'+
+  '<div class="why en"><b>'+esc(t.front)+'</b><br>'+esc(t.back)+'</div>'+
+  '<div class="row"><button type="button" class="act" data-tf="1">صح</button><button type="button" class="act ghost" data-tf="0">غلط</button></div>'+
+  (st.msg?'<div class="note">'+st.msg+'</div>':'');}
+ else if(g.id==='memory'){
+  body='<div class="note">طابق المصطلح بمعناه · محاولات: '+st.moves+' · أزواج: '+Object.keys(st.matched).length+' / 6</div>'+
+  '<div class="memgrid">'+st.cards.map(function(c,i){var open=st.open.indexOf(i)>=0||st.matched[c.pair];
+   return '<button type="button" class="memcard'+(open?' open':'')+(st.matched[c.pair]?' matched':'')+'" data-mem="'+i+'">'+(open?('<span class="en">'+esc(c.txt)+'</span>'):'؟')+'</button>';}).join('')+'</div>';}
+ else if(g.id==='order'){
+  body='<div class="note">اضغط المحطات بترتيب الجسم من الكتف لليد · اخترت '+st.picked.length+' / '+st.items.length+'</div>'+
+  st.items.map(function(it,i){var picked=st.picked.indexOf(i)>=0;
+   return '<button type="button" class="opt'+(picked?' right':'')+'" data-order="'+i+'" '+(picked?'disabled':'')+'>'+esc(it.st.ar)+' <span class="en" style="color:var(--mut)">'+esc(it.st.en)+'</span>'+(picked?' ✓':'')+'</button>';}).join('')+
+  (st.msg?'<div class="note">'+st.msg+'</div>':'');}
+ else if(g.id==='spot'){
+  body='<div class="note">في 3 عبارات غلط مخبية — اضغط الغلط بس · لقيت '+st.found+' / 3</div>'+
+  st.items.map(function(it,i){var cls='opt en'+(it.found?' wrong':(it.hit?' right':''));
+   return '<button type="button" class="'+cls+'" data-spot="'+i+'"><b>'+esc(it.front)+'</b><br>'+esc(it.back)+'</button>';}).join('')+
+  (st.msg?'<div class="note">'+st.msg+'</div>':'');}
+ else if(g.id==='wordsearch'){
+  body='<div class="note">اضغط حروف الكلمة كلها عشان تتحسب · لقيت '+st.words.filter(function(w){return w.found;}).length+' / '+st.words.length+'</div>'+
+  '<div class="wsgrid" style="grid-template-columns:repeat('+st.size+',1fr)">'+
+  st.grid.map(function(row,r){return row.map(function(ch,c){var cell=r*st.size+c;
+   var found=st.words.some(function(w){return w.found&&w.cells.indexOf(cell)>=0;});
+   return '<button type="button" class="wscell'+(st.sel[cell]?' sel':'')+(found?' found':'')+'" data-ws="'+cell+'">'+ch+'</button>';}).join('');}).join('')+'</div>'+
+  '<div class="wswords">'+st.words.map(function(w){return '<span class="en'+(w.found?' found':'')+'">'+w.word+'</span>';}).join('')+'</div>'+
+  '<button type="button" class="act ghost" id="wsClear">امسح التحديد</button><button type="button" class="act" id="wsDone">خلصت</button>';}
+ var total=(st.items?st.items.length:(g.id==='memory'?6:(g.id==='wordsearch'?st.words.length:0)));
+ var doneN=g.id==='memory'?Object.keys(st.matched).length:(g.id==='wordsearch'?st.words.filter(function(w){return w.found;}).length:(g.id==='order'?st.picked.length:(g.id==='spot'?st.found:st.i)));
+ var prog=total?'<div class="gprog"><i style="width:'+Math.round(doneN/total*100)+'%"></i></div>':'';
+ var feed=st.feed?'<div class="gfeed '+(st.feed.ok?'ok':'no')+'">'+esc(st.feed.txt)+'</div>':'';
+ return gameHead(g)+prog+body+feed;}
+function answer(ok,txt,total){var st=view.gstate;if(st.locked)return;st.locked=true;
+ st.streak=ok?st.streak+1:0;
+ st.feed={ok:ok,txt:txt+(ok&&st.streak>=3?' · سلسلة '+st.streak+' صح متتالية':'')};
+ render();setTimeout(function(){st.locked=false;st.feed=null;nextOrFinish(total);},950);}
+function nextOrFinish(total){var st=view.gstate;st.i++;
+ if(st.i>=total){var g=gameDef(view.game);
+  var pts=g.id==='boss'?Math.round(st.score/10*g.max):Math.round(st.score/total*g.max);
+  if(g.id==='boss')st.win=st.score>=7;
+  finishGame(view.game,pts);}else render();}
+function bindGames(){
+ document.querySelectorAll('[data-game]').forEach(function(b){b.onclick=function(){startGame(b.dataset.game);};});
+ on('backGames',function(){go('games');});on('backGames2',function(){go('games');});
+ on('gameAgain',function(){startGame(view.game);});
+ var st=view.gstate;if(!st||st.done)return;
+ document.querySelectorAll('[data-gopt]').forEach(function(b){b.onclick=function(){
+  var oi=Number(b.dataset.gopt);
+  if(view.game==='boss'){var q=st.items[st.i],ok=oi===q.answer;if(ok)st.score++;answer(ok,ok?'صح':'غلط — الصح: '+q.options[q.answer],st.items.length);}
+  else{var it=st.items[st.i],right=it.opts[oi].front===it.c.front;
+   if(right)st.score+=view.game==='whoami'?(it.hints>1?0.5:1):1;
+   answer(right,right?'صح':'غلط — الصح: '+it.c.front,st.items.length);}};});
+ on('moreHint',function(){st.items[st.i].hints=2;render();});
+ document.querySelectorAll('[data-tf]').forEach(function(b){b.onclick=function(){
+  var said=b.dataset.tf==='1',it=st.items[st.i];
+  var ok=said===it.truth;if(ok)st.score++;answer(ok,ok?'صح':'غلط — العبارة '+(it.truth?'صح':'غلط'),st.items.length);};});
+ document.querySelectorAll('[data-mem]').forEach(function(b){b.onclick=function(){
+  var i=Number(b.dataset.mem),c=st.cards[i];
+  if(st.matched[c.pair]||st.open.indexOf(i)>=0||st.open.length>=2)return;
+  st.open.push(i);render();
+  if(st.open.length===2){st.moves++;var a=st.cards[st.open[0]],bb=st.cards[st.open[1]];
+   if(a.pair===bb.pair&&a.side!==bb.side){st.matched[a.pair]=1;st.open=[];st.feed={ok:true,txt:'زوج صح'};
+    if(Object.keys(st.matched).length===6){finishGame('memory',st.moves<=9?3:(st.moves<=13?2:1));return;}render();}
+   else{st.feed={ok:false,txt:'ما زوج — ركز في الأماكن'};render();setTimeout(function(){st.open=[];st.feed=null;render();},850);}}};});
+ document.querySelectorAll('[data-order]').forEach(function(b){b.onclick=function(){
+  var i=Number(b.dataset.order);
+  if(st.items[i].ord===st.picked.length){st.picked.push(i);st.feed={ok:true,txt:'محطة صح'};
+   if(st.picked.length===st.items.length){finishGame('order',st.wrong===0?3:(st.wrong<=2?2:1));return;}}
+  else{st.wrong++;st.feed={ok:false,txt:'ما دي المحطة الجاية — فكر في ترتيب الجسم'};}
+  render();};});
+ document.querySelectorAll('[data-spot]').forEach(function(b){b.onclick=function(){
+  var it=st.items[Number(b.dataset.spot)];if(it.found||it.hit)return;
+  if(it.wrong){it.found=true;st.found++;st.feed={ok:true,txt:'لقيت غلط'};
+   if(st.found===3){finishGame('spot',st.mistakes===0?3:(st.mistakes<=2?2:1));return;}}
+  else{it.hit=true;st.mistakes++;st.feed={ok:false,txt:'دي عبارة صح، ما تضغطها'};}
+  render();};});
+ document.querySelectorAll('[data-ws]').forEach(function(b){b.onclick=function(){
+  var cell=Number(b.dataset.ws);
+  if(st.sel[cell])delete st.sel[cell];else st.sel[cell]=1;
+  st.words.forEach(function(w){if(!w.found&&w.cells.every(function(c){return st.sel[c];})){w.found=true;
+   w.cells.forEach(function(c){delete st.sel[c];});}});
+  render();};});
+ on('wsClear',function(){st.sel={};render();});
+ on('wsDone',function(){var found=st.words.filter(function(w){return w.found;}).length;
+  finishGame('wordsearch',Math.round(found/st.words.length*3));});
+}
 /* ===== Bindings ===== */
 function on(id,fn){var el=document.getElementById(id);if(el)el.onclick=fn;}
 function bind(){
@@ -431,6 +617,7 @@ function bind(){
      p.quiz[s.id]={done:true,score:tot,at:now};}}}
   touch();render();};});
  
+ bindGames();
  document.querySelectorAll('[data-basic]').forEach(function(b){b.onclick=function(){openSheet('basic',Number(b.dataset.basic));};});
  if(view.screen==='offline'){refreshOffline();
   on('offDownload',function(){var urls=allPageUrls(),done=0,el=document.getElementById('offStatus');
