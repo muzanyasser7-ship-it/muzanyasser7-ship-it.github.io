@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="theme-color" content="#f8f3ea">
-<title>Musculo Board — Translated Sheets</title>
+<title>سبورة الموسكلو — الشيتات المترجمة</title>
 <style>
 
 :root{color-scheme:light;--bg:#f8f3ea;--panel:#fffdf8;--panel2:#f5efe2;--ink:#211d18;--mut:#6f675b;--line:#e6dbc7;--acc:#a6192e;--acc-soft:#faecee;--teal:#17665e;--teal-soft:#e4efec;--amber:#8a5a00;--amber-soft:#fdf3dd;--good:#1e7a3c;--good-soft:#e6f2e8;--bad:#b02a2a;--bad-soft:#f9e8e8}
@@ -345,153 +345,169 @@ footer{text-align:center;color:var(--mut);font-size:.86rem;font-weight:600;margi
 .revcard{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px;background:var(--panel)}
 .revtag{display:inline-block;background:var(--bad-soft);color:var(--bad);border-radius:99px;padding:2px 12px;font-weight:800;font-size:.82rem;margin-bottom:8px}
 .revtag.card{background:var(--amber-soft);color:var(--amber)}
+
+/* Arabic UI (RTL) with English study content (LTR) */
+.sheetbtn{text-align:right}
+.sheetbtn .st{direction:ltr;unicode-bidi:embed}
+#sheetTitle{direction:rtl}
+.sumscroll{direction:ltr}
+.sumtable{direction:ltr}
+.flash-face .txt{direction:ltr}
+.flash-face .tap{direction:ltr}
+.q .feed,.revcard .feed{direction:ltr;text-align:left}
+.partbtn{direction:ltr}
+.pcard .pts{text-align:right}
+.lane .lcount{direction:rtl}
+.pcount small{direction:rtl}
+.offchip{direction:rtl}
+.race-name .en{display:block}
 </style>
 </head>
 <body>
 <div class="wrap">
-<noscript><p style="padding:24px 10px;text-align:center;font-weight:700">This site needs JavaScript to work. Enable it in your browser settings and refresh the page.</p></noscript>
+<noscript><p style="padding:24px 10px;text-align:center;font-weight:700">الموقع دا محتاج JavaScript عشان يشتغل. فعّليه من إعدادات المتصفح وحدّثي الصفحة.</p></noscript>
   <div class="topbar">
     <div class="toprow">
-      <div class="sec-title"><span id="secTitle">Sheets</span><small id="secSub">2 translated sheets — slide by slide</small></div>
-      <button type="button" class="chip" id="meChip">Signed in as Muzan — switch</button>
+      <div class="sec-title"><span id="secTitle">الشيتات</span><small id="secSub">شيتان مترجمان — سلايد سلايد</small></div>
+      <button type="button" class="chip" id="meChip">داخلة باسم مزن — بدّلي</button>
     </div>
-    <nav class="mainnav" aria-label="Site sections">
+    <nav class="mainnav" aria-label="أقسام الموقع">
       <button type="button" class="mainnav-btn on" data-sec="sheets" aria-current="page">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        Sheets</button>
+        الشيتات</button>
       <button type="button" class="mainnav-btn" data-sec="challenge">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg>
-        Challenge</button>
+        التحدي</button>
       <button type="button" class="mainnav-btn" data-sec="quiz">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg>
-        Quiz</button>
+        الاختبار</button>
       <button type="button" class="mainnav-btn" data-sec="lectures">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
-        Lectures</button>
+        المحاضرات</button>
       <button type="button" class="mainnav-btn" data-sec="review">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-        Mistakes</button>
+        الأخطاء</button>
       <button type="button" class="mainnav-btn" data-sec="compare">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7l-2 6a3.5 3.5 0 0 0 6 0L7 7M17 7l-2 6a3.5 3.5 0 0 0 6 0l-2-6M5 7h14"/></svg>
-        Compare</button>
+        المقارنة</button>
       <button type="button" class="mainnav-btn" data-sec="basic">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
-        Basic Skills</button>
+        بيسيك سكيل</button>
     </nav>
     <div class="offbar" id="offBar">
-      <button type="button" class="btn primary offbtn" id="offBtn">Download sheets for offline reading</button>
-      <span class="offstat" id="offStat" role="status">Checking what is stored on your device…</span>
-      <button type="button" class="chip" id="offToggle" aria-expanded="false" aria-controls="offPanel">What is stored?</button>
+      <button type="button" class="btn primary offbtn" id="offBtn">نزّلي الشيتات للقراءة بدون نت</button>
+      <span class="offstat" id="offStat" role="status">بنتحقق من المحفوظ في جهازك…</span>
+      <button type="button" class="chip" id="offToggle" aria-expanded="false" aria-controls="offPanel">شنو المحفوظ؟</button>
       <div class="offprog" id="offProg" hidden><i id="offProgBar"></i></div>
     </div>
-    <div class="netbanner" id="netBanner" role="status" hidden>You are offline. Downloaded sheets open from your device, and quizzes, flashcards, and the challenge still work.</div>
+    <div class="netbanner" id="netBanner" role="status" hidden>انتِ بدون نت. الشيتات المنزلة بتفتح من جهازك، والاختبارات وبطاقات الحفظ والتحدي شغالة.</div>
   </div>
 
   <div class="card offpanel" id="offPanel" hidden>
-    <h2>Offline reading</h2>
+    <h2>القراءة بدون نت</h2>
     <p class="offnote" id="offExplain"></p>
-    <div class="offgrid" id="offGrid" aria-label="Download status for each sheet"></div>
+    <div class="offgrid" id="offGrid" aria-label="حالة تنزيل كل شيت"></div>
     <p class="offnote" id="offMissing" role="status"></p>
     <div class="offrow">
-      <button type="button" class="btn" id="offClear">Delete downloaded sheets from this device</button>
+      <button type="button" class="btn" id="offClear">امسحي الشيتات المنزلة من الجهاز دا</button>
     </div>
   </div>
 
-  <section class="screen on" id="sec-sheets" aria-label="Sheets section">
+  <section class="screen on" id="sec-sheets" aria-label="قسم الشيتات">
     <div class="layout">
       <aside class="side">
         <div class="counter">
-          <span><span class="lbl">Sheet</span> <span class="big" id="sheetCount">1 / 2</span></span>
-          <span><span class="lbl">Page</span> <span class="big" id="pageCount">1 / 24</span></span>
+          <span><span class="lbl">الشيت</span> <span class="big" id="sheetCount">1 / 2</span></span>
+          <span><span class="lbl">الصفحة</span> <span class="big" id="pageCount">1 / 24</span></span>
         </div>
         <div class="prog"><i id="progBar" style="width:4%"></i></div>
-        <div class="sheetpick" id="sheetPick"><div class="sheetpick-head">All sheets <span id="sheetPickSub">Musculo</span></div><div id="sheetNav"><p class="hint" style="padding:10px 4px">Loading…</p></div></div>
+        <div class="sheetpick" id="sheetPick"><div class="sheetpick-head">كل الشيتات <span id="sheetPickSub">الموسكلو</span></div><div id="sheetNav"><p class="hint" style="padding:10px 4px">جاري التحميل…</p></div></div>
       </aside>
       <div class="maincol">
         <h1 id="sheetTitle"></h1>
         <p class="sub" id="sheetSub"></p>
-        <div class="kindtabs" role="tablist" aria-label="Translated or original">
-          <button type="button" id="kindTranslated" class="on">Translated</button>
-          <button type="button" id="kindOriginal">Original</button>
+        <div class="kindtabs" role="tablist" aria-label="المترجم أو الأصلي">
+          <button type="button" id="kindTranslated" class="on">المترجم</button>
+          <button type="button" id="kindOriginal">الأصلي</button>
         </div>
-        <div id="viewer"><p class="hint" style="padding:28px 10px;text-align:center">Loading sheets… one moment</p></div>
+        <div id="viewer"><p class="hint" style="padding:28px 10px;text-align:center">جاري تحميل الشيتات… لحظة</p></div>
       </div>
       <div class="below" id="belowViewer"></div>
     </div>
   </section>
 
-  <section class="screen" id="sec-challenge" aria-label="Challenge section">
+  <section class="screen" id="sec-challenge" aria-label="قسم التحدي">
     <div class="card">
-      <h2>Musculo Challenge — Muzan × Mohamed</h2>
-      <p class="rules" style="margin:0">Reading a sheet +10 · Watching a lecture +10 · Correct first attempt +5 · Flashcards have no points. <span id="chalSum"></span></p>
-      <p class="rules" id="syncState" style="margin:6px 0 0">Sync: connecting…</p>
+      <h2>تحدي الموسكلو — مزن × محمد</h2>
+      <p class="rules" style="margin:0">قراية شيت +10 · مشاهدة محاضرة +10 · إجابة صح من أول محاولة +5 · بطاقات الحفظ بلا نقاط. <span id="chalSum"></span></p>
+      <p class="rules" id="syncState" style="margin:6px 0 0">المزامنة: جاري الاتصال…</p>
     </div>
     <div id="chalBody"></div>
   </section>
 
-  <section class="screen" id="sec-quiz" aria-label="Quiz section">
+  <section class="screen" id="sec-quiz" aria-label="قسم الاختبار">
     <div id="quizTabBody"></div>
   </section>
 
-  <section class="screen" id="sec-lectures" aria-label="Lectures section">
+  <section class="screen" id="sec-lectures" aria-label="قسم المحاضرات">
     <div class="card">
-      <h2>Lectures</h2>
-      <div id="lecBody"><p class="rules" style="margin:0">No lecture link is available for these sheets yet. When one is available, it will appear here and with the sheet.</p></div>
+      <h2>المحاضرات</h2>
+      <div id="lecBody"><p class="rules" style="margin:0">لسه ما في رابط محاضرة للشيتات دي. أول ما يتوفر حيظهر هنا ومع الشيت.</p></div>
     </div>
   </section>
 
-  <section class="screen" id="sec-review" aria-label="Mistakes review section">
+  <section class="screen" id="sec-review" aria-label="قسم مراجعة الأخطاء">
     <div id="reviewBody"></div>
   </section>
 
-  <section class="screen" id="sec-compare" aria-label="Bone comparison section">
+  <section class="screen" id="sec-compare" aria-label="قسم مقارنة العظام">
     <div id="compareBody"></div>
   </section>
 
-  <section class="screen" id="sec-basic" aria-label="Basic Skills section">
+  <section class="screen" id="sec-basic" aria-label="قسم البيسيك سكيل">
     <div class="card">
-      <h2>Basic Skills sheets</h2>
-      <p class="rules" style="margin:0">The second course is on the same board and in the same challenge, with its sheets kept separate here. Its points count on the same leaderboard.</p>
+      <h2>شيتات البيسيك سكيل</h2>
+      <p class="rules" style="margin:0">الكورس التاني في نفس السبورة ونفس التحدي، وشيتاته منفصلة هنا. نقاطه بتتحسب في نفس لوحة الصدارة.</p>
     </div>
     <div id="basicBody"></div>
   </section>
 
-  <footer>Musculo and Basic Skills Board — Muzan and Mohamed Challenge<br>Translated sheet slide by slide + original + flashcards + quiz, as each sheet arrives. <span id="ver"></span></footer>
+  <footer>سبورة الموسكلو والبيسيك سكيل — تحدي مزن ومحمد<br>الشيت المترجم سلايد سلايد + الأصلي + بطاقات الحفظ + الاختبار، مع كل شيت يوصل. <span id="ver"></span></footer>
 </div>
 
-<div class="overlay" id="pickOverlay" role="dialog" aria-label="Sign in">
+<div class="overlay" id="pickOverlay" role="dialog" aria-label="تسجيل الدخول">
   <div class="pick">
-    <h2>Sign in — who is playing now?</h2>
-    <p>Tap your name so your progress and points are counted under it. The two accounts sync automatically, and progress appears for both of you when either of you opens the site online.</p>
+    <h2>تسجيل الدخول — منو البيلعب اسّي؟</h2>
+    <p>اضغطي اسمك عشان تقدمك ونقاطك يتحسبوا تحته. الحسابين بيتزامنوا براهم، والتقدم بيظهر ليكم الاثنين أول ما واحد فيكم يفتح الموقع أونلاين.</p>
     <div class="pickbtns">
-      <button type="button" class="pickbtn b1" id="pick1">I am Muzan<small>Sign in</small></button>
-      <button type="button" class="pickbtn b2" id="pick2">I am Mohamed<small>Sign in</small></button>
+      <button type="button" class="pickbtn b1" id="pick1">أنا مزن<small>تسجيل الدخول</small></button>
+      <button type="button" class="pickbtn b2" id="pick2">أنا محمد<small>تسجيل الدخول</small></button>
     </div>
-    <button type="button" class="btn pickclose" id="pickClose">Keep studying now — sign in later</button>
+    <button type="button" class="btn pickclose" id="pickClose">كملي قراية اسّي — سجلي بعدين</button>
   </div>
 </div>
 
-<div class="zoom" id="zoom" role="dialog" aria-label="Zoom page">
+<div class="zoom" id="zoom" role="dialog" aria-label="تكبير الصفحة">
  <div class="zinner">
   <div class="zbar">
-    <button class="zbtn zback" id="zClose">Back ✕</button>
-    <button class="zbtn" id="zPrev">Previous</button>
+    <button class="zbtn zback" id="zClose">رجوع ✕</button>
+    <button class="zbtn" id="zPrev">السابق</button>
     <span class="zcount" id="zCount"></span>
-    <button class="zbtn" id="zOut" aria-label="Zoom out">−</button>
-    <button class="zbtn" id="zResetBtn">Actual size</button>
-    <button class="zbtn" id="zIn" aria-label="Zoom in">+</button>
-    <button class="zbtn" id="zNext">Next</button>
-    <button class="zbtn" id="zRotate">Landscape ⟳</button>
-    <span class="zhint" id="zHint">Pinch or use + to zoom, drag to move, and double-tap to return to actual size</span>
+    <button class="zbtn" id="zOut" aria-label="تصغير">−</button>
+    <button class="zbtn" id="zResetBtn">الحجم الحقيقي</button>
+    <button class="zbtn" id="zIn" aria-label="تكبير">+</button>
+    <button class="zbtn" id="zNext">التالي</button>
+    <button class="zbtn" id="zRotate">بالعرض ⟳</button>
+    <span class="zhint" id="zHint">قرّبي أصابعك أو استعملي + للتكبير، اسحبي للتحريك، واضغطي مرتين للرجوع للحجم الحقيقي</span>
   </div>
-  <div class="zimgwrap" id="zWrap"><img id="zImg" alt=""><div class="zstat" id="zStat" role="status" hidden><span class="spin" aria-hidden="true"></span><span id="zStatTxt">Loading slide…</span></div></div>
+  <div class="zimgwrap" id="zWrap"><img id="zImg" alt=""><div class="zstat" id="zStat" role="status" hidden><span class="spin" aria-hidden="true"></span><span id="zStatTxt">جاري تحميل السلايد…</span></div></div>
  </div>
 </div>
 
 <script>
 'use strict';
-var VERSION='2026-12-24-board4';
-document.getElementById('ver').textContent='· Version '+VERSION;
+var VERSION='2026-12-24-board5';
+document.getElementById('ver').textContent='· الإصدار '+VERSION;
 
 /* ===== Data and state (same storage key and topic) ===== */
 var SHEETS=[], BASIC=[];
@@ -501,7 +517,7 @@ var TOPIC='musculo-challenge/muzn-mohamed-7f3a9c/state';
 var me=localStorage.getItem(KEY+':me')||'';
 var state=load();
 var cur={list:'sheets',idx:0,kind:'translated',page:1};
-var NAMES={p1:'Muzan',p2:'Mohamed'};
+var NAMES={p1:'مزن',p2:'محمد'};
 
 function blankP(){return{readDays:{},quiz:{},cards:{},readSheets:{},lectures:{},mistakes:{},fixed:{},unknownCards:{},cardFixed:{}};}
 function blank(){return{p1:blankP(),p2:blankP(),updatedAt:0};}
@@ -553,20 +569,20 @@ function loadList(kind){
   fetch(file+'?v='+Date.now(),{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
     .then(function(d){
-      if(!Array.isArray(d))throw new Error('Invalid data format');
+      if(!Array.isArray(d))throw new Error('صيغة بيانات غير صحيحة');
       if(kind==='sheets')SHEETS=d;else BASIC=d;
       loadState[kind]='ready';
       if(kind==='sheets'&&cur.list==='sheets'&&cur.idx>=SHEETS.length)cur.idx=0;
       renderAll();refreshOfflineStatus();
     })
     .catch(function(e){
-      loadState[kind]='error';loadError[kind]=(e&&e.message)?e.message:'Network error';
+      loadState[kind]='error';loadError[kind]=(e&&e.message)?e.message:'خطأ في الشبكة';
       renderAll();
     });
 }
 
 /* ===== Tabs ===== */
-var SEC_TITLES={sheets:['Sheets',null],challenge:['Challenge','Muzan and Mohamed leaderboard'],quiz:['Quiz','Quiz for the open sheet'],lectures:['Lectures','Lecture links for the sheets'],review:['Mistakes Review','Your wrong questions and unknown flashcards'],compare:['Bone Comparison','Attachments and fractures side by side'],basic:['Basic Skills','Sheets for the second course']};
+var SEC_TITLES={sheets:['الشيتات',null],challenge:['التحدي','لوحة صدارة مزن ومحمد'],quiz:['الاختبار','اختبار الشيت المفتوح'],lectures:['المحاضرات','روابط محاضرات الشيتات'],review:['مراجعة الأخطاء','أسئلتك الغلط وبطاقات الحفظ الما عرفتيها'],compare:['مقارنة العظام','الارتباطات والكسور جنب بعض'],basic:['بيسيك سكيل','شيتات الكورس التاني']};
 function showSec(sec){
   document.querySelectorAll('.mainnav-btn').forEach(function(b){
     var on=b.dataset.sec===sec;b.classList.toggle('on',on);
@@ -574,7 +590,7 @@ function showSec(sec){
   });
   document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id==='sec-'+sec);});
   document.getElementById('secTitle').textContent=SEC_TITLES[sec][0];
-  document.getElementById('secSub').textContent=SEC_TITLES[sec][1]||(SHEETS.length+' translated sheets — slide by slide');
+  document.getElementById('secSub').textContent=SEC_TITLES[sec][1]||(SHEETS.length+' شيت مترجم — سلايد سلايد');
   if(sec==='quiz')renderQuizTab();
   if(sec==='review')renderReview();
   if(sec==='compare')renderCompare();
@@ -585,9 +601,9 @@ document.querySelectorAll('.mainnav-btn').forEach(function(b){b.onclick=function
 /* ===== Current player ===== */
 function renderChip(){
   var chip=document.getElementById('meChip');
-  if(me==='p1')chip.textContent='Signed in as Muzan — switch';
-  else if(me==='p2')chip.textContent='Signed in as Mohamed — switch';
-  else chip.textContent='Who is playing now? — sign in';
+  if(me==='p1')chip.textContent='داخلة باسم مزن — بدّلي';
+  else if(me==='p2')chip.textContent='داخل باسم محمد — بدّل';
+  else chip.textContent='منو البيلعب اسّي؟ — تسجيل الدخول';
 }
 document.getElementById('meChip').onclick=function(){document.getElementById('pickOverlay').classList.add('open');};
 document.getElementById('pickClose').onclick=function(){document.getElementById('pickOverlay').classList.remove('open');};
@@ -628,23 +644,23 @@ function sheetStatusLine(s){
   return ['p1','p2'].map(function(pid){
     var p=state[pid],q=p.quiz&&p.quiz[s.id];
     var bits=[];
-    bits.push(p.readSheets&&p.readSheets[s.id]?'Read ✓':'Not read yet');
-    if(s.quiz&&s.quiz.length)bits.push(q&&q.done?('Quiz '+q.score+'/'+s.quiz.length):'Quiz not done');
-    if(s.flashcards&&s.flashcards.length)bits.push('Flashcards '+(((p.cards&&p.cards[s.id])||[]).length)+'/'+s.flashcards.length);
+    bits.push(p.readSheets&&p.readSheets[s.id]?'اتقرا ✓':'لسه ما اتقرا');
+    if(s.quiz&&s.quiz.length)bits.push(q&&q.done?('الاختبار '+q.score+'/'+s.quiz.length):'الاختبار ما اتعمل');
+    if(s.flashcards&&s.flashcards.length)bits.push('بطاقات الحفظ '+(((p.cards&&p.cards[s.id])||[]).length)+'/'+s.flashcards.length);
     return NAMES[pid]+': '+bits.join(' · ');
   }).join('<br>');
 }
 function renderSheetNav(){
   var nav=document.getElementById('sheetNav');
-  document.getElementById('sheetPickSub').textContent=cur.list==='basic'?'Basic Skills':'Musculo';
-  if(loadState[cur.list]==='loading'){nav.innerHTML='<p class="hint" style="padding:10px 4px">Loading…</p>';return;}
-  if(loadState[cur.list]==='error'){nav.innerHTML='<p class="hint" style="padding:10px 4px">Sheets did not load.</p>';return;}
+  document.getElementById('sheetPickSub').textContent=cur.list==='basic'?'بيسيك سكيل':'الموسكلو';
+  if(loadState[cur.list]==='loading'){nav.innerHTML='<p class="hint" style="padding:10px 4px">جاري التحميل…</p>';return;}
+  if(loadState[cur.list]==='error'){nav.innerHTML='<p class="hint" style="padding:10px 4px">الشيتات ما اتحملت.</p>';return;}
   var list=curList();
-  if(!list.length){nav.innerHTML='<p class="hint" style="padding:10px 4px">No sheet here yet.</p>';return;}
+  if(!list.length){nav.innerHTML='<p class="hint" style="padding:10px 4px">لسه ما في شيت هنا.</p>';return;}
   nav.innerHTML='<div class="sheets">'+list.map(function(s,i){
     return '<button type="button" class="sheetbtn'+(i===cur.idx?' on':'')+'" data-idx="'+i+'">'+
       '<span class="num">'+(i+1)+'</span><span><span class="st">'+esc(s.title)+'</span>'+
-      '<small>'+(pageCountOf(s,'translated')||s.pages||0)+' translated pages</small>'+
+      '<small>'+(pageCountOf(s,'translated')||s.pages||0)+' صفحة مترجمة</small>'+
       '<span class="stline">'+sheetStatusLine(s)+'</span></span></button>';
   }).join('')+'</div>';
   nav.querySelectorAll('.sheetbtn').forEach(function(b){
@@ -665,28 +681,28 @@ function renderViewer(){
   if(loadState[cur.list]==='loading'){
     document.getElementById('sheetTitle').textContent='';
     document.getElementById('sheetSub').textContent='';
-    viewer.innerHTML='<p class="hint" style="padding:28px 10px;text-align:center">Loading sheets… one moment</p>';
+    viewer.innerHTML='<p class="hint" style="padding:28px 10px;text-align:center">جاري تحميل الشيتات… لحظة</p>';
     document.getElementById('belowViewer').innerHTML='';
     return;
   }
   if(loadState[cur.list]==='error'){
-    viewer.innerHTML='<div class="errbox">⚠️ Sheets did not load ('+esc(loadError[cur.list])+' ).<br>Check your connection and tap Retry.<br><button type="button" class="btn primary" id="retryLoad">Retry</button></div>';
+    viewer.innerHTML='<div class="errbox">⚠️ الشيتات ما اتحملت ('+esc(loadError[cur.list])+' ).<br>اتأكدي من الاتصال واضغطي حاولي تاني.<br><button type="button" class="btn primary" id="retryLoad">حاولي تاني</button></div>';
     document.getElementById('retryLoad').onclick=function(){loadList(cur.list);};
     document.getElementById('belowViewer').innerHTML='';
     return;
   }
   if(!s){
-    document.getElementById('sheetTitle').textContent=cur.list==='basic'?'No Basic Skills sheet yet':'No sheet yet';
-    document.getElementById('sheetSub').textContent='It will appear here as soon as it arrives.';
-    viewer.innerHTML='<div class="empty">No sheet here yet.</div>';
+    document.getElementById('sheetTitle').textContent=cur.list==='basic'?'لسه ما في شيت بيسيك سكيل':'لسه ما في شيت';
+    document.getElementById('sheetSub').textContent='حيظهر هنا أول ما يوصل.';
+    viewer.innerHTML='<div class="empty">لسه ما في شيت هنا.</div>';
     document.getElementById('belowViewer').innerHTML='';
     document.getElementById('pageCount').textContent='– / –';
     return;
   }
   var pages=pageCountOf(s,cur.kind);
   if(cur.page>pages)cur.page=pages||1;
-  document.getElementById('sheetTitle').textContent='Sheet '+(cur.idx+1)+' — '+s.title;
-  document.getElementById('sheetSub').innerHTML=pages+' '+(cur.kind==='translated'?'translated':'original')+' pages';
+  document.getElementById('sheetTitle').textContent='الشيت '+(cur.idx+1)+' — '+s.title;
+  document.getElementById('sheetSub').innerHTML=pages+' صفحة '+(cur.kind==='translated'?'مترجمة':'أصلية');
   document.getElementById('pageCount').textContent=cur.page+' / '+pages;
   document.getElementById('progBar').style.width=(pages?Math.round(cur.page/pages*100):0)+'%';
   document.getElementById('kindTranslated').classList.toggle('on',cur.kind==='translated');
@@ -698,25 +714,25 @@ function renderViewer(){
   var pageBtns='';
   for(var i=1;i<=pages;i++)pageBtns+='<button type="button" class="pg'+(i===cur.page?' on':'')+'" data-page="'+i+'">'+i+'</button>';
   viewer.innerHTML=
-    '<div class="stage" id="stage"><img id="slideImg" alt="Slide '+cur.page+' of sheet '+esc(s.title)+'">'+
-    '<div class="imgstat" id="imgStat"><span class="spin" aria-hidden="true"></span><span>Loading slide…</span></div></div>'+
+    '<div class="stage" id="stage"><img id="slideImg" alt="سلايد '+cur.page+' من شيت '+esc(s.title)+'">'+
+    '<div class="imgstat" id="imgStat"><span class="spin" aria-hidden="true"></span><span>جاري تحميل السلايد…</span></div></div>'+
     '<div class="nav">'+
-      '<button type="button" class="btn" id="btnPrev" '+(cur.page<=1?'disabled':'')+'>Previous</button>'+
-      '<div class="pcount">'+cur.page+' / '+pages+'<small>Page</small></div>'+
-      '<button type="button" class="btn primary" id="btnNext" '+(cur.page>=pages?'disabled':'')+'>Next</button>'+
-      '<button type="button" class="btn" id="btnZoom">Zoom slide</button>'+
-      '<button type="button" class="btn" id="btnRotate">Landscape ⟳</button>'+
+      '<button type="button" class="btn" id="btnPrev" '+(cur.page<=1?'disabled':'')+'>السابق</button>'+
+      '<div class="pcount">'+cur.page+' / '+pages+'<small>الصفحة</small></div>'+
+      '<button type="button" class="btn primary" id="btnNext" '+(cur.page>=pages?'disabled':'')+'>التالي</button>'+
+      '<button type="button" class="btn" id="btnZoom">تكبير السلايد</button>'+
+      '<button type="button" class="btn" id="btnRotate">بالعرض ⟳</button>'+
     '</div>'+
     '<div class="readbar"><button type="button" class="btn readbtn'+(iRead?' on':'')+'" id="btnRead">'+
-      (iRead?'Sheet read ✓':'Finished reading this sheet ✓ (+10)')+'</button></div>'+
+      (iRead?'الشيت اتقرا ✓':'خلصت قراية الشيت دا ✓ (+10)')+'</button></div>'+
     '<div class="pages">'+pageBtns+'</div>'+
-    '<div class="dlrow">'+(s.lectureUrl?'<button type="button" class="btn primary" id="btnLecture">Lecture ▶</button>':'')+
+    '<div class="dlrow">'+(s.lectureUrl?'<button type="button" class="btn primary" id="btnLecture">المحاضرة ▶</button>':'')+
     '<button type="button" class="btn" id="btnDownloadPdf">Download '+(cur.kind==='translated'?'translated':'original')+' PDF ⬇</button></div>'+
     (s.lectureUrl?'<div id="lecBox" hidden></div>':'');
 
   var img=document.getElementById('slideImg'),stat=document.getElementById('imgStat');
   img.onload=function(){stat.hidden=true;};
-  img.onerror=function(){stat.classList.add('err');stat.innerHTML='<span>The slide did not load. Check your connection or Download sheets for offline reading.</span><button type="button" class="btn primary" id="imgRetry">Retry</button>';
+  img.onerror=function(){stat.classList.add('err');stat.innerHTML='<span>The slide did not load. Check your connection or نزّلي الشيتات للقراءة بدون نت.</span><button type="button" class="btn primary" id="imgRetry">Retry</button>';
     var r=document.getElementById('imgRetry');if(r)r.onclick=function(){renderViewer();};};
   setImgSrc(img,pageUrl(s,cur.kind,cur.page));
   img.onclick=function(){openZoom(false);};
@@ -729,7 +745,7 @@ function renderViewer(){
   var lb=document.getElementById('btnLecture');
   if(lb)lb.onclick=function(){
     var box=document.getElementById('lecBox');
-    if(box.hidden){box.innerHTML=lectureEmbed(s);wireLectureButtons(box);box.hidden=false;lb.textContent='Close lecture';}
+    if(box.hidden){box.innerHTML=lectureEmbed(s);wireLectureButtons(box);box.hidden=false;lb.textContent='اقفلي المحاضرة';}
     else{box.innerHTML='';box.hidden=true;lb.textContent='Lecture ▶';}
   };
   viewer.querySelectorAll('.pg').forEach(function(b){b.onclick=function(){cur.page=Number(b.dataset.page);renderViewer();};});
@@ -770,7 +786,7 @@ function toggleLecture(s){
 var pdfCache={};
 function downloadPdf(s,kind){
   var url=kind==='original'?s.originalUrl:s.translatedUrl;
-  if(!url){alert('This PDF version is not available');return;}
+  if(!url){alert('نسخة PDF دي ما متوفرة');return;}
   function go(bytes){
     var a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
@@ -782,7 +798,7 @@ function downloadPdf(s,kind){
     var bin=atob(b64.replace(/\s/g,'')),bytes=new Uint8Array(bin.length);
     for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
     pdfCache[url]=bytes;go(bytes);
-  }).catch(function(){alert('Download failed. Try again.');});
+  }).catch(function(){alert('التنزيل فشل. حاولي تاني.');});
 }
 
 /* ===== Below viewer: flashcards and quiz for the open sheet ===== */
@@ -790,7 +806,7 @@ var cardState={pos:0,order:null};
 var quizState={sheetId:null,answers:{},first:true};
 function summaryHtml(s){
   if(!s.summary||!s.summary.sections)return '';
-  return '<div class="panel"><h2>'+esc(s.summary.title||'One-page sheet summary')+'</h2><p class="plead">Key landmarks, attachments, and fractures from the sheet itself, for quick pre-exam review.</p>'+
+  return '<div class="panel"><h2>'+esc(s.summary.title||'ملخص الشيت في صفحة واحدة')+'</h2><p class="plead">أهم المعالم والارتباطات والكسور من الشيت نفسه، لمراجعة سريعة قبل الامتحان.</p>'+
     s.summary.sections.map(function(sec){
       return '<h3 style="margin:14px 0 4px">'+esc(sec.h)+'</h3><div class="sumscroll"><table class="sumtable"><tbody>'+
         sec.rows.map(function(r){return '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>';}).join('')+
@@ -799,7 +815,7 @@ function summaryHtml(s){
 }
 function lecturePartsHtml(s){
   if(!s.lectureParts||!s.lectureParts.length)return '';
-  return '<div class="panel"><h2>Lecture parts by minute</h2><p class="plead">Tap the part you need to open Dr Ayman Khanfour at that minute inside the site.</p><div class="partgrid">'+
+  return '<div class="panel"><h2>أجزاء المحاضرة بالدقيقة</h2><p class="plead">اضغطي الجزء المحتاجاه عشان تفتح محاضرة د. أيمن خنفور عند دقيقته جوا الموقع.</p><div class="partgrid">'+
     s.lectureParts.map(function(pt,i){
       return '<button type="button" class="partbtn" data-part="'+i+'">'+esc(pt.label)+' <b>'+esc(pt.time)+'</b></button>';
     }).join('')+'</div><div id="partBox"></div></div>';
@@ -818,10 +834,10 @@ function renderBelow(s){
   var below=document.getElementById('belowViewer');
   var html=summaryHtml(s)+lecturePartsHtml(s);
   if(s.flashcards&&s.flashcards.length){
-    html+='<div class="panel"><h2>Flashcards: '+esc(s.title)+'</h2><p class="plead">Tap the card to flip it: the term is on the front, and its meaning and explanation are on the back. No points, just memorisation.</p><div id="cardsBox"></div></div>';
+    html+='<div class="panel"><h2>بطاقات الحفظ: '+esc(s.title)+'</h2><p class="plead">اضغطي البطاقة عشان تتقلب: المصطلح قدام، ومعناه وشرحه ورا. بلا نقاط، حفظ بس.</p><div id="cardsBox"></div></div>';
   }
   if(s.quiz&&s.quiz.length){
-    html+='<div class="panel"><h2>Quiz: '+esc(s.title)+'</h2><p class="plead">A correct first attempt scores +5 points. The first completed attempt counts.</p><div id="quizBox"></div></div>';
+    html+='<div class="panel"><h2>الاختبار: '+esc(s.title)+'</h2><p class="plead">الإجابة الصح من أول محاولة +5 نقاط. أول محاولة كاملة هي البتتحسب.</p><div id="quizBox"></div></div>';
   }
   below.innerHTML=html;
   wireLectureParts(below,s);
@@ -837,15 +853,15 @@ function renderCards(s){
   var known=me&&state[me].cards&&state[me].cards[s.id]&&state[me].cards[s.id].indexOf(idx)>=0;
   var knownCount=me&&state[me].cards&&state[me].cards[s.id]?state[me].cards[s.id].length:0;
   box.innerHTML='<div class="flashwrap"><div class="flashcard" id="flashCard"><div class="flash-in">'+
-    '<div class="flash-face"><span class="tag">TERM · TAP TO FLIP</span><div class="txt en">'+esc(c.front||'')+'</div>'+(c.hint?'<div class="tap">'+esc(c.hint)+'</div>':'')+'</div>'+
-    '<div class="flash-face flash-back"><span class="tag">MEANING AND EXPLANATION</span><div class="txt">'+esc(c.back||'')+'</div></div>'+
+    '<div class="flash-face"><span class="tag">المصطلح · اضغطي عشان تتقلب</span><div class="txt en">'+esc(c.front||'')+'</div>'+(c.hint?'<div class="tap">'+esc(c.hint)+'</div>':'')+'</div>'+
+    '<div class="flash-face flash-back"><span class="tag">المعنى والشرح</span><div class="txt">'+esc(c.back||'')+'</div></div>'+
     '</div></div>'+
-    '<div class="flashnav"><button type="button" class="btn" id="cardPrev">Previous</button>'+
-    '<span class="pcount">'+(cardState.pos+1)+' / '+s.flashcards.length+'<small>'+knownCount+' known</small></span>'+
-    '<button type="button" class="btn" id="cardNext">Next</button></div>'+
-    '<div class="dlrow"><button type="button" class="btn'+(known?' readbtn on':' primary')+'" id="cardKnown">'+(known?'Known ✓ (tap to undo)':'I know it ✓')+'</button>'+
-    '<button type="button" class="btn" id="cardShuffle">Shuffle flashcards</button>'+
-    '<button type="button" class="btn" id="cardUnknown">I do not know it yet</button></div></div>';
+    '<div class="flashnav"><button type="button" class="btn" id="cardPrev">السابقة</button>'+
+    '<span class="pcount">'+(cardState.pos+1)+' / '+s.flashcards.length+'<small>'+knownCount+' معروفة</small></span>'+
+    '<button type="button" class="btn" id="cardNext">التالية</button></div>'+
+    '<div class="dlrow"><button type="button" class="btn'+(known?' readbtn on':' primary')+'" id="cardKnown">'+(known?'معروفة ✓ (اضغطي للتراجع)':'عرفتها ✓')+'</button>'+
+    '<button type="button" class="btn" id="cardShuffle">اخلطي البطاقات</button>'+
+    '<button type="button" class="btn" id="cardUnknown">لسه ما عرفتها</button></div></div>';
   document.getElementById('flashCard').onclick=function(){this.classList.toggle('flip');};
   document.getElementById('cardNext').onclick=function(){cardState.pos=(cardState.pos+1)%s.flashcards.length;renderCards(s);};
   document.getElementById('cardPrev').onclick=function(){cardState.pos=(cardState.pos-1+s.flashcards.length)%s.flashcards.length;renderCards(s);};
@@ -861,7 +877,7 @@ function renderCards(s){
     var arr=(state[me].cards&&state[me].cards[s.id])||[],at=arr.indexOf(idx);
     if(at>=0){arr.splice(at,1);state[me].cards[s.id]=arr;}
     state.updatedAt=Date.now();save();publish();renderCards(s);renderSheetNav();
-    alert('Added to Mistakes Review. Find it in the Mistakes tab.');
+    alert('اتضافت لمراجعة الأخطاء. بتلقيها في تبويب الأخطاء.');
   };
   document.getElementById('cardKnown').onclick=function(){
     if(!requireMe())return;
@@ -894,7 +910,7 @@ function renderQuizInto(box,s){
       }).join('')+'</div>'+
       (picked!=null&&q.why?'<div class="feed show '+(picked===q.answer?'good':'bad')+'">'+esc(q.why)+'</div>':'')+
       '</div>';
-  }).join('')+(done?'<div class="score"><span>Your score: '+score+'/'+s.quiz.length+'</span><span>'+(quizState.first?'Counted in the challenge ✓':'Practice again — the first attempt counts')+'</span></div>':'');
+  }).join('')+(done?'<div class="score"><span>نتيجتك: '+score+'/'+s.quiz.length+'</span><span>'+(quizState.first?'اتحسبت في التحدي ✓':'تدريب تاني — أول محاولة هي البتتحسب')+'</span></div>':'');
   box.querySelectorAll('.opt').forEach(function(b){
     b.onclick=function(){
       if(!requireMe())return;
@@ -925,10 +941,10 @@ function renderQuizInto(box,s){
 function renderQuizTab(){
   var box=document.getElementById('quizTabBody'),s=curSheet();
   if(!s||!s.quiz||!s.quiz.length){
-    box.innerHTML='<div class="card"><h2>Quiz</h2><p class="rules" style="margin:0">There is no quiz for the open sheet yet. Open a sheet from the Sheets tab first.</p></div>';
+    box.innerHTML='<div class="card"><h2>الاختبار</h2><p class="rules" style="margin:0">لسه ما في اختبار للشيت المفتوح. افتحي شيت من تبويب الشيتات أول.</p></div>';
     return;
   }
-  box.innerHTML='<div class="card"><h2>Quiz: '+esc(s.title)+'</h2><p class="rules" style="margin:0">Quiz for the open sheet in the Sheets tab. A correct first attempt scores +5 points.</p></div>'+
+  box.innerHTML='<div class="card"><h2>الاختبار: '+esc(s.title)+'</h2><p class="rules" style="margin:0">اختبار الشيت المفتوح في تبويب الشيتات. الإجابة الصح من أول محاولة +5 نقاط.</p></div>'+
     '<div class="panel"><div id="quizTabBox"></div></div>';
   renderQuizInto(document.getElementById('quizTabBox'),s);
 }
@@ -937,15 +953,15 @@ function renderQuizTab(){
 function renderChallenge(){
   var body=document.getElementById('chalBody');if(!body)return;
   var a=points(state.p1),b=points(state.p2),tot=Math.max(a+b,1);
-  document.getElementById('chalSum').textContent=a===b?(a===0?'The race is still at the starting line.':'Tied! Who breaks it tonight?'):(a>b?'Muzan leads by ':'Mohamed leads by ')+Math.abs(a-b)+' points.';
+  document.getElementById('chalSum').textContent=a===b?(a===0?'السباق لسه في خط البداية.':'تعادل! منو بيكسره الليلة؟'):(a>b?'مزن متقدمة بـ':'محمد متقدم بـ')+Math.abs(a-b)+' نقطة.';
   function pcard(pid){
     var p=state[pid];
     return '<div class="pcard'+(me===pid?' me':'')+'"><div class="pname"><span class="dot '+pid+'"></span>'+NAMES[pid]+
       ((pid==='p1'&&a>b)||(pid==='p2'&&b>a)?'<span class="crown">👑</span>':'')+
-      (me===pid?'<span class="you">You</span>':'')+'</div>'+
+      (me===pid?'<span class="you">انت</span>':'')+'</div>'+
       '<div class="pts">'+points(p)+'</div>'+
-      '<div class="pstats">Sheets read: '+Object.keys(p.readSheets||{}).length+'<br>Lectures: '+Object.keys(p.lectures||{}).length+
-      '<br>Sheets completed: '+sheetsDone(p)+'/'+(SHEETS.length+BASIC.length)+'</div></div>';
+      '<div class="pstats">شيتات اتقرت: '+Object.keys(p.readSheets||{}).length+'<br>محاضرات: '+Object.keys(p.lectures||{}).length+
+      '<br>شيتات اكتملت: '+sheetsDone(p)+'/'+(SHEETS.length+BASIC.length)+'</div></div>';
   }
   var rows=SHEETS.concat(BASIC).map(function(s,i){
     return '<div class="race-row"><div class="race-name">'+esc(s.title)+'<small class="en">'+esc(s.titleEn||'')+'</small></div>'+
@@ -971,10 +987,10 @@ function lectureEmbed(s){
   var id=youtubeId(s.lectureUrl);
   var watched=me&&state[me].lectures&&state[me].lectures[s.id];
   var player=id
-    ?'<div class="lecembed"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="Lecture '+esc(s.title)+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'
-    :'<div class="dlrow"><button type="button" class="btn primary" data-lecopen="'+esc(s.id)+'">Open lecture ▶</button></div>';
+    ?'<div class="lecembed"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="محاضرة '+esc(s.title)+'" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'
+    :'<div class="dlrow"><button type="button" class="btn primary" data-lecopen="'+esc(s.id)+'">افتحي المحاضرة ▶</button></div>';
   return player+'<div class="readbar"><button type="button" class="btn readbtn'+(watched?' on':'')+'" data-watch="'+esc(s.id)+'">'+
-    (watched?'Lecture watched ✓':'Finished the lecture ✓ (+10)')+'</button></div>';
+    (watched?'المحاضرة اتشافت ✓':'خلصت المحاضرة ✓ (+10)')+'</button></div>';
 }
 function wireLectureButtons(root){
   root.querySelectorAll('[data-watch]').forEach(function(b){b.onclick=function(){
@@ -989,9 +1005,9 @@ function wireLectureButtons(root){
 function renderLectures(){
   var body=document.getElementById('lecBody');if(!body)return;
   var all=SHEETS.concat(BASIC);
-  if(!all.length){body.innerHTML='<p class="rules" style="margin:0">Loading sheets…</p>';return;}
+  if(!all.length){body.innerHTML='<p class="rules" style="margin:0">جاري تحميل الشيتات…</p>';return;}
   body.innerHTML=all.map(function(s,i){
-    if(!s.lectureUrl)return '<div class="panel"><h2>Sheet '+(i+1)+' — '+esc(s.title)+'</h2><p class="plead">No lecture link has been chosen for this sheet yet.</p></div>';
+    if(!s.lectureUrl)return '<div class="panel"><h2>الشيت '+(i+1)+' — '+esc(s.title)+'</h2><p class="plead">لسه ما اخترنا رابط محاضرة للشيت دا.</p></div>';
     return '<div class="panel"><h2>Sheet '+(i+1)+' — '+esc(s.title)+'</h2><p class="plead">'+esc(s.lectureTitle||'')+(s.lectureMeta?'<br>'+esc(s.lectureMeta):'')+'</p>'+lectureEmbed(s)+lecturePartsHtml(s)+'</div>';
   }).join('');
   wireLectureButtons(body);
@@ -1001,19 +1017,19 @@ function renderLectures(){
 }
 function renderBasic(){
   var body=document.getElementById('basicBody');if(!body)return;
-  if(loadState.basic==='loading'){body.innerHTML='<div class="card"><p class="hint">Loading…</p></div>';return;}
+  if(loadState.basic==='loading'){body.innerHTML='<div class="card"><p class="hint">جاري التحميل…</p></div>';return;}
   if(loadState.basic==='error'){
-    body.innerHTML='<div class="errbox">⚠️ Basic Skills sheets did not load ('+esc(loadError.basic)+').<br><button type="button" class="btn primary" id="retryBasic">Retry</button></div>';
+    body.innerHTML='<div class="errbox">⚠️ شيتات البيسيك سكيل ما اتحملت ('+esc(loadError.basic)+').<br><button type="button" class="btn primary" id="retryBasic">حاولي تاني</button></div>';
     document.getElementById('retryBasic').onclick=function(){loadList('basic');};
     return;
   }
   if(!BASIC.length){
-    body.innerHTML='<div class="card"><div class="empty">The first Basic Skills sheet has not arrived yet.<br>When it arrives, it will appear here: original, translated, flashcards, and quiz.</div></div>';
+    body.innerHTML='<div class="card"><div class="empty">أول شيت بيسيك سكيل لسه ما وصل.<br>أول ما يوصل حيظهر هنا: الأصلي والمترجم وبطاقات الحفظ والاختبار.</div></div>';
     return;
   }
   body.innerHTML='<div class="card"><div class="sheets">'+BASIC.map(function(s,i){
     return '<button type="button" class="sheetbtn" data-basic="'+i+'"><span class="num">'+(i+1)+'</span><span><span class="st">'+esc(s.title)+'</span>'+
-      '<small>'+(pageCountOf(s,'translated')||0)+' translated pages</small>'+
+      '<small>'+(pageCountOf(s,'translated')||0)+' صفحة مترجمة</small>'+
       '<span class="stline">'+sheetStatusLine(s)+'</span></span></button>';
   }).join('')+'</div></div>';
   body.querySelectorAll('[data-basic]').forEach(function(b){b.onclick=function(){openSheet('basic',Number(b.dataset.basic));};});
@@ -1029,7 +1045,7 @@ var reviewAnswers={};
 function renderReview(){
   var body=document.getElementById('reviewBody');if(!body)return;
   if(!me){
-    body.innerHTML='<div class="card"><h2>Mistakes Review</h2><p class="rules">Sign in first so your mistakes are saved under your name.</p><div class="dlrow"><button type="button" class="btn primary" id="revPick">I am Muzan / I am Mohamed</button></div></div>';
+    body.innerHTML='<div class="card"><h2>مراجعة الأخطاء</h2><p class="rules">سجلي دخولك أول عشان أخطاؤك تتحفظ باسمك.</p><div class="dlrow"><button type="button" class="btn primary" id="revPick">أنا مزن / أنا محمد</button></div></div>';
     document.getElementById('revPick').onclick=function(){document.getElementById('pickOverlay').classList.add('open');};
     return;
   }
@@ -1042,9 +1058,9 @@ function renderReview(){
       if(s.flashcards&&s.flashcards[ci])cItems.push({s:s,ci:ci,c:s.flashcards[ci]});
     });
   });
-  var html='<div class="card"><h2>Mistakes Review — '+NAMES[me]+'</h2><p class="rules" style="margin:0">Quiz questions you answered incorrectly and flashcards you marked as unknown, from all sheets. This is practice with no points; first-attempt points stay as they are.</p></div>';
+  var html='<div class="card"><h2>مراجعة الأخطاء — '+NAMES[me]+'</h2><p class="rules" style="margin:0">أسئلة الاختبار الغلطتي فيها وبطاقات الحفظ العلمتي عليها ما عرفتيها، من كل الشيتات. دا تدريب بلا نقاط؛ نقاط أول محاولة زي ما هي.</p></div>';
   if(!qItems.length&&!cItems.length){
-    html+='<div class="card"><div class="empty">No mistakes recorded yet ✓<br>Any quiz question you miss, or flashcard you mark as unknown, will appear here for review until it sticks.</div></div>';
+    html+='<div class="card"><div class="empty">لسه ما في أخطاء مسجلة ✓<br>أي سؤال اختبار تغلطي فيه، أو بطاقة تعلمي عليها ما عرفتيها، حتظهر هنا للمراجعة لحد ما تثبت.</div></div>';
   }
   qItems.forEach(function(it,n){
     var key=it.s.id+':'+it.qi,picked=reviewAnswers[key];
@@ -1056,16 +1072,16 @@ function renderReview(){
         return '<button type="button" class="'+cls+'" data-revq="'+n+'" data-o="'+oi+'" '+(picked!=null?'disabled':'')+'><span class="letter">'+'ABCDE'[oi]+'</span>'+esc(opt)+'</button>';
       }).join('')+'</div>'+
       (picked!=null&&it.q.why?'<div class="feed show '+(picked===it.q.answer?'good':'bad')+'">'+esc(it.q.why)+'</div>':'')+
-      (picked!=null&&picked===it.q.answer?'<p class="rules">Correct ✓ Removed from your mistakes.</p>':'')+
-      (picked!=null&&picked!==it.q.answer?'<div class="dlrow"><button type="button" class="btn" data-revretry="'+n+'">Try again</button></div>':'')+
+      (picked!=null&&picked===it.q.answer?'<p class="rules">صح ✓ اتشال من أخطائك.</p>':'')+
+      (picked!=null&&picked!==it.q.answer?'<div class="dlrow"><button type="button" class="btn" data-revretry="'+n+'">حاولي تاني</button></div>':'')+
       '</div>';
   });
   cItems.forEach(function(it,n){
     html+='<div class="revcard"><span class="revtag card">Unknown flashcard — '+esc(it.s.title)+'</span>'+
       '<p class="qt en" dir="ltr" style="text-align:left">'+esc(it.c.front||'')+'</p>'+
       '<div id="revCardBack-'+n+'" hidden><div class="feed show good">'+esc(it.c.back||'')+'</div></div>'+
-      '<div class="dlrow"><button type="button" class="btn" data-revshow="'+n+'">Show meaning</button>'+
-      '<button type="button" class="btn primary" data-revknown="'+n+'">I know it ✓</button></div></div>';
+      '<div class="dlrow"><button type="button" class="btn" data-revshow="'+n+'">أظهري المعنى</button>'+
+      '<button type="button" class="btn primary" data-revknown="'+n+'">عرفتها ✓</button></div></div>';
   });
   body.innerHTML=html;
   body.querySelectorAll('[data-revq]').forEach(function(b){
@@ -1114,9 +1130,9 @@ function renderCompare(){
     (s.compareBones||[]).forEach(function(b){rows.push({sheet:s.title,b:b});});
   });
   if(!rows.length){
-    body.innerHTML='<div class="card"><h2>Bone Comparison</h2><p class="rules">No bones to compare yet.</p></div>';return;
+    body.innerHTML='<div class="card"><h2>مقارنة العظام</h2><p class="rules">لسه ما في عظام للمقارنة.</p></div>';return;
   }
-  body.innerHTML='<div class="card"><h2>Bone Comparison</h2><p class="rules" style="margin:0">Bones from the sheets so far, side by side: attachments, fractures, and clinical importance, from the sheets themselves. The table grows with each new sheet.</p></div>'+
+  body.innerHTML='<div class="card"><h2>مقارنة العظام</h2><p class="rules" style="margin:0">عظام الشيتات لحد اسّي جنب بعض: الارتباطات والكسور والأهمية السريرية، من الشيتات نفسها. الجدول بيكبر مع كل شيت جديد.</p></div>'+
     '<div class="panel"><div class="sumscroll"><table class="sumtable"><thead><tr><th>Bone</th><th>Attachments</th><th>Fractures / clinical importance</th><th>Sheet</th></tr></thead><tbody>'+
     rows.map(function(r){
       return '<tr><td><span class="en">'+esc(r.b.bone)+'</span><br>'+esc(r.b.ar||'')+'</td><td>'+esc(r.b.attachments)+'</td><td>'+esc(r.b.clinical)+'</td><td>'+esc(r.sheet)+'</td></tr>';
@@ -1129,17 +1145,17 @@ var offBusy=false;
 function refreshOfflineStatus(){
   var stat=document.getElementById('offStat');
   var urls=allPageUrls();
-  if(!window.caches){stat.textContent='This browser does not support offline storage.';return;}
-  if(!urls.length){stat.textContent='Checking what is stored on your device…';return;}
+  if(!window.caches){stat.textContent='المتصفح دا ما بيدعم التخزين بدون نت.';return;}
+  if(!urls.length){stat.textContent='بنتحقق من المحفوظ في جهازك…';return;}
   caches.open(CACHE_NAME).then(function(cache){
     return Promise.all(urls.map(function(u){return cache.match(u).then(function(h){return !!h;});}));
   }).then(function(hits){
     var n=hits.filter(Boolean).length;
     stat.innerHTML=n===urls.length
-      ?'<b>All sheets downloaded ✓</b> '+n+' pages stored on your device'
-      :(n?'Stored <b>'+n+'</b> of '+urls.length+' pages':'Nothing stored on your device yet — '+urls.length+' pages ready to download');
+      ?'<b>كل الشيتات اتنزلت ✓</b> '+n+' صفحة محفوظة في جهازك'
+      :(n?'المحفوظ <b>'+n+'</b> من '+urls.length+' صفحة':'لسه ما في شي محفوظ في جهازك — '+urls.length+' صفحة جاهزة للتنزيل');
     renderOfflinePanel(hits);
-  }).catch(function(){stat.textContent='Could not check storage on this device.';});
+  }).catch(function(){stat.textContent='ما قدرنا نتحقق من التخزين في الجهاز دا.';});
 }
 function renderOfflinePanel(hits){
   var grid=document.getElementById('offGrid'),explain=document.getElementById('offExplain'),missing=document.getElementById('offMissing');
@@ -1149,13 +1165,13 @@ function renderOfflinePanel(hits){
       var n=pageCountOf(s,kind);if(!n)return;
       var got=0;for(var i=0;i<n;i++){if(hits&&hits[pos+i])got++;}
       pos+=n;
-      chips.push('<div class="offchip '+(got===n?'done':got?'part':'')+'">'+esc(s.title)+'<br>'+(kind==='translated'?'Translated':'Original')+' '+got+'/'+n+'</div>');
+      chips.push('<div class="offchip '+(got===n?'done':got?'part':'')+'">'+esc(s.title)+'<br>'+(kind==='translated'?'المترجم':'الأصلي')+' '+got+'/'+n+'</div>');
     });
   });
   grid.innerHTML=chips.join('');
   var total=urls.length,got=hits?hits.filter(Boolean).length:0;
-  explain.innerHTML='Translated and original sheet page images are stored on your device so they open offline. Stored now: <b>'+got+' of '+total+' pages</b>.';
-  missing.textContent=got===total?'All pages are on your device ✓':'Missing '+(total-got)+' pages — tap “Download sheets for offline reading” while online.';
+  explain.innerHTML='صور صفحات الشيتات المترجمة والأصلية بتتحفظ في جهازك عشان تفتح بدون نت. المحفوظ اسّي: <b>'+got+' من '+total+' صفحة</b>.';
+  missing.textContent=got===total?'كل الصفحات في جهازك ✓':'ناقصة '+(total-got)+' صفحة — اضغطي «نزّلي الشيتات للقراءة بدون نت» وانتِ أونلاين.';
 }
 document.getElementById('offToggle').onclick=function(){
   var panel=document.getElementById('offPanel'),open=panel.hidden;
@@ -1165,8 +1181,8 @@ document.getElementById('offToggle').onclick=function(){
 document.getElementById('offBtn').onclick=function(){
   if(offBusy)return;
   var urls=allPageUrls();
-  if(!urls.length){alert('Sheets are still loading. Wait a moment.');return;}
-  if(!window.caches){alert('This browser does not support offline storage');return;}
+  if(!urls.length){alert('الشيتات لسه بتتحمل. استني لحظة.');return;}
+  if(!window.caches){alert('المتصفح دا ما بيدعم التخزين بدون نت');return;}
   offBusy=true;
   var btn=this,stat=document.getElementById('offStat'),prog=document.getElementById('offProg'),bar=document.getElementById('offProgBar');
   btn.disabled=true;prog.hidden=false;
@@ -1175,8 +1191,8 @@ document.getElementById('offBtn').onclick=function(){
     function next(i){
       if(i>=urls.length){
         offBusy=false;btn.disabled=false;prog.hidden=true;
-        stat.innerHTML=failed?('Stored '+(urls.length-failed)+' of '+urls.length+' pages, and '+failed+' failed — try again online')
-                              :'<b>All sheets downloaded ✓</b> '+urls.length+' pages stored on your device';
+        stat.innerHTML=failed?('اتحفظت '+(urls.length-failed)+' من '+urls.length+' صفحة، و'+failed+' فشلت — حاولي تاني أونلاين')
+                              :'<b>كل الشيتات اتنزلت ✓</b> '+urls.length+' صفحة محفوظة في جهازك';
         refreshOfflineStatus();return;
       }
       var u=urls[i];
@@ -1185,12 +1201,12 @@ document.getElementById('offBtn').onclick=function(){
         return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){return cache.put(u,new Response(b64ToBlob(t,'image/webp'),{headers:{'Content-Type':'image/webp'}}));});
       }).then(function(){done++;}).catch(function(){failed++;done++;}).then(function(){
         bar.style.width=Math.round(done/urls.length*100)+'%';
-        stat.textContent='Downloading… '+done+' / '+urls.length+' pages';
+        stat.textContent='جاري التنزيل… '+done+' / '+urls.length+' صفحة';
         next(i+1);
       });
     }
     next(0);
-  }).catch(function(){offBusy=false;btn.disabled=false;prog.hidden=true;alert('Offline storage failed on this device');});
+  }).catch(function(){offBusy=false;btn.disabled=false;prog.hidden=true;alert('التخزين بدون نت فشل في الجهاز دا');});
 };
 document.getElementById('offClear').onclick=function(){
   if(!window.caches)return;
@@ -1211,9 +1227,9 @@ function syncZoom(){
   document.getElementById('zPrev').disabled=cur.page<=1;
   document.getElementById('zNext').disabled=cur.page>=pages;
   var img=document.getElementById('zImg'),stat=document.getElementById('zStat');
-  stat.hidden=false;document.getElementById('zStatTxt').textContent='Loading slide…';
+  stat.hidden=false;document.getElementById('zStatTxt').textContent='جاري تحميل السلايد…';
   img.onload=function(){stat.hidden=true;};
-  img.onerror=function(){document.getElementById('zStatTxt').textContent='The slide did not load.';};
+  img.onerror=function(){document.getElementById('zStatTxt').textContent='السلايد ما اتحمل.';};
   setImgSrc(img,pageUrl(s,cur.kind,cur.page));
   zoomState.scale=1;zoomState.x=0;zoomState.y=0;applyZoomTransform();
 }
@@ -1296,7 +1312,7 @@ function connect(url){
     var buf=new Uint8Array(ev.data);
     if(buf[0]>>4===2){
       ws.send(packet(0x82,[0,1].concat(encStr(TOPIC),[0])));
-      var el=document.getElementById('syncState');if(el)el.textContent='Sync: working ✓';
+      var el=document.getElementById('syncState');if(el)el.textContent='المزامنة: شغالة ✓';
       publish();
     }else if(buf[0]>>4===3){
       var i=1,mult=1,len=0;
@@ -1315,8 +1331,8 @@ function connect(url){
 
 function renderAll(){
   renderChip();
-  if(document.getElementById('secTitle').textContent==='Sheets')
-    document.getElementById('secSub').textContent=SHEETS.length?SHEETS.length+' translated sheets — slide by slide':'Loading sheets…';
+  if(document.getElementById('secTitle').textContent==='الشيتات')
+    document.getElementById('secSub').textContent=SHEETS.length?SHEETS.length+' شيت مترجم — سلايد سلايد':'جاري تحميل الشيتات…';
   renderSheetNav();renderViewer();renderChallenge();renderLectures();renderBasic();renderReview();renderCompare();
 }
 renderAll();netBanner();
