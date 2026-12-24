@@ -310,6 +310,119 @@
     "attachments": "Acromion for deltoid and trapezius; coracoid for biceps, coracobrachialis, and pectoralis minor; supra- and infraglenoid tubercles for the long heads of biceps and triceps",
     "clinical": "Scapular notch transmits the suprascapular nerve; glenoid cavity forms the shoulder joint"
    }
+  ],
+  "stations": [
+   {
+    "id": "clavicle",
+    "ar": "الترقوة",
+    "en": "Clavicle",
+    "img": "clavicle",
+    "translatedPages": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     20,
+     21,
+     22,
+     23
+    ],
+    "originalPages": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     22,
+     23,
+     24
+    ],
+    "lecturePartIdx": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "flashcardIdx": [
+     0,
+     1,
+     2,
+     3,
+     10
+    ],
+    "quizIdx": [
+     0,
+     1,
+     7,
+     8,
+     9
+    ],
+    "summarySectionIdx": [
+     0
+    ]
+   },
+   {
+    "id": "scapula",
+    "ar": "لوح الكتف",
+    "en": "Scapula",
+    "img": "scapula",
+    "translatedPages": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ],
+    "originalPages": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21
+    ],
+    "lecturePartIdx": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "flashcardIdx": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "quizIdx": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "summarySectionIdx": [
+     1
+    ]
+   }
   ]
  },
  {
@@ -697,6 +810,153 @@
     "bone": "Hand bones",
     "attachments": "Pisiform is a sesamoid in the flexor carpi ulnaris tendon; metacarpal heads and phalanges form the finger joints",
     "clinical": "Proximal carpal row articulates with the radius, not the ulna"
+   }
+  ],
+  "stations": [
+   {
+    "id": "humerus",
+    "ar": "عظم العضد",
+    "en": "Humerus",
+    "img": "humerus",
+    "translatedPages": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "originalPages": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "lecturePartIdx": [
+     0,
+     1,
+     2
+    ],
+    "flashcardIdx": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "quizIdx": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "summarySectionIdx": [
+     0
+    ]
+   },
+   {
+    "id": "radius-ulna",
+    "ar": "الكعبرة والزند",
+    "en": "Radius & Ulna",
+    "img": "radius-ulna",
+    "translatedPages": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "originalPages": [
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ],
+    "lecturePartIdx": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "flashcardIdx": [
+     9,
+     10,
+     11
+    ],
+    "quizIdx": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "summarySectionIdx": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "hand",
+    "ar": "عظام اليد",
+    "en": "Hand Skeleton",
+    "img": "hand",
+    "translatedPages": [
+     21,
+     22,
+     23,
+     24
+    ],
+    "originalPages": [
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31
+    ],
+    "lecturePartIdx": [
+     9,
+     10
+    ],
+    "flashcardIdx": [
+     12,
+     13
+    ],
+    "quizIdx": [
+     9
+    ],
+    "summarySectionIdx": [
+     3
+    ]
    }
   ]
  }

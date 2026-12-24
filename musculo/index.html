@@ -144,7 +144,7 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;margin-top:12
 <div class="overlay" id="pickOverlay"><div class="pick"><h2>منو الداخل؟</h2><p>اختار اسمك عشان نقاطك وتقدمك يتحسبوا ليك انت.</p><button type="button" class="b1" onclick="pick('p1')">أنا مزن</button><button type="button" class="b2" onclick="pick('p2')">أنا محمد</button></div></div>
 <script>
 'use strict';
-var VERSION='2026-12-24-board10';
+var VERSION='2026-12-24-board11';
 var PUB=false;
 var BASE=PUB?'../':'';
 var KEY='musculo-challenge-v1';
@@ -156,7 +156,7 @@ var me=localStorage.getItem(KEY+':me')||'';
 
 var SHEETS=[],BASIC=[],REFERENCE={},loadErr='';
 var state=load();
-var view={screen:'home',sheetIdx:0,list:'sheets',tool:'sheet',kind:'translated',page:1,zoom:false,refPage:1,cardPos:0,cardOrder:null,cardFlip:false,quiz:{},yt:null};
+var view={screen:'home',sheetIdx:0,stationId:null,list:'sheets',tool:'sheet',kind:'translated',page:1,zoom:false,refPage:1,cardPos:0,cardOrder:null,cardFlip:false,quiz:{},yt:null};
 function blankP(){return{readDays:{},quiz:{},cards:{},readSheets:{},lectures:{},mistakes:{},fixed:{},unknownCards:{},cardFixed:{}};}
 function blank(){return{p1:blankP(),p2:blankP(),updatedAt:0};}
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.p1&&s.p2){['p1','p2'].forEach(function(k){var p=s[k];['readDays','quiz','cards','readSheets','lectures','mistakes','fixed','unknownCards','cardFixed'].forEach(function(f){p[f]=p[f]||{};});});return s;}}catch(e){}return blank();}
@@ -164,7 +164,13 @@ function save(){localStorage.setItem(KEY,JSON.stringify(state));}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function myP(){return state[me||'p1'];}
 
-function points(p){var n=Object.keys(p.readDays||{}).length*10+Object.keys(p.readSheets||{}).length*10+Object.keys(p.lectures||{}).length*10;Object.keys(p.quiz||{}).forEach(function(k){n+=(p.quiz[k].score||0)*5;});return n;}
+function points(p){var n=Object.keys(p.readDays||{}).length*10;
+ SHEETS.forEach(function(s){if(p.readSheets[s.id])n+=10;if(p.lectures[s.id])n+=10;
+  var sts=sheetStations(s),hasSt=sts.some(function(st){return p.quiz[stKey(s,st)];});
+  if(hasSt)sts.forEach(function(st){var q=p.quiz[stKey(s,st)];if(q)n+=(q.score||0)*5;});
+  else if(p.quiz[s.id])n+=(p.quiz[s.id].score||0)*5;});
+ BASIC.forEach(function(s){if(p.readSheets[s.id])n+=10;if(p.lectures[s.id])n+=10;if(p.quiz[s.id])n+=(p.quiz[s.id].score||0)*5;});
+ return n;}
 function merge(a,b){var out=JSON.parse(JSON.stringify(a));['p1','p2'].forEach(function(pid){var x=out[pid],y=(b&&b[pid])||{};
  ['readDays','readSheets','lectures'].forEach(function(f){x[f]=x[f]||{};Object.keys(y[f]||{}).forEach(function(d){x[f][d]=1;});});
  Object.keys(y.quiz||{}).forEach(function(k){var c=x.quiz[k],i=y.quiz[k];if(!c||(i.done&&(!c.done||(i.at||0)<(c.at||0))))x.quiz[k]=JSON.parse(JSON.stringify(i));});
@@ -173,15 +179,28 @@ function merge(a,b){var out=JSON.parse(JSON.stringify(a));['p1','p2'].forEach(fu
 });
 out.updatedAt=Math.max(a.updatedAt||0,(b&&b.updatedAt)||0);return out;}
 
-function sheetProgress(p,s){var t=0,d=0;t++;if(p.readSheets[s.id])d++;
- if(s.quiz&&s.quiz.length){t++;if(p.quiz[s.id]&&p.quiz[s.id].done)d++;}
- if(s.flashcards&&s.flashcards.length){t++;if(((p.cards[s.id]||[]).length)>=s.flashcards.length)d++;}
- if(s.lectureUrl){t++;if(p.lectures[s.id])d++;}
+var BONES=[{ar:'الترقوة',en:'Clavicle',img:'clavicle'},{ar:'لوح الكتف',en:'Scapula',img:'scapula'},{ar:'عظم العضد',en:'Humerus',img:'humerus'},{ar:'الكعبرة والزند',en:'Radius & Ulna',img:'radius-ulna'},{ar:'عظام اليد',en:'Hand Skeleton',img:'hand'}];
+function sheetStations(s){if(s.stations&&s.stations.length)return s.stations;
+ return[{id:'all',ar:s.title,en:s.title,img:'logo-bone',
+  translatedPages:Array.from({length:s.translatedPages||s.pages||0},function(_,i){return i+1;}),
+  originalPages:Array.from({length:s.originalPages||0},function(_,i){return i+1;}),
+  lecturePartIdx:(s.lectureParts||[]).map(function(_,i){return i;}),
+  flashcardIdx:(s.flashcards||[]).map(function(_,i){return i;}),
+  quizIdx:(s.quiz||[]).map(function(_,i){return i;}),
+  summarySectionIdx:((s.summary||{}).sections||[]).map(function(_,i){return i;})}];}
+function stations(){var out=[];SHEETS.forEach(function(s,i){sheetStations(s).forEach(function(st){out.push(Object.assign({},st,{sheet:i,sheetId:s.id}));});});return out;}
+function stKey(s,st){return s.id+':'+st.id;}
+function stationFlag(p,field,s,st){return !!(p[field][stKey(s,st)]||p[field][s.id]);}
+function setStationFlag(p,field,s,st,val){var sts=sheetStations(s);
+ if(p[field][s.id]&&!sts.some(function(x){return p[field][stKey(s,x)];})){sts.forEach(function(x){p[field][stKey(s,x)]=1;});delete p[field][s.id];}
+ if(val)p[field][stKey(s,st)]=1;else delete p[field][stKey(s,st)];
+ if(sts.every(function(x){return p[field][stKey(s,x)];}))p[field][s.id]=1;else delete p[field][s.id];}
+function stationQuizDone(p,s,st){var q=p.quiz[stKey(s,st)];return !!((q&&q.done)||(p.quiz[s.id]&&p.quiz[s.id].done));}
+function stationProgress(p,s,st){var t=0,d=0;t++;if(stationFlag(p,'readSheets',s,st))d++;
+ if(st.quizIdx&&st.quizIdx.length){t++;if(stationQuizDone(p,s,st))d++;}
+ if(st.flashcardIdx&&st.flashcardIdx.length){t++;var known=p.cards[s.id]||[];if(st.flashcardIdx.every(function(i){return known.indexOf(i)>=0;}))d++;}
+ if(s.lectureUrl&&st.lecturePartIdx&&st.lecturePartIdx.length){t++;if(stationFlag(p,'lectures',s,st))d++;}
  return t?d/t:0;}
-var BONES=[{ar:'الترقوة',en:'Clavicle',img:'clavicle',sheet:0},{ar:'لوح الكتف',en:'Scapula',img:'scapula',sheet:0},{ar:'عظم العضد',en:'Humerus',img:'humerus',sheet:1},{ar:'الكعبرة والزند',en:'Radius & Ulna',img:'radius-ulna',sheet:1},{ar:'عظام اليد',en:'Hand Skeleton',img:'hand',sheet:1}];
-function stations(){var st=BONES.filter(function(b){return b.sheet<SHEETS.length;});
- for(var i=2;i<SHEETS.length;i++)st.push({ar:SHEETS[i].title,en:SHEETS[i].title,img:BONES[i%5].img,sheet:i});
- return st;}
 var imgCache={};
 function loadImgs(root){root.querySelectorAll('img[data-b64]').forEach(function(img){var url=img.dataset.b64;
  if(imgCache[url]){img.src=imgCache[url];return;}
@@ -197,13 +216,21 @@ function roadSvg(n){var rowH=184,h=n*rowH,d='';
  return '<svg class="road" viewBox="0 0 390 '+h+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'" fill="none" stroke="#7e1d2c" stroke-width="30" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#9c1c31" stroke-width="24" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#f3dfae" stroke-width="2.6" stroke-dasharray="2 11" stroke-linecap="round"/></svg>';}
 function curList(){return view.list==='basic'?BASIC:SHEETS;}
 function curSheet(){return curList()[view.sheetIdx]||null;}
+function curStation(){var s=curSheet();if(!s||view.list==='basic')return null;
+ var sts=sheetStations(s);return sts.filter(function(st){return st.id===view.stationId;})[0]||sts[0];}
+function stationPages(s,st,kind){if(!st)return Array.from({length:pageCount(s,kind)},function(_,i){return i+1;});
+ return (kind==='original'?st.originalPages:st.translatedPages)||[];}
 function pageCount(s,kind){return kind==='original'?(s.originalPages||0):(s.translatedPages||s.pages||0);}
 function pageUrl(s,kind,page){var pre=(kind==='original'?s.originalAssets:s.translatedAssets)||('assets/'+kind+'/'+s.id);
  return BASE+pre+'/page-'+String(page).padStart(2,'0')+'.webp.txt';}
 function touch(){state.updatedAt=Date.now();save();publish();}
 /* ===== Screens ===== */
 function go(screen){view.screen=screen;render();window.scrollTo({top:0});}
-function openSheet(list,idx){view.list=list;view.sheetIdx=idx;view.tool='sheet';view.kind='translated';view.page=1;view.zoom=false;view.cardPos=0;view.cardOrder=null;view.cardFlip=false;view.yt=null;go('sheet');}
+function openSheet(list,idx){view.list=list;view.sheetIdx=idx;view.stationId=null;view.tool='sheet';view.kind='translated';view.zoom=false;view.cardPos=0;view.cardOrder=null;view.cardFlip=false;view.yt=null;view.refPage=1;
+ var s=curSheet(),st=curStation(),pages=stationPages(s,st,'translated');view.page=pages[0]||1;go('sheet');}
+function openStation(i){var st=stations()[i];if(!st)return;
+ view.list='sheets';view.sheetIdx=st.sheet;view.stationId=st.id;view.tool='sheet';view.kind='translated';view.zoom=false;view.cardPos=0;view.cardOrder=null;view.cardFlip=false;view.yt=null;view.refPage=1;
+ var pages=stationPages(curSheet(),curStation(),'translated');view.page=pages[0]||1;go('sheet');}
 function navHtml(){var items=[['home','⌂','الرئيسية'],['compare','◫','المقارنة']];
  items.push(['review','✎','الأخطاء']);
  items.push(['basic','✚','بيسيك سكيل'],['offline','⤓','بدون نت']);
@@ -222,7 +249,7 @@ function render(){var app=document.getElementById('app');
 function homeHtml(){if(loadErr)return '<div class="empty">تعذر تحميل الشيتات: '+esc(loadErr)+'<br><button class="act" onclick="location.reload()">حاولي تاني</button></div>';
  if(!SHEETS.length)return '<div class="empty">جاري تحميل رحلتك…</div>';
  var st=stations(),p=myP();
- var progs=st.map(function(b){return sheetProgress(p,SHEETS[b.sheet]);});
+ var progs=st.map(function(b){return stationProgress(p,SHEETS[b.sheet],b);});
  var overall=progs.reduce(function(a,b){return a+b;},0)/st.length;
  var doneCount=progs.filter(function(x){return x>=1;}).length;
  var curIdx=progs.findIndex(function(x){return x<1;});if(curIdx<0)curIdx=st.length-1;
@@ -231,7 +258,7 @@ function homeHtml(){if(loadErr)return '<div class="empty">تعذر تحميل ا
  var hello='مرحباً، '+esc(NAMES[me||'p1']);
  var leader=points(state.p1)>=points(state.p2)?'p1':'p2';
  var race='<div class="card"><div class="race-head"><span>♛ سباق '+esc(NAMES.p1)+' × '+esc(NAMES.p2)+'</span><span class="rank">الترتيب '+(leader===(me||'p1')?'1':'2')+'</span></div><div class="racers">'+
-  ['p1','p2'].map(function(pid){var dn=st.filter(function(b){return sheetProgress(state[pid],SHEETS[b.sheet])>=1;}).length;
+  ['p1','p2'].map(function(pid){var dn=st.filter(function(b){return stationProgress(state[pid],SHEETS[b.sheet],b)>=1;}).length;
    return '<div class="racer"><div class="ava">'+(pid===leader?'<span class="crown">♛</span>':'')+esc(NAMES[pid][0])+'</div><div class="who">'+esc(NAMES[pid])+'</div><div class="pts"><b>'+points(state[pid])+'</b> نقطة · '+dn+'/'+st.length+' محطة</div></div>';}).join('<span class="vs">VS</span>')+'</div>'+
   '<button type="button" class="act ghost" id="switchMe">'+(me==='p2'?'داخل باسم محمد — بدّل':'داخلة باسم مزن — بدّلي')+'</button><div class="note" id="syncState">المزامنة: جاري الاتصال…</div></div>';
  
@@ -248,7 +275,7 @@ function homeHtml(){if(loadErr)return '<div class="empty">تعذر تحميل ا
  '<div class="path">'+roadSvg(st.length)+'<div class="stations">'+
  st.map(function(b,i){var pr=progs[i],done=pr>=1,current=i===curIdx,locked=!done&&!current;
   var stt=done?'مكتمل':(current?'محطتك الحالية':'قادم');
-  return '<button type="button" class="st'+(i%2?' alt':'')+(current?' current':'')+'" data-station="'+b.sheet+'">'+
+  return '<button type="button" class="st'+(i%2?' alt':'')+(current?' current':'')+'" data-station="'+i+'">'+
    '<span class="node">'+(current?'<span class="here">▶ أنت هنا</span>':'')+'<img data-b64="'+BASE+'assets/journey/'+b.img+'.webp.txt" alt="">'+
    (done?'<span class="badge">✓</span>':(locked?'<span class="badge lock">🔒</span>':''))+'</span>'+
    '<span class="meta"><span class="num">0'+(i+1)+'</span><span class="name">'+esc(b.ar)+'</span>'+
@@ -256,10 +283,11 @@ function homeHtml(){if(loadErr)return '<div class="empty">تعذر تحميل ا
    (current?'<span class="cta">تابع الدراسة ←</span>':'')+'</span></button>';}).join('')+
  '</div></div>'+
  '<button type="button" class="bigcta" id="bigCta"><span>متابعة: '+esc(st[curIdx].ar)+'</span><span class="arr">←</span></button>'+
- '<div class="foot">اضغط أي محطة عشان تفتح شيتها طوالي · الإصدار '+VERSION+'</div>';}
+ '<div class="foot">اضغط أي محطة عشان تلقى البخص عظمتها بس · الإصدار '+VERSION+'</div>';}
 function sheetHtml(){var s=curSheet();if(!s)return '<div class="empty">ما في شيت مفتوح</div>';
+ var st=curStation();
  var tools=[['sheet','الشيت'],['lecture','المحاضرة'],['summary','الملخص'],['cards','البطاقات'],['quiz','الاختبار']];
- if(REFERENCE[s.id])tools.push(['reference','صفحات المرجع']);
+ if(REFERENCE[s.id]&&refPages(s,st).length)tools.push(['reference','صفحات المرجع']);
  var body='';
  if(view.tool==='sheet')body=viewerHtml(s);
  else if(view.tool==='lecture')body=lectureHtml(s);
@@ -267,52 +295,64 @@ function sheetHtml(){var s=curSheet();if(!s)return '<div class="empty">ما في
  else if(view.tool==='cards')body=cardsHtml(s);
  else if(view.tool==='quiz')body=quizHtml(s);
  else if(view.tool==='reference')body=referenceHtml(s);
- return '<button type="button" class="back" id="backHome">→ الرحلة</button>'+
- '<h1 class="title en">'+esc(s.title)+'</h1><div class="sub">'+(view.list==='basic'?'بيسيك سكيل':'محطة في رحلة الهيكل')+' · '+(s.translatedPages||s.pages||0)+' صفحة مترجمة</div>'+
+ var head=st?('<h1 class="title">'+esc(st.ar)+' <span class="en" style="font-size:1.05rem;color:var(--mut)">'+esc(st.en)+'</span></h1><div class="sub">محطة في رحلة الهيكل · من شيت <span class="en">'+esc(s.title)+'</span> · '+stationPages(s,st,'translated').length+' صفحة مترجمة تخصها بس</div>')
+  :('<h1 class="title en">'+esc(s.title)+'</h1><div class="sub">بيسيك سكيل · '+(s.translatedPages||s.pages||0)+' صفحة مترجمة</div>');
+ return '<button type="button" class="back" id="backHome">→ الرحلة</button>'+head+
  '<div class="tools">'+tools.map(function(t){return '<button type="button" class="'+(view.tool===t[0]?'on':'')+'" data-tool="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div>'+body;}
-function viewerHtml(s){var n=pageCount(s,view.kind);if(view.page>n)view.page=n||1;
- var p=myP(),read=p.readSheets[s.id];
+function viewerHtml(s){var st=curStation(),pages=stationPages(s,st,view.kind);
+ if(pages.indexOf(view.page)<0)view.page=pages[0]||1;
+ var pos=pages.indexOf(view.page),p=myP();
+ var read=st?stationFlag(p,'readSheets',s,st):!!p.readSheets[s.id];
  return '<div class="seg"><button type="button" class="'+(view.kind==='translated'?'on':'')+'" data-kind="translated">المترجم</button><button type="button" class="'+(view.kind==='original'?'on':'')+'" data-kind="original">الأصلي</button></div>'+
  '<div class="viewer"><div class="imgwrap"><img class="page'+(view.zoom?' zoom':'')+'" id="pageImg" data-b64="'+pageUrl(s,view.kind,view.page)+'" alt="صفحة '+view.page+'"></div>'+
- '<div class="vbar"><button type="button" id="pgPrev">السابق</button><span class="cnt">'+view.page+' / '+n+'</span><button type="button" id="pgZoom">'+(view.zoom?'تصغير':'تكبير')+'</button><button type="button" id="pgNext">التالي</button></div></div>'+
- '<div class="chips">'+Array.from({length:n},function(_,i){return '<button type="button" class="'+(view.page===i+1?'on':'')+'" data-page="'+(i+1)+'">'+(i+1)+'</button>';}).join('')+'</div>'+
- '<button type="button" class="act'+(read?' done':'')+'" id="markRead">'+(read?'اتقرا ✓ (اضغط للتراجع)':'خلصت قراية الشيت ✓')+'</button>';}
+ '<div class="vbar"><button type="button" id="pgPrev">السابق</button><span class="cnt">صفحة '+view.page+' · '+(pos+1)+' / '+pages.length+'</span><button type="button" id="pgZoom">'+(view.zoom?'تصغير':'تكبير')+'</button><button type="button" id="pgNext">التالي</button></div></div>'+
+ '<div class="chips">'+pages.map(function(pg){return '<button type="button" class="'+(view.page===pg?'on':'')+'" data-page="'+pg+'">'+pg+'</button>';}).join('')+'</div>'+
+ '<button type="button" class="act'+(read?' done':'')+'" id="markRead">'+(read?'اتقرت ✓ (اضغط للتراجع)':(st?'خلصت قراية صفحات المحطة ✓':'خلصت قراية الشيت ✓'))+'</button>';}
 function lectureHtml(s){if(!s.lectureUrl)return '<div class="card empty">لسه ما في محاضرة للشيت دا</div>';
- var p=myP(),watched=p.lectures[s.id];
+ var st=curStation(),p=myP(),watched=st?stationFlag(p,'lectures',s,st):!!p.lectures[s.id];
+ var partIdx=st?st.lecturePartIdx:(s.lectureParts||[]).map(function(_,i){return i;});
  var yt=view.yt?'<iframe class="yt" src="https://www.youtube-nocookie.com/embed/'+view.yt.id+'?start='+view.yt.start+'&autoplay=1" allowfullscreen allow="autoplay; encrypted-media"></iframe>':'';
  return '<div class="card"><h2 class="en">'+esc(s.lectureTitle||'Lecture')+'</h2><div class="sub en">'+esc(s.lectureMeta||'')+'</div>'+yt+
- '<div class="note">اضغط أي جزء عشان يفتح الفيديو من دقيقته طوالي:</div>'+
- (s.lectureParts||[]).map(function(part,i){return '<button type="button" class="part" data-part="'+i+'"><span class="en">'+esc(part.label)+'</span><span class="tm">'+esc(part.time)+'</span></button>';}).join('')+
- '<button type="button" class="act'+(watched?' done':'')+'" id="markLecture">'+(watched?'اتشافت ✓ (اضغط للتراجع)':'خلصت المحاضرة ✓')+'</button></div>';}
+ '<div class="note">أجزاء المحاضرة البتخص المحطة دي بس — اضغط أي جزء عشان يفتح الفيديو من دقيقته طوالي:</div>'+
+ partIdx.map(function(i){var part=s.lectureParts[i];return '<button type="button" class="part" data-part="'+i+'"><span class="en">'+esc(part.label)+'</span><span class="tm">'+esc(part.time)+'</span></button>';}).join('')+
+ '<button type="button" class="act'+(watched?' done':'')+'" id="markLecture">'+(watched?'اتشافت ✓ (اضغط للتراجع)':'خلصت محاضرة المحطة ✓')+'</button></div>';}
 function summaryHtml(s){if(!s.summary)return '<div class="card empty">لسه ما في ملخص للشيت دا</div>';
- return '<div class="card"><h2 class="en">'+esc(s.summary.title||'Summary')+'</h2>'+
- (s.summary.sections||[]).map(function(sec){return '<h3 class="en" style="color:var(--burg)">'+esc(sec.h)+'</h3><table>'+(sec.rows||[]).map(function(r){return '<tr><th class="en">'+esc(r[0])+'</th><td class="en">'+esc(r[1])+'</td></tr>';}).join('')+'</table>';}).join('')+'</div>';}
+ var st=curStation(),secs=st?st.summarySectionIdx.map(function(i){return s.summary.sections[i];}):(s.summary.sections||[]);
+ return '<div class="card"><h2 class="en">'+esc(st?st.en+' summary':(s.summary.title||'Summary'))+'</h2>'+
+ secs.map(function(sec){return '<h3 class="en" style="color:var(--burg)">'+esc(sec.h)+'</h3><table>'+(sec.rows||[]).map(function(r){return '<tr><th class="en">'+esc(r[0])+'</th><td class="en">'+esc(r[1])+'</td></tr>';}).join('')+'</table>';}).join('')+'</div>';}
 function cardsHtml(s){if(!s.flashcards||!s.flashcards.length)return '<div class="card empty">لسه ما في بطاقات للشيت دا</div>';
- if(!view.cardOrder||view.cardOrder.length!==s.flashcards.length)view.cardOrder=s.flashcards.map(function(_,i){return i;});
+ var st=curStation(),cardIdx=st?st.flashcardIdx:s.flashcards.map(function(_,i){return i;});
+ if(!view.cardOrder||view.cardOrder.length!==cardIdx.length||view.cardOrder.some(function(i){return cardIdx.indexOf(i)<0;}))view.cardOrder=cardIdx.slice();
  if(view.cardPos>=view.cardOrder.length)view.cardPos=0;
  var idx=view.cardOrder[view.cardPos],c=s.flashcards[idx],p=myP();
- var known=(p.cards[s.id]||[]).indexOf(idx)>=0,knownCount=(p.cards[s.id]||[]).length;
+ var known=(p.cards[s.id]||[]).indexOf(idx)>=0,knownCount=cardIdx.filter(function(i){return (p.cards[s.id]||[]).indexOf(i)>=0;}).length;
  return '<div class="flash'+(view.cardFlip?' flip':'')+'" id="flash"><div class="flash-in">'+
  '<div class="face"><span class="tag">المصطلح · اضغط عشان تتقلب</span><div class="txt en">'+esc(c.front||'')+'</div>'+(c.hint?'<div class="hint en">'+esc(c.hint)+'</div>':'')+'</div>'+
  '<div class="face back"><span class="tag">المعنى والشرح</span><div class="txt en" style="font-size:1.05rem">'+esc(c.back||'')+'</div></div></div></div>'+
  '<div class="row"><button type="button" class="act ghost" id="cardPrev">السابقة</button><button type="button" class="act ghost" id="cardNext">التالية</button></div>'+
- '<div class="note" style="text-align:center">'+(view.cardPos+1)+' / '+s.flashcards.length+' · '+knownCount+' معروفة</div>'+
+ '<div class="note" style="text-align:center">'+(view.cardPos+1)+' / '+cardIdx.length+' · '+knownCount+' معروفة</div>'+
  '<button type="button" class="act'+(known?' done':'')+'" id="cardKnown">'+(known?'معروفة ✓ (اضغط للتراجع)':'عرفتها ✓')+'</button>'+
  '<div class="row"><button type="button" class="act ghost" id="cardShuffle">اخلط البطاقات</button><button type="button" class="act ghost" id="cardUnknown">لسه ما عرفتها</button></div>';}
 function quizHtml(s){if(!s.quiz||!s.quiz.length)return '<div class="card empty">لسه ما في اختبار للشيت دا</div>';
- if(!view.quiz[s.id])view.quiz[s.id]={answers:{},first:!(myP().quiz[s.id]&&myP().quiz[s.id].done)};
- var qs=view.quiz[s.id],answered=Object.keys(qs.answers).length,score=0;
- s.quiz.forEach(function(q,qi){if(qs.answers[qi]===q.answer)score++;});
- return '<div class="note">الإجابة الصح من أول محاولة بتتحسب في تقدمك.</div>'+
- s.quiz.map(function(q,qi){var picked=qs.answers[qi];
-  return '<div class="q"><p class="qt en">'+(qi+1)+'. '+esc(q.q)+'</p>'+
+ var st=curStation(),qIdx=st?st.quizIdx:s.quiz.map(function(_,i){return i;});
+ var qkey=st?stKey(s,st):s.id;
+ if(!view.quiz[qkey])view.quiz[qkey]={answers:{},first:!(st?stationQuizDone(myP(),s,st):(myP().quiz[s.id]&&myP().quiz[s.id].done))};
+ var qs=view.quiz[qkey],answered=Object.keys(qs.answers).length,score=0;
+ qIdx.forEach(function(qi){if(qs.answers[qi]===s.quiz[qi].answer)score++;});
+ return '<div class="note">أسئلة المحطة دي بس. الإجابة الصح من أول محاولة بتتحسب في تقدمك.</div>'+
+ qIdx.map(function(qi,n){var q=s.quiz[qi],picked=qs.answers[qi];
+  return '<div class="q"><p class="qt en">'+(n+1)+'. '+esc(q.q)+'</p>'+
   q.options.map(function(opt,oi){var cls='opt';if(picked!=null){if(oi===q.answer)cls+=' right';else if(oi===picked)cls+=' wrong';}
    return '<button type="button" class="'+cls+' en" data-q="'+qi+'" data-o="'+oi+'" '+(picked!=null?'disabled':'')+'><span class="letter">'+'ABCDE'[oi]+'</span>'+esc(opt)+'</button>';}).join('')+
   (picked!=null&&q.why?'<div class="why en">'+esc(q.why)+'</div>':'')+'</div>';}).join('')+
- (answered===s.quiz.length?'<div class="scorebox">نتيجتك: '+score+'/'+s.quiz.length+(qs.first?' ✓ اتحسبت':' · تدريب تاني، أول محاولة هي البتتحسب')+'</div>':'');}
+ (answered===qIdx.length?'<div class="scorebox">نتيجتك: '+score+'/'+qIdx.length+(qs.first?' ✓ اتحسبت':' · تدريب تاني، أول محاولة هي البتتحسب')+'</div>':'');}
 
+function refPages(s,st){var ref=REFERENCE[s.id];if(!ref)return[];
+ var pages=ref.pages||[];
+ if(st&&ref.stations&&ref.stations[st.id])pages=pages.filter(function(pg){return ref.stations[st.id].indexOf(pg.bookPage)>=0;});
+ return pages;}
 function referenceHtml(s){var ref=REFERENCE[s.id];if(!ref)return '<div class="card empty">ما في صفحات مرجع للشيت دا</div>';
- var pages=ref.pages||[];if(view.refPage>pages.length)view.refPage=1;
+ var st=curStation(),pages=refPages(s,st);if(view.refPage>pages.length)view.refPage=1;
  var cur=pages[view.refPage-1];
  return '<div class="card"><h2>صفحات المرجع</h2><div class="sub en">'+esc(ref.title)+' — '+esc(ref.author)+'</div>'+
  '<div class="viewer"><div class="imgwrap"><img class="page'+(view.zoom?' zoom':'')+'" data-b64="'+BASE+cur.url+'" alt="صفحة الكتاب '+cur.bookPage+'"></div>'+
@@ -358,32 +398,34 @@ function refreshOffline(){var el=document.getElementById('offStatus');if(!el)ret
 /* ===== Bindings ===== */
 function on(id,fn){var el=document.getElementById(id);if(el)el.onclick=fn;}
 function bind(){
- document.querySelectorAll('[data-station]').forEach(function(b){b.onclick=function(){openSheet('sheets',Number(b.dataset.station));};});
+ document.querySelectorAll('[data-station]').forEach(function(b){b.onclick=function(){openStation(Number(b.dataset.station));};});
  on('bigCta',function(){var st=stations(),p=myP();
-  var progs=st.map(function(b){return sheetProgress(p,SHEETS[b.sheet]);});
+  var progs=st.map(function(b){return stationProgress(p,SHEETS[b.sheet],b);});
   var i=progs.findIndex(function(x){return x<1;});if(i<0)i=st.length-1;
-  openSheet('sheets',st[i].sheet);});
+  openStation(i);});
  
  on('switchMe',function(){document.getElementById('pickOverlay').classList.add('open');});
  
  on('backHome',function(){go(view.list==='basic'?'basic':'home');});
  document.querySelectorAll('[data-tool]').forEach(function(b){b.onclick=function(){view.tool=b.dataset.tool;view.zoom=false;render();};});
- document.querySelectorAll('[data-kind]').forEach(function(b){b.onclick=function(){view.kind=b.dataset.kind;view.page=1;render();};});
+ document.querySelectorAll('[data-kind]').forEach(function(b){b.onclick=function(){view.kind=b.dataset.kind;var pages=stationPages(curSheet(),curStation(),view.kind);view.page=pages[0]||1;render();};});
  document.querySelectorAll('[data-page]').forEach(function(b){b.onclick=function(){view.page=Number(b.dataset.page);render();};});
  var s=curSheet();
- on('pgPrev',function(){if(view.page>1){view.page--;render();}});
- on('pgNext',function(){if(s&&view.page<pageCount(s,view.kind)){view.page++;render();}});
+ on('pgPrev',function(){var pages=stationPages(s,curStation(),view.kind),i=pages.indexOf(view.page);if(i>0){view.page=pages[i-1];render();}});
+ on('pgNext',function(){var pages=stationPages(s,curStation(),view.kind),i=pages.indexOf(view.page);if(i>=0&&i<pages.length-1){view.page=pages[i+1];render();}});
  on('pgZoom',function(){view.zoom=!view.zoom;render();});
  on('pageImg',function(){view.zoom=!view.zoom;render();});
- on('markRead',function(){if(!s)return;var p=myP();
-  if(p.readSheets[s.id])delete p.readSheets[s.id];else p.readSheets[s.id]=1;touch();render();});
- on('markLecture',function(){if(!s)return;var p=myP();
-  if(p.lectures[s.id])delete p.lectures[s.id];else p.lectures[s.id]=1;touch();render();});
+ on('markRead',function(){if(!s)return;var p=myP(),st=curStation();
+  if(st)setStationFlag(p,'readSheets',s,st,!stationFlag(p,'readSheets',s,st));
+  else if(p.readSheets[s.id])delete p.readSheets[s.id];else p.readSheets[s.id]=1;touch();render();});
+ on('markLecture',function(){if(!s)return;var p=myP(),st=curStation();
+  if(st)setStationFlag(p,'lectures',s,st,!stationFlag(p,'lectures',s,st));
+  else if(p.lectures[s.id])delete p.lectures[s.id];else p.lectures[s.id]=1;touch();render();});
  document.querySelectorAll('[data-part]').forEach(function(b){b.onclick=function(){var part=s.lectureParts[Number(b.dataset.part)];
   view.yt={id:part.videoId,start:part.start||0};render();};});
  on('flash',function(){view.cardFlip=!view.cardFlip;render();});
- on('cardPrev',function(){view.cardPos=(view.cardPos-1+s.flashcards.length)%s.flashcards.length;view.cardFlip=false;render();});
- on('cardNext',function(){view.cardPos=(view.cardPos+1)%s.flashcards.length;view.cardFlip=false;render();});
+ on('cardPrev',function(){view.cardPos=(view.cardPos-1+view.cardOrder.length)%view.cardOrder.length;view.cardFlip=false;render();});
+ on('cardNext',function(){view.cardPos=(view.cardPos+1)%view.cardOrder.length;view.cardFlip=false;render();});
  on('cardShuffle',function(){for(var i=view.cardOrder.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=view.cardOrder[i];view.cardOrder[i]=view.cardOrder[j];view.cardOrder[j]=t;}
   view.cardPos=0;view.cardFlip=false;render();});
  on('cardKnown',function(){var idx=view.cardOrder[view.cardPos],p=myP();
@@ -396,18 +438,23 @@ function bind(){
   var arr=p.cards[s.id]||[],at=arr.indexOf(idx);if(at>=0){arr.splice(at,1);p.cards[s.id]=arr;}
   touch();render();});
  document.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){
-  var qi=Number(b.dataset.q),oi=Number(b.dataset.o),qs=view.quiz[s.id];
+  var qi=Number(b.dataset.q),oi=Number(b.dataset.o),st=curStation(),qkey=st?stKey(s,st):s.id,qs=view.quiz[qkey];
+  var qIdx=st?st.quizIdx:s.quiz.map(function(_,i){return i;});
   if(qs.answers[qi]!=null)return;qs.answers[qi]=oi;var p=myP(),now=Date.now();
   if(oi===s.quiz[qi].answer){p.fixed[s.id]=p.fixed[s.id]||{};p.fixed[s.id][qi]=now;}
   else{p.mistakes[s.id]=p.mistakes[s.id]||{};p.mistakes[s.id][qi]=now;}
-  if(Object.keys(qs.answers).length===s.quiz.length&&qs.first){
-   var sc=0;s.quiz.forEach(function(q,i){if(qs.answers[i]===q.answer)sc++;});
-   p.quiz[s.id]={done:true,score:sc,at:now};}
+  if(Object.keys(qs.answers).length===qIdx.length&&qs.first){
+   var sc=0;qIdx.forEach(function(i){if(qs.answers[i]===s.quiz[i].answer)sc++;});
+   p.quiz[qkey]={done:true,score:sc,at:now};
+   if(st){var sts=sheetStations(s);
+    if(sts.every(function(x){return p.quiz[stKey(s,x)]&&p.quiz[stKey(s,x)].done;})){
+     var tot=0;sts.forEach(function(x){tot+=p.quiz[stKey(s,x)].score||0;});
+     p.quiz[s.id]={done:true,score:tot,at:now};}}}
   touch();render();};});
  
  document.querySelectorAll('[data-refpage]').forEach(function(b){b.onclick=function(){view.refPage=Number(b.dataset.refpage);render();};});
  on('refPrev',function(){if(view.refPage>1){view.refPage--;render();}});
- on('refNext',function(){var ref=REFERENCE[s.id];if(ref&&view.refPage<ref.pages.length){view.refPage++;render();}});
+ on('refNext',function(){var pages=refPages(s,curStation());if(view.refPage<pages.length){view.refPage++;render();}});
  on('refZoom',function(){view.zoom=!view.zoom;render();});
  document.querySelectorAll('[data-revq]').forEach(function(b){b.onclick=function(){
   var items=[];SHEETS.forEach(function(sh){effectiveKeys(me||'p1','mistakes','fixed',sh.id).forEach(function(qi){if(sh.quiz&&sh.quiz[qi])items.push({type:'q',s:sh,qi:qi});});
