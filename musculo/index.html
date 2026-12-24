@@ -64,6 +64,7 @@ h1{font-size:1.7rem;margin:0;line-height:1.45;font-weight:700}
 .en{direction:ltr;unicode-bidi:embed}
 .stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;touch-action:pan-y;scroll-margin-top:148px}
 .stage img{width:100%;height:auto;display:block;border-radius:6px;cursor:zoom-in;background:#f7f3e8;aspect-ratio:2294/1280}
+.refstage img{aspect-ratio:auto}
 .imgstat{position:absolute;inset:8px;border-radius:6px;background:#f7f3e8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;font-weight:700;color:var(--mut)}
 .imgstat[hidden]{display:none!important}
 .imgstat .spin{width:38px;height:38px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--acc);animation:imgspin .9s linear infinite}
@@ -506,11 +507,12 @@ footer{text-align:center;color:var(--mut);font-size:.86rem;font-weight:600;margi
 
 <script>
 'use strict';
-var VERSION='2026-12-24-board5';
+var VERSION='2026-12-24-board6';
 document.getElementById('ver').textContent='· الإصدار '+VERSION;
 
 /* ===== Data and state (same storage key and topic) ===== */
-var SHEETS=[], BASIC=[];
+var SHEETS=[], BASIC=[], REFERENCE={};
+var refState={sheetId:null,page:1};
 var loadState={sheets:'loading',basic:'loading'}, loadError={sheets:'',basic:''};
 var KEY='musculo-challenge-v1';
 var TOPIC='musculo-challenge/muzn-mohamed-7f3a9c/state';
@@ -735,11 +737,11 @@ function renderViewer(){
   img.onerror=function(){stat.classList.add('err');stat.innerHTML='<span>The slide did not load. Check your connection or نزّلي الشيتات للقراءة بدون نت.</span><button type="button" class="btn primary" id="imgRetry">Retry</button>';
     var r=document.getElementById('imgRetry');if(r)r.onclick=function(){renderViewer();};};
   setImgSrc(img,pageUrl(s,cur.kind,cur.page));
-  img.onclick=function(){openZoom(false);};
+  img.onclick=function(){zoomState.source='sheet';openZoom(false);};
   document.getElementById('btnPrev').onclick=function(){goPage(-1);};
   document.getElementById('btnNext').onclick=function(){goPage(1);};
-  document.getElementById('btnZoom').onclick=function(){openZoom(false);};
-  document.getElementById('btnRotate').onclick=function(){openZoom(true);};
+  document.getElementById('btnZoom').onclick=function(){zoomState.source='sheet';openZoom(false);};
+  document.getElementById('btnRotate').onclick=function(){zoomState.source='sheet';openZoom(true);};
   document.getElementById('btnRead').onclick=function(){toggleRead(s);};
   document.getElementById('btnDownloadPdf').onclick=function(){downloadPdf(s,cur.kind);};
   var lb=document.getElementById('btnLecture');
@@ -756,15 +758,15 @@ function goPage(d){
   var pages=pageCountOf(s,cur.kind),next=cur.page+d;
   if(next<1||next>pages)return;
   cur.page=next;renderViewer();
-  if(document.getElementById('zoom').classList.contains('open'))syncZoom();
+  if(document.getElementById('zoom').classList.contains('open')&&zoomState.source==='sheet')syncZoom();
 }
 document.getElementById('kindTranslated').onclick=function(){if(cur.kind!=='translated'){cur.kind='translated';cur.page=1;renderViewer();}};
 document.getElementById('kindOriginal').onclick=function(){if(cur.kind!=='original'){cur.kind='original';cur.page=1;renderViewer();}};
 document.addEventListener('keydown',function(e){
   if(document.getElementById('zoom').classList.contains('open')){
     if(e.key==='Escape')closeZoom();
-    if(e.key==='ArrowLeft')goPage(1);
-    if(e.key==='ArrowRight')goPage(-1);
+    if(e.key==='ArrowLeft'){if(zoomState.source==='reference')goRefPage(1,curSheet());else goPage(1);}
+    if(e.key==='ArrowRight'){if(zoomState.source==='reference')goRefPage(-1,curSheet());else goPage(-1);}
     return;
   }
   if(!document.getElementById('sec-sheets').classList.contains('on'))return;
@@ -830,9 +832,62 @@ function wireLectureParts(root,s){
     };
   });
 }
+
+function referenceHtml(s){
+  var r=REFERENCE[s.id];
+  if(!r||!r.pages||!r.pages.length)return '';
+  if(refState.sheetId!==s.id){refState.sheetId=s.id;refState.page=1;}
+  var n=r.pages.length;
+  if(refState.page>n)refState.page=n;
+  var pg=r.pages[refState.page-1];
+  var btns='';
+  for(var i=1;i<=n;i++)btns+='<button type="button" class="pg'+(i===refState.page?' on':'')+'" data-refpage="'+i+'">'+r.pages[i-1].bookPage+'</button>';
+  return '<div class="panel"><h2>صفحات المرجع</h2>'+
+    '<p class="plead">من كتاب <span class="en">'+esc(r.title)+'</span> للدكتور أيمن أحمد خنفور (<span class="en">'+esc(r.author)+'</span>)، صفحات الكتاب '+r.bookPages[0]+'–'+r.bookPages[1]+' البتخص الشيت دا.</p>'+
+    '<div class="stage refstage"><img id="refImg" alt="صفحة '+pg.bookPage+' من كتاب '+esc(r.title)+' للدكتور أيمن أحمد خنفور">'+
+    '<div class="imgstat" id="refStat"><span class="spin" aria-hidden="true"></span><span>جاري تحميل صفحة المرجع…</span></div></div>'+
+    '<div class="nav">'+
+      '<button type="button" class="btn" id="refPrev" '+(refState.page<=1?'disabled':'')+'>السابق</button>'+
+      '<div class="pcount">'+pg.bookPage+'<small>صفحة الكتاب · '+refState.page+' / '+n+'</small></div>'+
+      '<button type="button" class="btn primary" id="refNext" '+(refState.page>=n?'disabled':'')+'>التالي</button>'+
+      '<button type="button" class="btn" id="refZoom">تكبير الصفحة</button>'+
+      '<button type="button" class="btn" id="refRotate">بالعرض ⟳</button>'+
+    '</div>'+
+    '<div class="pages">'+btns+'</div></div>';
+}
+function wireReference(below,s){
+  var r=REFERENCE[s.id];
+  if(!r||!r.pages||!r.pages.length)return;
+  var img=document.getElementById('refImg'),stat=document.getElementById('refStat');
+  if(!img)return;
+  img.onload=function(){stat.hidden=true;};
+  img.onerror=function(){stat.classList.add('err');stat.innerHTML='<span>صفحة المرجع ما اتحملت. اتأكدي من الاتصال.</span><button type="button" class="btn primary" id="refRetry">حاولي تاني</button>';
+    var b=document.getElementById('refRetry');if(b)b.onclick=function(){renderBelow(s);};};
+  setImgSrc(img,r.pages[refState.page-1].url);
+  img.onclick=function(){openRefZoom(false);};
+  document.getElementById('refPrev').onclick=function(){goRefPage(-1,s);};
+  document.getElementById('refNext').onclick=function(){goRefPage(1,s);};
+  document.getElementById('refZoom').onclick=function(){openRefZoom(false);};
+  document.getElementById('refRotate').onclick=function(){openRefZoom(true);};
+  below.querySelectorAll('[data-refpage]').forEach(function(b){
+    b.onclick=function(){refState.page=Number(b.dataset.refpage);renderBelow(s);};
+  });
+}
+function goRefPage(d,s){
+  var r=REFERENCE[s.id];if(!r)return;
+  var next=refState.page+d;
+  if(next<1||next>r.pages.length)return;
+  refState.page=next;
+  if(document.getElementById('zoom').classList.contains('open'))syncZoom();
+  else renderBelow(s);
+}
+function openRefZoom(rotated){
+  zoomState.source='reference';
+  openZoom(rotated);
+}
 function renderBelow(s){
   var below=document.getElementById('belowViewer');
-  var html=summaryHtml(s)+lecturePartsHtml(s);
+  var html=(cur.list==='sheets'?referenceHtml(s):'')+summaryHtml(s)+lecturePartsHtml(s);
   if(s.flashcards&&s.flashcards.length){
     html+='<div class="panel"><h2>بطاقات الحفظ: '+esc(s.title)+'</h2><p class="plead">اضغطي البطاقة عشان تتقلب: المصطلح قدام، ومعناه وشرحه ورا. بلا نقاط، حفظ بس.</p><div id="cardsBox"></div></div>';
   }
@@ -840,6 +895,7 @@ function renderBelow(s){
     html+='<div class="panel"><h2>الاختبار: '+esc(s.title)+'</h2><p class="plead">الإجابة الصح من أول محاولة +5 نقاط. أول محاولة كاملة هي البتتحسب.</p><div id="quizBox"></div></div>';
   }
   below.innerHTML=html;
+  if(cur.list==='sheets')wireReference(below,s);
   wireLectureParts(below,s);
   if(s.flashcards&&s.flashcards.length)renderCards(s);
   if(s.quiz&&s.quiz.length)renderQuizInto(document.getElementById('quizBox'),s);
@@ -1216,24 +1272,35 @@ function netBanner(){document.getElementById('netBanner').hidden=navigator.onLin
 window.addEventListener('online',netBanner);window.addEventListener('offline',netBanner);
 
 /* ===== Zoom and landscape ===== */
-var zoomState={scale:1,x:0,y:0,rotated:false};
+var zoomState={scale:1,x:0,y:0,rotated:false,source:'sheet'};
 function applyZoomTransform(){
   document.getElementById('zImg').style.transform='translate('+zoomState.x+'px,'+zoomState.y+'px) scale('+zoomState.scale+')';
 }
 function syncZoom(){
   var s=curSheet();if(!s)return;
-  var pages=pageCountOf(s,cur.kind);
-  document.getElementById('zCount').textContent=cur.page+' / '+pages;
-  document.getElementById('zPrev').disabled=cur.page<=1;
-  document.getElementById('zNext').disabled=cur.page>=pages;
   var img=document.getElementById('zImg'),stat=document.getElementById('zStat');
-  stat.hidden=false;document.getElementById('zStatTxt').textContent='جاري تحميل السلايد…';
+  stat.hidden=false;
   img.onload=function(){stat.hidden=true;};
-  img.onerror=function(){document.getElementById('zStatTxt').textContent='السلايد ما اتحمل.';};
-  setImgSrc(img,pageUrl(s,cur.kind,cur.page));
+  img.onerror=function(){document.getElementById('zStatTxt').textContent='الصورة ما اتحملت.';};
+  if(zoomState.source==='reference'&&REFERENCE[s.id]){
+    var r=REFERENCE[s.id],pg=r.pages[refState.page-1];
+    document.getElementById('zCount').textContent=pg.bookPage+' · '+refState.page+' / '+r.pages.length;
+    document.getElementById('zPrev').disabled=refState.page<=1;
+    document.getElementById('zNext').disabled=refState.page>=r.pages.length;
+    document.getElementById('zStatTxt').textContent='جاري تحميل صفحة المرجع…';
+    setImgSrc(img,pg.url);
+  }else{
+    var pages=pageCountOf(s,cur.kind);
+    document.getElementById('zCount').textContent=cur.page+' / '+pages;
+    document.getElementById('zPrev').disabled=cur.page<=1;
+    document.getElementById('zNext').disabled=cur.page>=pages;
+    document.getElementById('zStatTxt').textContent='جاري تحميل السلايد…';
+    setImgSrc(img,pageUrl(s,cur.kind,cur.page));
+  }
   zoomState.scale=1;zoomState.x=0;zoomState.y=0;applyZoomTransform();
 }
 function openZoom(rotated){
+  if(!rotated&&zoomState.source!=='reference')zoomState.source='sheet';
   zoomState.rotated=!!rotated;
   var z=document.getElementById('zoom');
   z.classList.add('open');z.classList.toggle('rotated',zoomState.rotated);
@@ -1244,11 +1311,13 @@ function closeZoom(){
   var z=document.getElementById('zoom');
   z.classList.remove('open');z.classList.remove('rotated');
   document.body.style.overflow='';
-  renderViewer();
+  if(zoomState.source==='reference'){var s=curSheet();if(s)renderBelow(s);}
+  else renderViewer();
+  zoomState.source='sheet';
 }
 document.getElementById('zClose').onclick=closeZoom;
-document.getElementById('zPrev').onclick=function(){goPage(-1);};
-document.getElementById('zNext').onclick=function(){goPage(1);};
+document.getElementById('zPrev').onclick=function(){if(zoomState.source==='reference')goRefPage(-1,curSheet());else goPage(-1);};
+document.getElementById('zNext').onclick=function(){if(zoomState.source==='reference')goRefPage(1,curSheet());else goPage(1);};
 document.getElementById('zRotate').onclick=function(){
   zoomState.rotated=!zoomState.rotated;
   document.getElementById('zoom').classList.toggle('rotated',zoomState.rotated);
@@ -1337,6 +1406,7 @@ function renderAll(){
 }
 renderAll();netBanner();
 loadList('sheets');loadList('basic');
+fetch('reference.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).then(function(d){REFERENCE=d||{};renderAll();}).catch(function(){});
 BROKERS.forEach(connect);
 setInterval(publish,60000);
 </script>

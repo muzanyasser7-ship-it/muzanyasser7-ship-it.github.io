@@ -1,0 +1,130 @@
+{
+ "sheet-01": {
+  "title": "Human Anatomy — Upper Limb",
+  "author": "Dr. Ayman Ahmed Khanfour",
+  "bookPages": [
+   1,
+   10
+  ],
+  "pages": [
+   {
+    "bookPage": 1,
+    "url": "assets/reference/sheet-01/page-01.webp.txt"
+   },
+   {
+    "bookPage": 2,
+    "url": "assets/reference/sheet-01/page-02.webp.txt"
+   },
+   {
+    "bookPage": 3,
+    "url": "assets/reference/sheet-01/page-03.webp.txt"
+   },
+   {
+    "bookPage": 4,
+    "url": "assets/reference/sheet-01/page-04.webp.txt"
+   },
+   {
+    "bookPage": 5,
+    "url": "assets/reference/sheet-01/page-05.webp.txt"
+   },
+   {
+    "bookPage": 6,
+    "url": "assets/reference/sheet-01/page-06.webp.txt"
+   },
+   {
+    "bookPage": 7,
+    "url": "assets/reference/sheet-01/page-07.webp.txt"
+   },
+   {
+    "bookPage": 8,
+    "url": "assets/reference/sheet-01/page-08.webp.txt"
+   },
+   {
+    "bookPage": 9,
+    "url": "assets/reference/sheet-01/page-09.webp.txt"
+   },
+   {
+    "bookPage": 10,
+    "url": "assets/reference/sheet-01/page-10.webp.txt"
+   }
+  ]
+ },
+ "sheet-02": {
+  "title": "Human Anatomy — Upper Limb",
+  "author": "Dr. Ayman Ahmed Khanfour",
+  "bookPages": [
+   11,
+   27
+  ],
+  "pages": [
+   {
+    "bookPage": 11,
+    "url": "assets/reference/sheet-02/page-01.webp.txt"
+   },
+   {
+    "bookPage": 12,
+    "url": "assets/reference/sheet-02/page-02.webp.txt"
+   },
+   {
+    "bookPage": 13,
+    "url": "assets/reference/sheet-02/page-03.webp.txt"
+   },
+   {
+    "bookPage": 14,
+    "url": "assets/reference/sheet-02/page-04.webp.txt"
+   },
+   {
+    "bookPage": 15,
+    "url": "assets/reference/sheet-02/page-05.webp.txt"
+   },
+   {
+    "bookPage": 16,
+    "url": "assets/reference/sheet-02/page-06.webp.txt"
+   },
+   {
+    "bookPage": 17,
+    "url": "assets/reference/sheet-02/page-07.webp.txt"
+   },
+   {
+    "bookPage": 18,
+    "url": "assets/reference/sheet-02/page-08.webp.txt"
+   },
+   {
+    "bookPage": 19,
+    "url": "assets/reference/sheet-02/page-09.webp.txt"
+   },
+   {
+    "bookPage": 20,
+    "url": "assets/reference/sheet-02/page-10.webp.txt"
+   },
+   {
+    "bookPage": 21,
+    "url": "assets/reference/sheet-02/page-11.webp.txt"
+   },
+   {
+    "bookPage": 22,
+    "url": "assets/reference/sheet-02/page-12.webp.txt"
+   },
+   {
+    "bookPage": 23,
+    "url": "assets/reference/sheet-02/page-13.webp.txt"
+   },
+   {
+    "bookPage": 24,
+    "url": "assets/reference/sheet-02/page-14.webp.txt"
+   },
+   {
+    "bookPage": 25,
+    "url": "assets/reference/sheet-02/page-15.webp.txt"
+   },
+   {
+    "bookPage": 26,
+    "url": "assets/reference/sheet-02/page-16.webp.txt"
+   },
+   {
+    "bookPage": 27,
+    "url": "assets/reference/sheet-02/page-17.webp.txt"
+   }
+  ]
+ }
+}
