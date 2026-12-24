@@ -436,51 +436,84 @@ h1{font-size:1.22rem}
 .daylabel{font-size:.95rem}
 }
 
-/* ===== Journey design (approved 2026-12-24) ===== */
-:root{--bg:#faf4e8;--panel:#fffdf7;--panel2:#f6eedd;--line:#e9dcc3;--acc:#7e1d2c;--acc2:#a6192e;--gold:#c39a4a;--ink:#2b2118;--mut:#7d6f5c}
-body{background:radial-gradient(900px 500px at 85% -5%,#f3e3c8 0,transparent 60%),radial-gradient(700px 420px at 0 30%,#f7ead2 0,transparent 55%),var(--bg)}
-.topbar{background:rgba(250,244,232,.92);backdrop-filter:blur(8px)}
+/* ===== Journey design v2 — matching approved preview 2026-12-24 ===== */
+:root{--bg:#faf3e6;--panel:#fffdf7;--panel2:#f6eedd;--line:#ead9ba;--acc:#7e1d2c;--acc2:#9c1c31;--gold:#c39a4a;--gold2:#e3c98f;--ink:#33241a;--mut:#8a7660}
+body{background:radial-gradient(900px 520px at 88% -5%,#f4e4c6 0,transparent 60%),radial-gradient(720px 460px at -10% 26%,#f8ecd4 0,transparent 55%),var(--bg)}
+.topbar{background:rgba(250,243,230,.94);backdrop-filter:blur(8px)}
 .sec-title{color:var(--acc);font-size:1.5rem}
 .mainnav{background:#fffaf0;border-color:var(--line);border-radius:16px;box-shadow:0 6px 18px rgba(126,29,44,.06)}
 .mainnav-btn.on{background:linear-gradient(135deg,var(--acc2),var(--acc));box-shadow:0 6px 14px rgba(126,29,44,.28)}
 .card,.panel,.sheetpick,.stage{border-radius:18px;box-shadow:0 8px 24px rgba(90,60,20,.07)}
 .btn.primary{background:linear-gradient(135deg,var(--acc2),var(--acc));border-color:var(--acc)}
-.journey{position:relative;margin:6px 0 22px;padding:22px 18px 10px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(180deg,#fffaf0,#fdf6e7 55%,#fbf1dc);box-shadow:0 14px 34px rgba(90,60,20,.10);overflow:hidden}
-.journey:before{content:"";position:absolute;inset:10px;border:1px solid rgba(195,154,74,.35);border-radius:20px;pointer-events:none}
-.j-head{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
-.j-title{font-size:1.65rem;font-weight:800;color:var(--acc);line-height:1.35}
-.j-title small{display:block;font-size:.9rem;color:var(--mut);font-weight:600}
-.j-ring{width:86px;height:86px;flex:none}
-.j-ring .bgc{stroke:#eadfc6}.j-ring .fgc{stroke:var(--acc2);stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.journey{position:relative;margin:4px 0 24px;padding:20px 16px 18px;border:1px solid #ecdcc0;border-radius:30px;background:linear-gradient(180deg,#fffaf1 0,#fdf6e8 45%,#fbf0da 100%);box-shadow:0 18px 42px rgba(96,62,24,.13);overflow:hidden}
+.journey:before{content:"";position:absolute;inset:9px;border:1px solid rgba(195,154,74,.38);border-radius:23px;pointer-events:none;z-index:3}
+.j-sprig{position:absolute;width:74px;opacity:.55;pointer-events:none;z-index:0}
+.j-sprig.s1{top:300px;inset-inline-start:2px;transform:scaleX(-1) rotate(8deg)}
+.j-sprig.s2{bottom:120px;inset-inline-end:2px;transform:rotate(-6deg)}
+.j-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.j-logo{display:flex;align-items:center;gap:10px}
+.j-logo img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid #e7d3ac;box-shadow:0 6px 16px rgba(96,62,24,.18);background:#f7ecd4}
+.j-logo .nm{font-family:"Amiri","Traditional Arabic",Georgia,serif;font-size:2.15rem;font-weight:800;color:var(--acc);line-height:1.1}
+.j-logo small{display:block;margin-top:3px;font-family:inherit;font-size:.8rem;color:var(--mut);font-weight:700}
+.j-pills{display:flex;gap:8px;align-items:center}
+.j-pill{display:flex;align-items:center;gap:6px;background:#fffdf7;border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-weight:800;color:var(--acc);box-shadow:0 5px 14px rgba(96,62,24,.10);font-size:.95rem}
+.j-pill svg{width:17px;height:17px;fill:#e07b24}
+.j-pill small{display:block;font-size:.68rem;color:var(--mut);font-weight:700;line-height:1}
+.j-greet{position:relative;z-index:2;display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:12px}
+.j-hello{flex:1;min-width:0;font-family:"Amiri","Traditional Arabic",Georgia,serif;font-size:1.72rem;font-weight:800;color:var(--acc);line-height:1.3}
+.j-hello small{display:block;font-family:"Segoe UI",system-ui,sans-serif;font-size:.92rem;color:var(--mut);font-weight:700;margin-top:2px}
+.j-progcard{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,253,247,.9);border:1px solid var(--line);border-radius:20px;padding:10px 14px;box-shadow:0 8px 20px rgba(96,62,24,.10);flex:none}
+.j-progcard .t{font-weight:800;color:var(--acc);font-size:1.05rem;line-height:1.4}
+.j-progcard .s{color:var(--mut);font-weight:700;font-size:.8rem;line-height:1.55}
+.j-ring{width:72px;height:72px;flex:none}
+.j-ring .bgc{stroke:#eee0c4}.j-ring .fgc{stroke:var(--acc2);stroke-linecap:round;transition:stroke-dashoffset .6s ease}
 .j-ring text{font-weight:800;fill:var(--acc)}
-.j-race{position:relative;display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.j-player{display:flex;align-items:center;gap:9px;background:#fffdf7;border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 8px;box-shadow:0 4px 12px rgba(90,60,20,.08);font-weight:700}
-.j-ava{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;background:linear-gradient(135deg,var(--acc2),var(--acc))}
-.j-player.p2 .j-ava{background:linear-gradient(135deg,#b98a3e,#8a5a00)}
-.j-player .pts{color:var(--acc);font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate}
-.j-path{position:relative;margin-top:8px;padding:10px 0 6px}
-.j-svg{position:absolute;inset:0;width:100%;height:100%}
-.j-stations{position:relative;z-index:1;display:flex;flex-direction:column;gap:26px;padding:14px 6px}
-.j-st{display:flex;align-items:center;gap:16px;width:100%;text-align:right;padding:0}
-.j-st:nth-child(even){flex-direction:row-reverse;text-align:left}
-.j-node{position:relative;flex:none;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffef9,#f7ecd4);border:2px solid #e4d2ab;box-shadow:0 10px 24px rgba(90,60,20,.14);display:flex;align-items:center;justify-content:center;transition:transform .25s ease}
+.j-line{position:relative;z-index:2;height:4px;border-radius:99px;background:#eee0c4;margin:16px 4px 4px}
+.j-line i{position:absolute;inset-inline-start:0;top:0;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.j-line b{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;background:var(--gold);border:2px solid #fff8ea;transform:translate(50%,-50%);box-shadow:0 2px 6px rgba(96,62,24,.3)}
+.j-race{position:relative;z-index:2;margin-top:14px;background:rgba(255,253,247,.92);border:1px solid var(--line);border-radius:22px;padding:13px 16px 15px;box-shadow:0 10px 24px rgba(96,62,24,.10)}
+.j-race-head{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--acc);white-space:nowrap;gap:8px}
+.j-race-head .cup{color:var(--gold);font-size:1.1rem}
+.j-race-head .rank{color:var(--mut);font-size:.85rem;font-weight:700}
+.j-racers{display:flex;justify-content:space-between;align-items:flex-start;margin-top:10px;position:relative}
+.j-racers:before{content:"";position:absolute;top:27px;inset-inline:64px;border-top:2px dashed #dcc493}
+.j-racer{text-align:center;position:relative;z-index:1;width:96px}
+.j-ava{width:56px;height:56px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.35rem;font-weight:800;background:linear-gradient(135deg,#b98a7a,#7e1d2c);border:3px solid #fff8ea;box-shadow:0 8px 18px rgba(96,62,24,.22);position:relative}
+.j-racer.p2 .j-ava{background:linear-gradient(135deg,#8a7660,#4c3a2a)}
+.j-crown{position:absolute;top:-17px;inset-inline-start:50%;transform:translateX(50%) rotate(-8deg);font-size:1rem;color:var(--gold)}
+.j-racer .who{font-weight:800;margin-top:5px;line-height:1.4}
+.j-racer .pts{color:var(--mut);font-weight:700;font-size:.78rem;white-space:nowrap}
+.j-racer .pts b{color:var(--acc);font-family:"IBM Plex Mono",monospace}
+.j-vs{align-self:center;font-weight:800;color:var(--gold);font-family:Georgia,serif}
+.j-path{position:relative;z-index:1;margin-top:6px}
+.j-svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 8px 10px rgba(126,29,44,.25))}
+.j-stations{position:relative;z-index:1;display:flex;flex-direction:column}
+.j-st{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:176px;text-align:right;padding:6px 2px;background:none;border:0;cursor:pointer;font:inherit;color:inherit}
+.j-st.alt{flex-direction:row-reverse;text-align:left}
+.j-node{position:relative;flex:none;width:150px;height:150px;border-radius:50%;background:#f8efdb;border:3px solid #fff8ea;box-shadow:0 14px 30px rgba(96,62,24,.22),inset 0 0 0 1px #e7d3ac;transition:transform .25s ease}
+.j-node img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .j-st:hover .j-node{transform:translateY(-3px) scale(1.02)}
-.j-node svg{width:82px;height:82px}
-.j-st.current .j-node{border-color:var(--acc2);box-shadow:0 0 0 6px rgba(166,25,46,.12),0 14px 28px rgba(126,29,44,.22);width:132px;height:132px}
-.j-st.done .j-node{border-color:#b9d6bd}
-.j-badge{position:absolute;bottom:2px;inset-inline-end:2px;width:30px;height:30px;border-radius:50%;background:#e6f2e8;color:#1e7a3c;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 4px 10px rgba(0,0,0,.12)}
-.j-here{position:absolute;top:-14px;inset-inline-start:50%;transform:translateX(50%);background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;font-size:.78rem;font-weight:800;border-radius:99px;padding:3px 12px;white-space:nowrap;box-shadow:0 6px 14px rgba(126,29,44,.3)}
-.j-meta{min-width:0;flex:1}.j-name,.j-sub{display:block}.j-bar{display:block}
-.j-num{display:inline-block;background:#e8cf9e;color:#6d4c12;font-family:"IBM Plex Mono",monospace;font-weight:800;font-size:.8rem;border-radius:7px;padding:1px 9px;direction:ltr}
-.j-name{font-size:1.25rem;font-weight:800;color:var(--acc);line-height:1.45;direction:ltr;text-align:inherit}
-.j-st:nth-child(even) .j-name{text-align:left}
-.j-sub{color:var(--mut);font-weight:600;font-size:.92rem}
-.j-bar{height:7px;background:#eadfc6;border-radius:99px;overflow:hidden;margin-top:8px;max-width:230px}
-.j-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--acc2));border-radius:99px;transition:width .5s ease}
-.j-cta{white-space:nowrap;font-size:.95rem;margin-top:10px;display:inline-block;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;font-weight:800;border-radius:99px;padding:8px 20px;box-shadow:0 8px 18px rgba(126,29,44,.28)}
-.j-foot{position:relative;text-align:center;color:var(--mut);font-weight:600;padding:4px 0 12px}
-@media(max-width:640px){.j-node{width:96px;height:96px}.j-st.current .j-node{width:110px;height:110px}.j-node svg{width:68px;height:68px}.j-name{font-size:1.05rem}.j-title{font-size:1.35rem}.j-st{gap:12px}}
-@media(prefers-reduced-motion:reduce){.j-node,.j-bar i,.j-ring .fgc{transition:none}}
+.j-st.current .j-node{width:172px;height:172px;border-color:#fff8ea;box-shadow:0 0 0 3px var(--acc2),0 0 0 8px rgba(156,28,49,.14),0 18px 36px rgba(126,29,44,.30)}
+.j-st.locked .j-node img{filter:saturate(.82)}
+.j-badge{position:absolute;bottom:5px;inset-inline-end:5px;width:34px;height:34px;border-radius:50%;background:#e9f5ec;color:#1e9e4a;border:2.5px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1rem;box-shadow:0 5px 12px rgba(0,0,0,.16);z-index:2}
+.j-badge.lock{background:#f3ecdd;color:#9a8465;font-size:.85rem}
+.j-here{position:absolute;top:2px;inset-inline-end:-16px;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;font-size:.82rem;font-weight:800;border-radius:99px;padding:4px 14px 4px 10px;white-space:nowrap;box-shadow:0 8px 16px rgba(126,29,44,.35);z-index:2;display:flex;align-items:center;gap:6px}
+.j-here i{width:17px;height:17px;border-radius:50%;background:#fff;color:var(--acc);display:flex;align-items:center;justify-content:center;font-size:.6rem;font-style:normal}
+.j-meta{width:128px;flex:none;min-width:0}
+.j-num{display:inline-block;background:linear-gradient(135deg,#e8cf9e,#d9b877);color:#6d4c12;font-family:"IBM Plex Mono",monospace;font-weight:800;font-size:.78rem;border-radius:8px;padding:1px 10px;direction:ltr;box-shadow:0 3px 8px rgba(96,62,24,.18)}
+.j-name{display:block;font-family:"Amiri","Traditional Arabic",Georgia,serif;font-size:1.5rem;font-weight:800;color:var(--acc);line-height:1.35;margin-top:3px}
+.j-en{display:block;color:var(--ink);font-weight:700;font-size:.86rem;direction:ltr;text-align:inherit}
+.j-st.alt .j-en{text-align:left}
+.j-sub{display:block;color:var(--mut);font-weight:700;font-size:.84rem}
+.j-cta{display:inline-block;white-space:nowrap;margin-top:8px;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;font-weight:800;border-radius:99px;padding:7px 14px;font-size:.86rem;box-shadow:0 9px 18px rgba(126,29,44,.30)}
+.j-dots{display:block;margin-top:7px;color:var(--mut);font-size:.8rem;font-weight:700}
+.j-dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e0cda3;margin-inline-end:4px}
+.j-dots i.on{background:var(--acc2)}
+.j-bigcta{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:14px;width:min(430px,92%);margin:12px auto 4px;background:linear-gradient(135deg,var(--acc2),var(--acc));color:#fff;border:0;border-radius:99px;padding:13px 22px;font:inherit;font-size:1.12rem;font-weight:800;cursor:pointer;box-shadow:0 14px 28px rgba(126,29,44,.34)}
+.j-bigcta .arr{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}
+.j-foot{position:relative;z-index:2;text-align:center;color:var(--mut);font-weight:700;padding:8px 0 2px;font-size:.88rem}
+@media(max-width:640px){.j-node{width:138px;height:138px}.j-st.current .j-node{width:156px;height:156px}.j-meta{width:112px}.j-name{font-size:1.32rem}.j-hello{font-size:1.7rem}.j-progcard{padding:8px 10px}.j-ring{width:60px;height:60px}.j-logo .nm{font-size:1.8rem}.j-st{min-height:164px}}
+@media(prefers-reduced-motion:reduce){.j-node,.j-ring .fgc{transition:none}}
 </style>
 </head>
 <body>
@@ -627,7 +660,7 @@ body{background:radial-gradient(900px 500px at 85% -5%,#f3e3c8 0,transparent 60%
 
 <script>
 'use strict';
-var VERSION='2026-12-24-board8';
+var VERSION='2026-12-24-board9';
 document.getElementById('ver').textContent='· الإصدار '+VERSION;
 
 /* ===== Data and state (same storage key and topic) ===== */
@@ -1539,41 +1572,94 @@ function sheetProgress(p,s){
  if(s.lectureUrl){total++; if(p.lectures&&p.lectures[s.id])done++;}
  return total?done/total:0;
 }
-function journeyPathSvg(n){
- var h=Math.max(160,n*150),d='M 78 20 ';
- for(var i=0;i<n;i++){var y=20+i*150,ny=y+150,x1=i%2?22:78,x2=i%2?78:22;
-  if(i<n-1)d+='C '+x1+' '+(y+70)+', '+x2+' '+(ny-70)+', '+x2+' '+ny+' ';}
- return '<svg class="j-svg" viewBox="0 0 100 '+h+'" preserveAspectRatio="none" aria-hidden="true"><path d="'+d+'" fill="none" stroke="#7e1d2c" stroke-width="5" stroke-linecap="round" opacity=".5" vector-effect="non-scaling-stroke" style="stroke-width:9px"/><path d="'+d+'" fill="none" stroke="#f3dfae" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:2.5px"/></svg>';
+var JOURNEY_BONES=[
+ {ar:'الترقوة',en:'Clavicle',img:'clavicle',sheet:0},
+ {ar:'لوح الكتف',en:'Scapula',img:'scapula',sheet:0},
+ {ar:'عظم العضد',en:'Humerus',img:'humerus',sheet:1},
+ {ar:'الكعبرة والزند',en:'Radius & Ulna',img:'radius-ulna',sheet:1},
+ {ar:'عظام اليد',en:'Hand Skeleton',img:'hand',sheet:1}
+];
+function journeyPrefix(){return location.pathname.indexOf('/public/')>=0?'../assets/journey/':'assets/journey/';}
+var journeyImgCache={};
+function loadJourneyImgs(box){
+ box.querySelectorAll('img[data-jimg]').forEach(function(img){
+  var name=img.dataset.jimg;
+  if(journeyImgCache[name]){img.src=journeyImgCache[name];return;}
+  fetch(journeyPrefix()+name+'.webp.txt').then(function(r){return r.text();}).then(function(b64){
+   var bin=atob(b64.replace(/\s/g,'')),bytes=new Uint8Array(bin.length);
+   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+   var url=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
+   journeyImgCache[name]=url;img.src=url;
+  }).catch(function(){});
+ });
 }
-
+function sprigSvg(cls){
+ return '<svg class="j-sprig '+cls+'" viewBox="0 0 60 140" fill="none" stroke="#c39a4a" stroke-width="1.6" aria-hidden="true"><path d="M30 138 C28 100 30 60 34 8"/><path d="M31 112 q-18-4-24-20 q16 2 24 20M32 88 q18-6 22-22 q-15 4-22 22M33 62 q-16-6-20-20 q14 3 20 20M34 38 q14-7 16-20 q-12 4-16 20"/></svg>';
+}
+function journeyPathSvg(n){
+ var rowH=176,h=n*rowH,d='';
+ for(var i=0;i<n;i++){
+  var y=rowH/2+i*rowH,x=(i%2===0)?108:282;
+  if(i===0)d='M '+x+' '+y;
+  else{var py=y-rowH,px=((i-1)%2===0)?108:282;
+   d+=' C '+px+' '+(py+78)+', '+x+' '+(y-78)+', '+x+' '+y;}
+ }
+ return '<svg class="j-svg" viewBox="0 0 390 '+h+'" preserveAspectRatio="none" aria-hidden="true">'+
+  '<path d="'+d+'" fill="none" stroke="#7e1d2c" stroke-width="30" stroke-linecap="round"/>'+
+  '<path d="'+d+'" fill="none" stroke="#9c1c31" stroke-width="24" stroke-linecap="round"/>'+
+  '<path d="'+d+'" fill="none" stroke="#f3dfae" stroke-width="2.6" stroke-dasharray="2 11" stroke-linecap="round"/></svg>';
+}
 function renderJourney(){
  var box=document.getElementById('journey'); if(!box)return;
- if(!SHEETS.length){box.innerHTML='<div class="j-head"><div class="j-title">رحلة الهيكل<small>جاري تحميل المحطات…</small></div></div>';return;}
- var meP=me?state[me]:state.p1;
- var progs=SHEETS.map(function(s){return sheetProgress(meP,s);});
- var overall=progs.reduce(function(a,b){return a+b;},0)/SHEETS.length;
- var curIdx=progs.findIndex(function(p){return p<1;}); if(curIdx<0)curIdx=SHEETS.length-1;
- var circ=2*Math.PI*36;
- var race=['p1','p2'].map(function(pid){
-   var done=SHEETS.filter(function(s){return sheetProgress(state[pid],s)>=1;}).length;
-   return '<span class="j-player '+pid+'"><span class="j-ava">'+esc(NAMES[pid][0])+'</span>'+esc(NAMES[pid])+' <span class="pts">'+points(state[pid])+'</span> نقطة · '+done+'/'+SHEETS.length+' محطة</span>';
- }).join('');
- box.innerHTML=
-  '<div class="j-head"><div class="j-title">رحلة الهيكل<small>من حزام الكتف لليد — محطة محطة، وانتو بتتسابقوا على الطريق</small></div>'+
-  '<svg class="j-ring" viewBox="0 0 86 86" aria-hidden="true"><circle class="bgc" cx="43" cy="43" r="36" fill="none" stroke-width="8"/><circle class="fgc" cx="43" cy="43" r="36" fill="none" stroke-width="8" stroke-dasharray="'+circ+'" stroke-dashoffset="'+(circ*(1-overall))+'" transform="rotate(-90 43 43)"/><text x="43" y="49" text-anchor="middle" font-size="17">'+Math.round(overall*100)+'%</text></svg></div>'+
-  '<div class="j-race" aria-label="سباق مزن ومحمد">'+race+'</div>'+
-  '<div class="j-path">'+journeyPathSvg(SHEETS.length)+'<div class="j-stations">'+
-  SHEETS.map(function(s,i){
-    var p=progs[i],done=p>=1,current=i===curIdx;
-    var st=done?'مكتملة ✓':(current?'محطتك الحالية':'قادمة');
-    return '<button type="button" class="j-st'+(done?' done':'')+(current?' current':'')+'" data-jidx="'+i+'" aria-label="افتحي الشيت '+(i+1)+' '+esc(s.title)+'">'+
-     '<span class="j-node">'+(current?'<span class="j-here">انتِ هنا</span>':'')+boneSvg(i)+(done?'<span class="j-badge">✓</span>':'')+'</span>'+
-     '<span class="j-meta"><span class="j-num">0'+(i+1)+'</span><span class="j-name">'+esc(s.title)+'</span>'+
-     '<span class="j-sub">'+st+' · '+Math.round(p*100)+'%</span><span class="j-bar"><i style="width:'+Math.round(p*100)+'%"></i></span>'+
-     (current?'<span class="j-cta">تابعي الدراسة ←</span>':'')+'</span></button>';
+ var pub=location.pathname.indexOf('/public/')>=0;
+ if(!SHEETS.length){box.innerHTML='<div class="j-hello">رحلة الهيكل<small>جاري تحميل المحطات…</small></div>';return;}
+ var meP=pub?state.p1:(me?state[me]:state.p1);
+ var stations=JOURNEY_BONES.filter(function(b){return b.sheet<SHEETS.length;});
+ for(var si=2;si<SHEETS.length;si++)stations.push({ar:SHEETS[si].title,en:SHEETS[si].title,img:JOURNEY_BONES[si%5].img,sheet:si});
+ var progs=stations.map(function(b){return sheetProgress(meP,SHEETS[b.sheet]);});
+ var overall=progs.reduce(function(a,b){return a+b;},0)/stations.length;
+ var doneCount=progs.filter(function(p){return p>=1;}).length;
+ var curIdx=progs.findIndex(function(p){return p<1;}); if(curIdx<0)curIdx=stations.length-1;
+ var circ=2*Math.PI*30;
+ var hello=pub?'مرحباً بك':'مرحباً، '+esc(NAMES[me||'p1']);
+ var sub=doneCount?('أحسنت! أنجزت '+doneCount+' من '+stations.length+' محطات'):'رحلتك من حزام الكتف لليد — محطة محطة';
+ var race='';
+ if(pub){
+  race='<div class="j-race"><div class="j-race-head"><span><span class="cup">★</span> تقدمك الشخصي</span><span class="rank">يتحفظ في جهازك بس</span></div>'+
+   '<div class="j-racers"><div class="j-racer"><span class="j-ava">✓</span><div class="who">أنجزت '+doneCount+' من '+stations.length+' محطة</div><div class="pts">واصل على الطريق</div></div></div></div>';
+ }else{
+  var leader=points(state.p1)>=points(state.p2)?'p1':'p2';
+  race='<div class="j-race"><div class="j-race-head"><span><span class="cup">♛</span> سباق '+esc(NAMES.p1)+' × '+esc(NAMES.p2)+'</span><span class="rank">الترتيب '+ (leader===(me||'p1')?'1':'2') +'</span></div><div class="j-racers">'+
+   ['p1','p2'].map(function(pid){
+    var dn=stations.filter(function(b){return sheetProgress(state[pid],SHEETS[b.sheet])>=1;}).length;
+    return '<div class="j-racer '+pid+'"><span class="j-ava">'+(pid===leader?'<span class="j-crown">♛</span>':'')+esc(NAMES[pid][0])+'</span><div class="who">'+esc(NAMES[pid])+'</div><div class="pts"><b>'+points(state[pid])+'</b> نقطة · '+dn+'/'+stations.length+' محطة</div></div>';
+   }).join('<span class="j-vs">VS</span>')+'</div></div>';
+ }
+ box.innerHTML=sprigSvg('s1')+sprigSvg('s2')+
+  '<div class="j-top"><div class="j-logo"><img data-jimg="logo-bone" alt=""><span class="nm">عَظمي<small>رحلة الجهاز الهيكلي</small></span></div>'+
+  '<div class="j-pills"><span class="j-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4-4 6-4 10a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C13.5 6.5 13 4 12 2zM12 22a6.5 6.5 0 0 1-6.5-6.5C5.5 9 12 6 12 2c0 4 6.5 7 6.5 13.5A6.5 6.5 0 0 1 12 22z"/></svg><span>'+doneCount+'<small>محطة منجزة</small></span></span></div></div>'+
+  '<div class="j-greet"><div class="j-hello">'+hello+'<small>'+sub+'</small></div>'+
+  '<div class="j-progcard"><div><div class="t">تقدمك</div><div class="s">في وحدة الطرف العلوي<br>'+doneCount+' من '+stations.length+' محطات</div></div>'+
+  '<svg class="j-ring" viewBox="0 0 72 72" aria-hidden="true"><circle class="bgc" cx="36" cy="36" r="30" fill="none" stroke-width="7"/><circle class="fgc" cx="36" cy="36" r="30" fill="none" stroke-width="7" stroke-dasharray="'+circ+'" stroke-dashoffset="'+(circ*(1-overall))+'" transform="rotate(-90 36 36)"/><text x="36" y="42" text-anchor="middle" font-size="15">'+Math.round(overall*100)+'%</text></svg></div></div>'+
+  '<div class="j-line"><i style="width:'+Math.round(overall*100)+'%"></i><b style="inset-inline-start:'+Math.round(overall*100)+'%"></b></div>'+
+  race+
+  '<div class="j-path">'+journeyPathSvg(stations.length)+'<div class="j-stations">'+
+  stations.map(function(b,i){
+    var p=progs[i],done=p>=1,current=i===curIdx,locked=!done&&!current;
+    var st=done?'مكتمل':(current?'محطتك الحالية':'قادم');
+    return '<button type="button" class="j-st'+(i%2?' alt':'')+(done?' done':'')+(current?' current':'')+(locked?' locked':'')+'" data-jidx="'+b.sheet+'" aria-label="افتح شيت '+esc(b.en)+'">'+
+     '<span class="j-meta"><span class="j-num">0'+(i+1)+'</span><span class="j-name">'+esc(b.ar)+'</span>'+
+     '<span class="j-en">'+esc(b.en)+'</span><span class="j-sub">'+st+' · '+Math.round(p*100)+'%</span>'+
+     (current?'<span class="j-cta">تابع الدراسة ←</span><span class="j-dots">محطة '+(i+1)+' من '+stations.length+' <i class="on"></i><i></i><i></i></span>':'')+'</span>'+
+     '<span class="j-node">'+(current?'<span class="j-here"><i>▶</i>أنت هنا</span>':'')+'<img data-jimg="'+b.img+'" alt="'+esc(b.en)+'">'+
+     (done?'<span class="j-badge">✓</span>':(locked?'<span class="j-badge lock">🔒</span>':''))+'</span></button>';
   }).join('')+'</div></div>'+
-  '<div class="j-foot">اضغطي أي محطة عشان تفتح شيتها تحت طوالي</div>';
+  '<button type="button" class="j-bigcta" id="jBigCta"><span>متابعة: '+esc(stations[curIdx].ar)+'</span><span class="arr">←</span></button>'+
+  '<div class="j-foot">اضغط أي محطة عشان تفتح شيتها تحت طوالي</div>';
+ loadJourneyImgs(box);
  box.querySelectorAll('.j-st').forEach(function(b){b.onclick=function(){openSheet('sheets',Number(b.dataset.jidx));};});
+ var cta=document.getElementById('jBigCta');
+ if(cta)cta.onclick=function(){openSheet('sheets',stations[curIdx].sheet);};
 }
 
 function renderAll(){
