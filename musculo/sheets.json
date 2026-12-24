@@ -12,7 +12,7 @@
      "Ulna"
     ],
     "answer": 1,
-    "why": "الترقوة هي العظمة الطويلة الوحيدة التي تتعظم تعظماً غشائياً، وهي أول عظمة تبدأ التعظم وآخرها اكتمالاً عند 21 سنة تقريباً."
+    "why": "The clavicle is the only long bone ossified intramembranously, the first to begin ossification and the last to complete it, at about 21 years."
    },
    {
     "q": "The clavicle connects the upper limb to the axial skeleton by articulating medially with the:",
@@ -24,7 +24,7 @@
      "Humerus"
     ],
     "answer": 2,
-    "why": "من الداخل تتمفصل الترقوة مع عظمة القص في المفصل القصي الترقوي، ومن الخارج مع النتوء الأخرمي."
+    "why": "Medially the clavicle articulates with the sternum at the sternoclavicular joint; laterally it articulates with the acromion."
    },
    {
     "q": "The spine of the scapula divides its posterior surface into:",
@@ -36,7 +36,7 @@
      "Supraglenoid and infraglenoid fossae"
     ],
     "answer": 1,
-    "why": "الشوكة تقسم اللوح إلى حفرة فوق الشوكة وحفرة تحت الشوكة."
+    "why": "The spine divides the scapula into supraspinous and infraspinous fossae."
    },
    {
     "q": "Which muscle inserts into the coracoid process?",
@@ -48,7 +48,7 @@
      "Coracobrachialis"
     ],
     "answer": 2,
-    "why": "النتئ الغرابي مرتكز للصدرية الصغرى، ومنشأ للغرابية العضدية وذات الرأسين."
+    "why": "The coracoid process receives pectoralis minor and gives origin to coracobrachialis and biceps brachii."
    },
    {
     "q": "The scapular notch is converted into a foramen transmitting the:",
@@ -60,7 +60,7 @@
      "Median nerve"
     ],
     "answer": 2,
-    "why": "الرباط المستعرض العلوي يجسر الثلمة الكتفية ويمر العصب فوق الكتف من الثقب."
+    "why": "The superior transverse scapular ligament bridges the scapular notch, and the suprascapular nerve passes through the foramen."
    },
    {
     "q": "The glenoid cavity is deepened by the:",
@@ -72,7 +72,7 @@
      "Subscapular fossa"
     ],
     "answer": 1,
-    "why": "الشفا العنابي يعمّق التجويف العنابي لاستيعاب رأس العضد."
+    "why": "The glenoid labrum deepens the glenoid cavity to receive the head of the humerus."
    },
    {
     "q": "The supraglenoid tubercle gives origin to the long head of:",
@@ -84,7 +84,7 @@
      "Pectoralis minor"
     ],
     "answer": 2,
-    "why": "الحديبة فوق العنابية منشأ الرأس الطويل لذات الرأسين، وتحت العنابية منشأ الرأس الطويل لثلاثية الرؤوس."
+    "why": "The supraglenoid tubercle gives origin to the long head of biceps; the infraglenoid tubercle gives origin to the long head of triceps."
    },
    {
     "q": "In a fracture of the middle third of the clavicle, the proximal fragment is displaced upward by the:",
@@ -96,7 +96,7 @@
      "Gravity"
     ],
     "answer": 2,
-    "why": "القصية الترقوية الخشائية ترفع القطعة الداخلية، والدالية والجاذبية تنزلان الخارجية."
+    "why": "Sternocleidomastoid pulls the proximal fragment up; deltoid and gravity pull the distal fragment down."
    },
    {
     "q": "A clavicle fracture may cause fatal hemorrhage from injury to the:",
@@ -108,7 +108,7 @@
      "Radial artery"
     ],
     "answer": 1,
-    "why": "قد يصاب الوريد تحت الترقوي فيسبب نزيفاً قاتلاً أو خثاراً يؤدي لانصمام رئوي."
+    "why": "The subclavian vein may be injured, causing fatal haemorrhage or thrombosis leading to pulmonary embolism."
    },
    {
     "q": "Paresthesia after clavicle fracture in the medial arm and forearm suggests injury to the:",
@@ -120,68 +120,68 @@
      "Median nerve"
     ],
     "answer": 1,
-    "why": "إصابة الجذع السفلي للضفيرة العضدية تسبب تنميلاً في منطقة العصبين الجلديين العضدي والساعدي الإنسيين."
+    "why": "Lower-trunk brachial plexus injury causes paraesthesia in the medial arm and forearm cutaneous nerve territories."
    }
   ],
   "flashcards": [
    {
     "front": "Clavicle (collarbone)",
-    "back": "عظمة الترقوة: عظمة شائعة الكسر، تشكّل مع لوح الكتف الحزام الصدري (الكتفي) وتربط الطرف العلوي بعظمة القص.",
-    "hint": "جسر التواصل بين الذراع والجذع"
+    "back": "The clavicle: a commonly fractured bone that forms the pectoral (shoulder) girdle with the scapula and connects the upper limb to the sternum.",
+    "hint": "The bridge between arm and trunk"
    },
    {
     "front": "Sternoclavicular joint",
-    "back": "المفصل القصي الترقوي: مفصل الترقوة مع عظمة القص من الداخل، ويربط الطرف العلوي بالهيكل العظمي المحوري.",
-    "hint": "الطرف الداخلي للترقوة"
+    "back": "The sternoclavicular joint: the clavicle articulates medially with the sternum, connecting the upper limb to the axial skeleton.",
+    "hint": "Medial end of the clavicle"
    },
    {
     "front": "Acromioclavicular joint",
-    "back": "المفصل الأخرمي الترقوي: مفصل الترقوة مع النتوء الأخرمي للوح الكتف من الخارج.",
-    "hint": "الطرف الخارجي للترقوة"
+    "back": "The acromioclavicular joint: the clavicle articulates laterally with the acromion of the scapula.",
+    "hint": "Lateral end of the clavicle"
    },
    {
     "front": "Intramembranous ossification",
-    "back": "التعظم الغشائي: الترقوة هي العظمة الطويلة الوحيدة التي تتعظم بهذه الطريقة، وأول عظمة تبدأ التعظم في الجنين وآخرها اكتمالاً عند عمر 21 سنة تقريباً.",
-    "hint": "أول ما يبدأ وآخر ما يكتمل"
+    "back": "Intramembranous ossification: the clavicle is the only long bone ossified this way, the first to begin ossification in the fetus and the last to complete it, at about 21 years.",
+    "hint": "First to start, last to finish"
    },
    {
     "front": "Spine of the scapula",
-    "back": "شوكة لوح الكتف: بروز مثلث يستمر جانبياً ليكوّن النتوء الأخرمي، ويقسم اللوح إلى حفرة فوق الشوكة وحفرة تحتها.",
-    "hint": "تقسم اللوح لحفرتين"
+    "back": "Spine of the scapula: a triangular process continuing laterally as the acromion, dividing the scapula into supraspinous and infraspinous fossae.",
+    "hint": "Divides the scapula into two fossae"
    },
    {
     "front": "Acromion",
-    "back": "النتوء الأخرمي: النهاية الجانبية لشوكة لوح الكتف، يتمفصل مع الترقوة، منشأ للعضلة الدالية ومرتكز للعضلة شبه المنحرفة.",
-    "hint": "سقف الكتف"
+    "back": "Acromion: the lateral end of the scapular spine; articulates with the clavicle, gives origin to deltoid and insertion to trapezius.",
+    "hint": "Roof of the shoulder"
    },
    {
     "front": "Coracoid process",
-    "back": "النتئ الغرابي: منشأ العضلتين الغرابية العضدية وذات الرأسين العضدية، ومرتكز العضلة الصدرية الصغرى، وموقع ارتباط الأربطة الغرابية الترقوية والغرابية العضدية والغرابية الأخرمية والغشاء الضلعي الغرابي.",
-    "hint": "منقار الغراب"
+    "back": "Coracoid process: origin of coracobrachialis and biceps brachii, insertion of pectoralis minor, and attachment of the coracoclavicular, coracohumeral, and coracoacromial ligaments and costocoracoid membrane.",
+    "hint": "Crow’s beak"
    },
    {
     "front": "Scapular notch",
-    "back": "الثلمة الكتفية: يجسرها الرباط المستعرض العلوي للوح الكتف فتتحول إلى ثقب يمر من خلاله العصب فوق الكتف.",
-    "hint": "العصب يمر تحت الجسر"
+    "back": "Scapular notch: bridged by the superior transverse scapular ligament to form a foramen transmitting the suprascapular nerve.",
+    "hint": "The nerve passes under the bridge"
    },
    {
     "front": "Glenoid cavity",
-    "back": "التجويف العنابي (الكتفي): يُعمَّق بواسطة الشفا العنابي ليستوعب رأس عظمة العضد.",
-    "hint": "صحن صغير لرأس كبير"
+    "back": "Glenoid cavity: deepened by the glenoid labrum to receive the head of the humerus.",
+    "hint": "A small socket for a big head"
    },
    {
     "front": "Supraglenoid & infraglenoid tubercles",
-    "back": "الحديبة فوق العنابية منشأ وتر الرأس الطويل لذات الرأسين العضدية، والحديبة تحت العنابية منشأ وتر الرأس الطويل لثلاثية الرؤوس العضدية.",
-    "hint": "فوق = ذات رأسين، تحت = ثلاثية"
+    "back": "The supraglenoid tubercle gives origin to the long head of biceps brachii; the infraglenoid tubercle gives origin to the long head of triceps brachii.",
+    "hint": "Above = biceps, below = triceps"
    },
    {
     "front": "Middle third of the clavicle",
-    "back": "الثلث الأوسط للترقوة: أشيع موقع لكسرها؛ تُزاح القطعة الداخلية لأعلى بالعضلة القصية الترقوية الخشائية والخارجية لأسفل بالدالية والجاذبية.",
-    "hint": "أشيع موقع للكسر"
+    "back": "Middle third of the clavicle: the most common fracture site; the proximal fragment moves up by sternocleidomastoid, the distal fragment down by deltoid and gravity.",
+    "hint": "Most common fracture site"
    }
   ],
   "originalUrl": "sheets/sheet-01/original.pdf.txt",
-  "title": "عظام الحزام الكتفي",
+  "title": "Bones of the Shoulder Girdle",
   "titleEn": "Bones of the Shoulder Girdle",
   "pages": 24,
   "translatedUrl": "sheets/sheet-01/translated.pdf.txt",
@@ -190,54 +190,54 @@
   "translatedPages": 24,
   "translatedAssets": "assets/translated/sheet-01",
   "lectureUrl": "https://www.youtube.com/watch?v=ErPHBoc4Q7M&list=PL5Ituyh1PACIJOatl6zx8LHBTNdwkkM7G",
-  "lectureTitle": "د. أيمن خنفور — Clavicle + Scapula",
-  "lectureMeta": "المدة الإجمالية 1:27:04 · Clavicle عند 38:40 ثم Scapula عند 48:24",
+  "lectureTitle": "Dr Ayman Khanfour — Clavicle + Scapula",
+  "lectureMeta": "Total duration 1:27:04 · Clavicle 38:40, then Scapula 48:24",
   "summary": {
-   "title": "ملخص الشيت في صفحة واحدة",
+   "title": "One-page sheet summary",
    "sections": [
     {
-     "h": "Clavicle — الترقوة",
+     "h": "Clavicle",
      "rows": [
       [
-       "المفاصل",
-       "داخلياً مع القص Sternoclavicular joint، وخارجياً مع الأخرم Acromioclavicular joint؛ تربط الطرف العلوي بالهيكل المحوري"
+       "Joints",
+       "Medially with the sternum at the sternoclavicular joint, laterally with the acromion at the acromioclavicular joint; it connects the upper limb to the axial skeleton"
       ],
       [
-       "التعظم",
-       "أول عظمة تبدأ التعظم في الجنين وآخرها اكتمالاً عند 21 سنة تقريباً، وهي العظمة الطويلة الوحيدة المتعظمة غشائياً Intramembranous"
+       "Ossification",
+       "First bone to begin ossification in the fetus and last to complete it, at about 21 years; the only long bone ossified intramembranously"
       ],
       [
-       "الكسر",
-       "شائع، وأشيع موقع الثلث الأوسط؛ القطعة الداخلية تُزاح لأعلى بالقصية الترقوية الخشائية، والخارجية لأسفل بالدالية والجاذبية"
+       "Fracture",
+       "Common, most often in the middle third; the proximal fragment is displaced upward by sternocleidomastoid, and the distal fragment downward by deltoid and gravity"
       ],
       [
-       "المضاعفات",
-       "إصابة الجذع السفلي للضفيرة العضدية وتنميل الذراع والساعد الإنسي، ونزيف أو خثار الوريد تحت الترقوي وقد يؤدي لانصمام رئوي"
+       "Complications",
+       "Lower-trunk brachial plexus injury with medial arm and forearm paraesthesia, and subclavian vein haemorrhage or thrombosis that may lead to pulmonary embolism"
       ]
      ]
     },
     {
-     "h": "Scapula — لوح الكتف",
+     "h": "Scapula",
      "rows": [
       [
        "Spine",
-       "تقسم اللوح لحفرة فوق الشوكة وحفرة تحتها، وتستمر جانبياً لتكون الأخرم"
+       "Divides the scapula into supraspinous and infraspinous fossae and continues laterally as the acromion"
       ],
       [
        "Acromion",
-       "منشأ الدالية ومرتكز شبه المنحرفة، ويتمفصل مع الترقوة"
+       "Origin of deltoid and insertion of trapezius; articulates with the clavicle"
       ],
       [
        "Coracoid process",
-       "منشأ الغرابية العضدية وذات الرأسين، ومرتكز الصدرية الصغرى، وارتباط الأربطة الغرابية الترقوية والغرابية العضدية والغرابية الأخرمية"
+       "Origin of coracobrachialis and biceps brachii, insertion of pectoralis minor, and attachment of the coracoclavicular, coracohumeral, and coracoacromial ligaments"
       ],
       [
        "Scapular notch",
-       "يجسرها الرباط المستعرض العلوي فتصير ثقباً يمر منه العصب فوق الكتف"
+       "Bridged by the superior transverse scapular ligament to form a foramen transmitting the suprascapular nerve"
       ],
       [
        "Glenoid cavity",
-       "يعمقها الشفا العنابي لرأس العضد؛ فوق العنابية منشأ الرأس الطويل لذات الرأسين، وتحت العنابية منشأ الرأس الطويل لثلاثية الرؤوس"
+       "Deepened by the glenoid labrum for the head of the humerus; supraglenoid tubercle gives origin to the long head of biceps, infraglenoid to the long head of triceps"
       ]
      ]
     }
@@ -245,55 +245,55 @@
   },
   "lectureParts": [
    {
-    "label": "Clavicle — المعالم العامة",
+    "label": "Clavicle — General landmarks",
     "videoId": "ErPHBoc4Q7M",
     "start": 177,
     "time": "2:57"
    },
    {
-    "label": "Clavicle — ارتباطات العضلات",
+    "label": "Clavicle — Muscle attachments",
     "videoId": "ErPHBoc4Q7M",
     "start": 1516,
     "time": "25:16"
    },
    {
-    "label": "Clavicle — المفاصل",
+    "label": "Clavicle — Joints",
     "videoId": "ErPHBoc4Q7M",
     "start": 1697,
     "time": "28:17"
    },
    {
-    "label": "Clavicle — الأربطة",
+    "label": "Clavicle — Ligaments",
     "videoId": "ErPHBoc4Q7M",
     "start": 1834,
     "time": "30:34"
    },
    {
-    "label": "Scapula — المعالم العامة",
+    "label": "Scapula — General landmarks",
     "videoId": "bZXqFgwPi0I",
     "start": 135,
     "time": "2:15"
    },
    {
-    "label": "Scapula — ارتباطات العضلات",
+    "label": "Scapula — Muscle attachments",
     "videoId": "bZXqFgwPi0I",
     "start": 1742,
     "time": "29:02"
    },
    {
-    "label": "Scapula — المفاصل",
+    "label": "Scapula — Joints",
     "videoId": "bZXqFgwPi0I",
     "start": 2040,
     "time": "34:00"
    },
    {
-    "label": "Scapula — الأربطة",
+    "label": "Scapula — Ligaments",
     "videoId": "bZXqFgwPi0I",
     "start": 2142,
     "time": "35:42"
    },
    {
-    "label": "Scapula — علاقات مهمة",
+    "label": "Scapula — Important relations",
     "videoId": "bZXqFgwPi0I",
     "start": 2376,
     "time": "39:36"
@@ -302,15 +302,13 @@
   "compareBones": [
    {
     "bone": "Clavicle",
-    "ar": "الترقوة",
-    "attachments": "مفصلاها مع القص والأخرم؛ إزاحة كسرها بالقصية الترقوية الخشائية والدالية",
-    "clinical": "كسر شائع بالثلث الأوسط؛ خطر الضفيرة العضدية والوريد تحت الترقوي"
+    "attachments": "Articulates with the sternum and acromion; fracture fragments are displaced by sternocleidomastoid and deltoid",
+    "clinical": "Common middle-third fracture; risk to the brachial plexus and subclavian vein"
    },
    {
     "bone": "Scapula",
-    "ar": "لوح الكتف",
-    "attachments": "الأخرم للدالية وشبه المنحرفة، والغرابي لذات الرأسين والغرابية العضدية والصدرية الصغرى، والحديبتان فوق/تحت العنابية لرأسي ذات الرأسين وثلاثية الرؤوس الطويلين",
-    "clinical": "ثلمته ممر العصب فوق الكتف، وتجويفه العنابي مفصل الكتف"
+    "attachments": "Acromion for deltoid and trapezius; coracoid for biceps, coracobrachialis, and pectoralis minor; supra- and infraglenoid tubercles for the long heads of biceps and triceps",
+    "clinical": "Scapular notch transmits the suprascapular nerve; glenoid cavity forms the shoulder joint"
    }
   ]
  },
@@ -327,7 +325,7 @@
      "Musculocutaneous nerve"
     ],
     "answer": 1,
-    "why": "العنق الجراحي موقع شائع للكسر وبملامسة العصب الإبطي والشريان المنعطف العضدي الخلفي."
+    "why": "The surgical neck is a common fracture site and is in contact with the axillary nerve and posterior circumflex humeral artery."
    },
    {
     "q": "Which muscle inserts into the lesser tubercle?",
@@ -339,7 +337,7 @@
      "Deltoid"
     ],
     "answer": 3,
-    "why": "الحديبة الصغرى مرتكز تحت الكتف، والكبرى ترتبط بها فوق الشوكة وتحت الشوكة والمدورة الصغرى."
+    "why": "The lesser tubercle receives subscapularis; supraspinatus, infraspinatus, and teres minor attach to the greater tubercle."
    },
    {
     "q": "The spiral groove contains the:",
@@ -351,7 +349,7 @@
      "Brachial artery"
     ],
     "answer": 1,
-    "why": "التلم الحلزوني يحتوي العصب الكعبري ويفصل رأسي ثلاثية الرؤوس الجانبي والإنسي."
+    "why": "The spiral groove contains the radial nerve and separates the lateral and medial heads of triceps."
    },
    {
     "q": "The capitulum articulates with the:",
@@ -363,7 +361,7 @@
      "Scaphoid"
     ],
     "answer": 1,
-    "why": "الرؤيس سطح جانبي كروي يتمفصل مع رأس الكعبرة، والبكرة مع الثلمة البكرية للزند."
+    "why": "The capitulum is a rounded lateral surface articulating with the head of the radius; the trochlea articulates with the trochlear notch of the ulna."
    },
    {
     "q": "The groove behind the medial epicondyle transmits the:",
@@ -375,7 +373,7 @@
      "Cephalic vein"
     ],
     "answer": 2,
-    "why": "خلف اللقيمة الإنسية تلم للعصب الزندي والشريان الزندي الجانبي العلوي."
+    "why": "Behind the medial epicondyle is a groove for the ulnar nerve and superior ulnar collateral artery."
    },
    {
     "q": "Colles's fracture is a fracture of the distal end of the:",
@@ -387,7 +385,7 @@
      "Clavicle"
     ],
     "answer": 2,
-    "why": "كسر النهاية البعيدة للكعبرة مع إزاحة اليد ظهرياً وكعبرياً."
+    "why": "Fracture of the distal radius with dorsal and radial displacement of the hand."
    },
    {
     "q": "The distal end of the radius articulates with all the following EXCEPT:",
@@ -399,7 +397,7 @@
      "Articular disk side"
     ],
     "answer": 3,
-    "why": "تتمفصل مع الزورقي والهلالي والمثلثي ولا تشمل الحمصي."
+    "why": "It articulates with the scaphoid, lunate, and triquetrum, excluding the pisiform."
    },
    {
     "q": "The olecranon provides attachment for the:",
@@ -411,7 +409,7 @@
      "Brachioradialis"
     ],
     "answer": 2,
-    "why": "النتئ الزجي موقع ارتباط وتر ثلاثية الرؤوس."
+    "why": "The olecranon is where the triceps brachii tendon attaches."
    },
    {
     "q": "The radial notch of the ulna accommodates the:",
@@ -423,7 +421,7 @@
      "Styloid process"
     ],
     "answer": 1,
-    "why": "الثلمة الكعبرية تستوعب رأس الكعبرة في المفصل الكعبري الزندي الداني."
+    "why": "The radial notch receives the head of the radius in the proximal radioulnar joint."
    },
    {
     "q": "Which carpal bone is a sesamoid in the flexor carpi ulnaris tendon?",
@@ -435,83 +433,83 @@
      "Capitate"
     ],
     "answer": 2,
-    "why": "الحمصي عظم سمسمي داخل وتر قابضة الرسغ الزندية."
+    "why": "The pisiform is a sesamoid bone in the flexor carpi ulnaris tendon."
    }
   ],
   "flashcards": [
    {
     "front": "Head of humerus",
-    "back": "رأس عظمة العضد: يتمفصل مع لوح الكتف في المفصل الحقاني العضدي (مفصل الكتف).",
-    "hint": "كرة المفصل الكروي"
+    "back": "Head of the humerus: articulates with the scapula at the glenohumeral (shoulder) joint.",
+    "hint": "Ball of the ball-and-socket joint"
    },
    {
     "front": "Anatomic neck",
-    "back": "العنق التشريحي: انخفاض أسفل الرأس مباشرة، موقع ارتباط المحفظة الليفية للمفصل.",
-    "hint": "تحت الرأس مباشرة"
+    "back": "Anatomic neck: a depression just below the head, where the fibrous joint capsule attaches.",
+    "hint": "Just below the head"
    },
    {
     "front": "Greater tubercle",
-    "back": "الحديبة الكبرى: جانبية وأسفل العنق التشريحي، ترتبط بها فوق الشوكة وتحت الشوكة والمدورة الصغرى.",
-    "hint": "ثلاث عضلات كفة مدورة"
+    "back": "Greater tubercle: lateral and below the anatomic neck; supraspinatus, infraspinatus, and teres minor attach here.",
+    "hint": "Three rotator cuff muscles"
    },
    {
     "front": "Lesser tubercle",
-    "back": "الحديبة الصغرى: في الجهة الأمامية الإنسية أسفل العنق التشريحي، مرتكز العضلة تحت الكتف.",
-    "hint": "أمامية إنسية"
+    "back": "Lesser tubercle: on the anteromedial side below the anatomic neck; insertion of subscapularis.",
+    "hint": "Anteromedial"
    },
    {
     "front": "Intertubercular (bicipital) groove",
-    "back": "التلم بين الحديبتين: يسكنه وتر الرأس الطويل لذات الرأسين ويجسره الرباط العضدي المستعرض؛ الصدرية الكبرى على شفته الجانبية والمدورة الكبرى على الإنسيّة والظهرية العريضة في قاعه.",
-    "hint": "سيدة بين عظمتين كبيرتين"
+    "back": "Intertubercular groove: holds the long head of biceps tendon, bridged by the transverse humeral ligament; pectoralis major on its lateral lip, teres major on the medial lip, latissimus dorsi in its floor.",
+    "hint": "A lady between two majors"
    },
    {
     "front": "Surgical neck",
-    "back": "العنق الجراحي: منطقة ضيقة أسفل الحديبتين، موقع شائع للكسر، بملامسة العصب الإبطي والشريان المنعطف العضدي الخلفي.",
-    "hint": "كسر يهدد العصب الإبطي"
+    "back": "Surgical neck: a narrow area below the tubercles, a common fracture site, in contact with the axillary nerve and posterior circumflex humeral artery.",
+    "hint": "Fracture threatens the axillary nerve"
    },
    {
     "front": "Spiral groove",
-    "back": "التلم الحلزوني: يحتوي العصب الكعبري، ويفصل منشأ الرأس الجانبي لثلاثية الرؤوس فوقه عن الرأس الإنسي تحته.",
-    "hint": "عصب الكعبرة يلتف حول العضد"
+    "back": "Spiral groove: contains the radial nerve and separates the lateral head of triceps above from the medial head below.",
+    "hint": "Radial nerve winds around the humerus"
    },
    {
     "front": "Trochlea & capitulum",
-    "back": "البكرة سطح إنسي بشكل بكرة يتمفصل مع الثلمة البكرية للزند، والرؤيس سطح جانبي كروي يتمفصل مع رأس الكعبرة.",
-    "hint": "بكرة للزند ورؤيس للكعبرة"
+    "back": "Trochlea is a spool-shaped medial surface articulating with the trochlear notch of the ulna; capitulum is a rounded lateral surface articulating with the head of the radius.",
+    "hint": "Spool for ulna, ball for radius"
    },
    {
     "front": "Medial epicondyle",
-    "back": "اللقيمة الإنسية: خلفها تلم للعصب الزندي والشريان الزندي الجانبي العلوي، وترتبط بها الرباط الجانبي الزندي والكابة المدورة والوتر المشترك لعضلات الساعد القابضة.",
-    "hint": "عظم النكتة Funny bone"
+    "back": "Medial epicondyle: behind it is a groove for the ulnar nerve and superior ulnar collateral artery; the ulnar collateral ligament, pronator teres, and common flexor tendon attach here.",
+    "hint": "Funny bone"
    },
    {
     "front": "Colles's fracture",
-    "back": "كسر كوليس: كسر النهاية البعيدة للكعبرة مع إزاحة اليد ظهرياً وكعبرياً (تشوه شوكة الطعام).",
-    "hint": "شوكة الطعام المقلوبة"
+    "back": "Colles fracture: fracture of the distal radius with dorsal and radial displacement of the hand (dinner-fork deformity).",
+    "hint": "Dinner fork"
    },
    {
     "front": "Radial tuberosity",
-    "back": "الأحدوبة الكعبرية: بروز بيضاوي أسفل عنق الكعبرة مباشرة، موقع ارتباط وتر ذات الرأسين العضدية.",
-    "hint": "وتر ذات الرأسين"
+    "back": "Radial tuberosity: an oval prominence just below the neck of the radius, where the biceps brachii tendon attaches.",
+    "hint": "Biceps tendon"
    },
    {
     "front": "Olecranon",
-    "back": "النتئ الزجي (الأوليكرانون): البروز المنحني خلف الكوع، موقع ارتباط وتر ثلاثية الرؤوس العضدية.",
-    "hint": "نقطة الكوع"
+    "back": "Olecranon: the curved projection behind the elbow, where the triceps brachii tendon attaches.",
+    "hint": "Point of the elbow"
    },
    {
     "front": "Carpal bones",
-    "back": "عظام الرسغ: صفان من أربعة من الجانبي للإنسي: الزورقي، الهلالي، المثلثي، الحمصي، ثم شبه المنحرف، المنحرفي، الكبير، الكلابي.",
+    "back": "Carpal bones: two rows of four, lateral to medial: scaphoid, lunate, triquetrum, pisiform, then trapezium, trapezoid, capitate, hamate.",
     "hint": "Sandra Likes to Pat Tom's Two Cold Hands"
    },
    {
     "front": "Pisiform",
-    "back": "العظم الحمصي: عظم سمسمي داخل وتر قابضة الرسغ الزندية، وهو الوحيد من الصف الداني الذي لا يتمفصل مع الكعبرة.",
-    "hint": "سمسمي في وتر"
+    "back": "Pisiform: a sesamoid bone in the flexor carpi ulnaris tendon, the only proximal-row carpal that does not articulate with the radius.",
+    "hint": "Sesamoid in a tendon"
    }
   ],
   "originalUrl": "sheets/sheet-02/original.pdf.txt",
-  "title": "عظام الذراع والساعد",
+  "title": "Bones of the Arm and Forearm",
   "titleEn": "Bones of the Arm and Forearm",
   "pages": 24,
   "translatedUrl": "sheets/sheet-02/translated.pdf.txt",
@@ -520,92 +518,92 @@
   "translatedPages": 24,
   "translatedAssets": "assets/translated/sheet-02",
   "lectureUrl": "https://www.youtube.com/watch?v=MkTfkgxzKCs&list=PL5Ituyh1PACIJOatl6zx8LHBTNdwkkM7G",
-  "lectureTitle": "د. أيمن خنفور — Humerus + Ulna + Radius + Hand",
-  "lectureMeta": "المدة الإجمالية 1:43:21 · يبدأ Humerus عند 35:56 ثم Ulna وRadius واليد",
+  "lectureTitle": "Dr Ayman Khanfour — Humerus + Ulna + Radius + Hand",
+  "lectureMeta": "Total duration 1:43:21 · Starts with Humerus 35:56, then Ulna, Radius, and Hand",
   "summary": {
-   "title": "ملخص الشيت في صفحة واحدة",
+   "title": "One-page sheet summary",
    "sections": [
     {
-     "h": "Humerus — العضد",
+     "h": "Humerus",
      "rows": [
       [
-       "الطرف العلوي",
-       "الرأس يتمفصل مع التجويف العنابي؛ الحديبة الكبيرة لارتباط فوق الشوكة وتحت الشوكة والمدورة الصغرى، والصغيرة لمرتكز تحت اللوح"
+       "Upper end",
+       "Head articulates with the glenoid cavity; greater tubercle for supraspinatus, infraspinatus, and teres minor, lesser tubercle for subscapularis insertion"
       ],
       [
        "Intertubercular groove",
-       "بين الحديبتين، فيه وتر الرأس الطويل لذات الرأسين ويجسره الرباط العضدي المستعرض"
+       "Between the tubercles; contains the long head of biceps tendon and is bridged by the transverse humeral ligament"
       ],
       [
        "Surgical neck",
-       "موقع كسر شائع، بجواره العصب الإبطي والشريان العضدي المنعطف الخلفي"
+       "Common fracture site, beside the axillary nerve and posterior circumflex humeral artery"
       ],
       [
        "Spiral groove",
-       "فيه العصب الكعبري، بين منشأي الرأسين الجانبي والإنسي لثلاثية الرؤوس"
+       "Contains the radial nerve, between the origins of the lateral and medial heads of triceps"
       ],
       [
-       "الطرف السفلي",
-       "البكرة مع ثلمة الزند، واللقمة مع رأس الكعبرة؛ فوق اللقمة الجانبية منشأ الباسطة والاستلقائية، والإنسية منشأ القابضة والكابة المدورة وبجوارها العصب الزندي"
+       "Lower end",
+       "Trochlea with the trochlear notch of the ulna, capitulum with the head of the radius; lateral epicondyle gives origin to extensors and supinator, medial epicondyle to flexors and pronator teres, with the ulnar nerve behind it"
       ]
      ]
     },
     {
-     "h": "Radius — الكعبرة",
+     "h": "Radius",
      "rows": [
       [
-       "الرأس",
-       "يتمفصل مع لقمة العضد وثلمة الزند الكعبرية ويحيط به الرباط الحلقي"
+       "Head",
+       "Articulates with the capitulum and radial notch of the ulna and is surrounded by the annular ligament"
       ],
       [
        "Radial tuberosity",
-       "مرتكز وتر ذات الرأسين"
+       "Insertion of the biceps tendon"
       ],
       [
-       "الطرف السفلي",
-       "يتمفصل مع الصف القريب لعظام الرسغ عدا الحمصية؛ النتوء الإبري مرتكز العضدية الكعبرية وأطول من إبري الزند بنحو 1 سم"
+       "Lower end",
+       "Articulates with the proximal carpal row except the pisiform; styloid process receives brachioradialis and is about 1 cm distal to the ulnar styloid"
       ],
       [
        "Colles fracture",
-       "كسر الطرف السفلي مع إزاحة اليد ظهرياً وكعبرياً"
+       "Fracture of the lower end with dorsal and radial displacement of the hand"
       ]
      ]
     },
     {
-     "h": "Ulna — الزند",
+     "h": "Ulna",
      "rows": [
       [
        "Olecranon",
-       "مرتكز وتر ثلاثية الرؤوس، ويدخل الحفرة الزجية عند بسط الساعد كاملاً"
+       "Insertion of the triceps tendon; enters the olecranon fossa in full extension"
       ],
       [
        "Trochlear notch",
-       "تستقبل بكرة العضد؛ والنتوء التاجي يدخل الحفرة التاجية عند الثني"
+       "Receives the trochlea of the humerus; the coronoid process enters the coronoid fossa in flexion"
       ],
       [
-       "الارتباطات",
-       "الحدبة الزندية والنتوء التاجي لارتباط العضدية؛ الثلمة الكعبرية لرأس الكعبرة في المفصل الكعبري الزندي القريب"
+       "Attachments",
+       "Ulnar tuberosity and coronoid process for brachialis; radial notch for the head of the radius in the proximal radioulnar joint"
       ],
       [
-       "الرأس",
-       "يتمفصل مع قرص المفصل الكعبري الزندي البعيد وله نتوء إبري"
+       "Head",
+       "Articulates with the articular disc of the distal radioulnar joint and has a styloid process"
       ]
      ]
     },
     {
-     "h": "Hand — اليد",
+     "h": "Hand",
      "rows": [
       [
        "Carpals",
-       "صفان من أربع: قريب زورقي، هلالي، مثلثي، حمصي؛ وبعيد مربعي، شبه منحرف، كبير، كلابي"
+       "Two rows of four: proximal scaphoid, lunate, triquetrum, pisiform; distal trapezium, trapezoid, capitate, hamate"
       ],
       [
-       "الارتباط",
-       "الصف القريب يتمفصل مع الكعبرة والقرص عدا الحمصية، وهي عظمة سمسمية في وتر قابضة الرسغ الزندية؛ الزند لا يلامس عظام الرسغ"
+       "Articulation",
+       "The proximal row articulates with the radius and disc except the pisiform, a sesamoid in the flexor carpi ulnaris tendon; the ulna does not touch the carpals"
       ],
       [
-       "Metacarpals وPhalanges",
-       "عظام طويلة مصغرة بقواعد وأجسام ورؤوس؛ رؤوس المشط تكون مفاصل الأصابع، ولكل إصبع ثلاث سلاميات وللإبهام اثنتان"
+       "Metacarpals and phalanges",
+       "Miniature long bones with bases, shafts, and heads; metacarpal heads form the knuckles, each finger has three phalanges and the thumb two"
       ]
      ]
     }
@@ -613,67 +611,67 @@
   },
   "lectureParts": [
    {
-    "label": "Humerus — المعالم العامة",
+    "label": "Humerus — General landmarks",
     "videoId": "MkTfkgxzKCs",
     "start": 161,
     "time": "2:41"
    },
    {
-    "label": "Humerus — ارتباطات العضلات",
+    "label": "Humerus — Muscle attachments",
     "videoId": "MkTfkgxzKCs",
     "start": 1855,
     "time": "30:55"
    },
    {
-    "label": "Humerus — المفاصل",
+    "label": "Humerus — Joints",
     "videoId": "MkTfkgxzKCs",
     "start": 1943,
     "time": "32:23"
    },
    {
-    "label": "Ulna — المعالم العامة",
+    "label": "Ulna — General landmarks",
     "videoId": "MRAGMFMeEYY",
     "start": 195,
     "time": "3:15"
    },
    {
-    "label": "Ulna — ارتباطات العضلات",
+    "label": "Ulna — Muscle attachments",
     "videoId": "MRAGMFMeEYY",
     "start": 1797,
     "time": "29:57"
    },
    {
-    "label": "Ulna — المفاصل",
+    "label": "Ulna — Joints",
     "videoId": "MRAGMFMeEYY",
     "start": 1896,
     "time": "31:36"
    },
    {
-    "label": "Radius — المعالم العامة",
+    "label": "Radius — General landmarks",
     "videoId": "wdFAYo5O4-I",
     "start": 141,
     "time": "2:21"
    },
    {
-    "label": "Radius — ارتباطات العضلات",
+    "label": "Radius — Muscle attachments",
     "videoId": "wdFAYo5O4-I",
     "start": 1480,
     "time": "24:40"
    },
    {
-    "label": "Radius — المفاصل",
+    "label": "Radius — Joints",
     "videoId": "wdFAYo5O4-I",
     "start": 1572,
     "time": "26:12"
    },
    {
-    "label": "Hand — هيكل اليد العظمي",
+    "label": "Hand — Bony framework of the hand",
     "videoId": "OSkSwVGSm30",
     "start": 21,
     "time": "0:21"
    },
    {
-    "label": "Hand — أسماء عظام الرسغ",
+    "label": "Hand — Carpal bone names",
     "videoId": "OSkSwVGSm30",
     "start": 114,
     "time": "1:54"
@@ -682,27 +680,23 @@
   "compareBones": [
    {
     "bone": "Humerus",
-    "ar": "العضد",
-    "attachments": "الحديبة الكبيرة لعضلات الكفة المدورة عدا تحت اللوح على الصغيرة، وحدبة الدالية لمرتكزها، وفوق اللقمتين منشأ الباسطة والقابضة",
-    "clinical": "كسر العنق الجراحي بجوار العصب الإبطي، والأخدود الحلزوني فيه العصب الكعبري، وخلف فوق اللقمة الإنسية العصب الزندي"
+    "attachments": "Greater tubercle for rotator cuff except subscapularis on the lesser tubercle, deltoid tuberosity for deltoid, epicondyles for extensors and flexors",
+    "clinical": "Surgical neck fracture beside the axillary nerve, radial nerve in the spiral groove, ulnar nerve behind the medial epicondyle"
    },
    {
     "bone": "Radius",
-    "ar": "الكعبرة",
-    "attachments": "الحدبة الكعبرية لذات الرأسين، والنتوء الإبري للعضدية الكعبرية",
-    "clinical": "كسر Colles بالطرف السفلي وإزاحة اليد ظهرياً وكعبرياً"
+    "attachments": "Radial tuberosity for biceps, styloid process for brachioradialis",
+    "clinical": "Colles fracture of the lower end with dorsal and radial hand displacement"
    },
    {
     "bone": "Ulna",
-    "ar": "الزند",
-    "attachments": "الزج لثلاثية الرؤوس، والحدبة الزندية والنتوء التاجي للعضدية",
-    "clinical": "ثلمته البكرية مفصل الكوع الأساسي، ورأسه مع قرص المفصل الكعبري الزندي البعيد"
+    "attachments": "Olecranon for triceps, ulnar tuberosity and coronoid process for brachialis",
+    "clinical": "Trochlear notch is the main elbow joint surface; head meets the distal radioulnar disc"
    },
    {
     "bone": "Hand bones",
-    "ar": "عظام اليد",
-    "attachments": "الحمصية سمسمية في وتر قابضة الرسغ الزندية؛ رؤوس المشط والسلاميات تكون مفاصل الأصابع",
-    "clinical": "الصف الرسغي القريب يتمفصل مع الكعبرة لا الزند"
+    "attachments": "Pisiform is a sesamoid in the flexor carpi ulnaris tendon; metacarpal heads and phalanges form the finger joints",
+    "clinical": "Proximal carpal row articulates with the radius, not the ulna"
    }
   ]
  }
