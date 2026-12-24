@@ -361,6 +361,79 @@ footer{text-align:center;color:var(--mut);font-size:.86rem;font-weight:600;margi
 .pcount small{direction:rtl}
 .offchip{direction:rtl}
 .race-name .en{display:block}
+
+/* Comfort pass 2026-12-24: easier on the eyes and thumb */
+:root{--bg:#faf5ec;--panel:#fffefa;--panel2:#f3ecdd;--ink:#262019;--mut:#5f5647;--line:#e3d5bc;--acc:#9c1b30;--teal:#14665c}
+body{font-family:"Noto Kufi Arabic","Segoe UI",system-ui,Tahoma,sans-serif;font-size:17px;line-height:1.9}
+.wrap{padding:0 14px 64px}
+.topbar{background:rgba(250,245,236,.96);backdrop-filter:blur(6px);padding:12px 0 10px}
+.sec-title{font-size:1.45rem}
+.sec-title small{font-size:.9rem;margin-top:2px}
+.chip{min-height:44px;padding:8px 18px;font-size:.95rem}
+.mainnav{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px;padding:6px;border-radius:14px}
+.mainnav::-webkit-scrollbar{display:none}
+.mainnav-btn{flex:1 0 auto;min-height:48px;padding:10px 14px;font-size:1rem;border-radius:10px;white-space:nowrap}
+.mainnav-btn svg{display:block;width:19px;height:19px}
+.offbar{margin-top:10px;gap:8px}
+.offbtn{min-height:48px;padding:10px 18px;border-radius:12px}
+.offstat{font-size:.95rem}
+.counter{gap:2px 22px}
+.counter .lbl{font-size:.95rem}
+.counter .big{font-size:1.25rem}
+.prog{height:8px;margin:10px 0 16px}
+.sheetpick,.stage,.panel,.card,.chal{border-radius:16px;box-shadow:0 2px 10px rgba(84,64,32,.06)}
+.stage{padding:10px}
+.stage img{border-radius:10px}
+h1{font-size:1.45rem;line-height:1.55}
+.sub{font-size:.98rem;margin-bottom:14px}
+.kindtabs{padding:5px;border-radius:12px;margin-bottom:12px}
+.kindtabs button{min-height:44px;padding:8px 26px;font-size:1rem;border-radius:9px}
+.nav{gap:8px;margin-top:12px}
+.btn{min-height:48px;padding:11px 18px;border-radius:12px;font-size:1rem}
+.pcount{font-size:1.2rem;align-self:center}
+.pages{gap:8px;margin-top:14px}
+.pg{width:44px;height:44px;border-radius:11px;font-size:.92rem}
+.panel,.card{padding:22px;margin-top:20px}
+.panel h2,.card h2{font-size:1.35rem;padding-inline-start:12px;border-inline-start:4px solid var(--acc);line-height:1.5}
+.panel .plead{font-size:.98rem;margin-bottom:14px}
+.sheetbtn{min-height:56px;padding:10px 12px;border-radius:12px;align-items:center}
+.sheetbtn .st{font-size:.98rem}
+.sheetbtn small{font-size:.82rem}
+.partbtn{min-height:44px;padding:10px 16px;font-size:.95rem}
+.opt{min-height:52px;padding:13px 16px;border-radius:12px;font-size:1rem}
+.q .qt{font-size:1.08rem}
+.tab{min-height:48px;font-size:1.02rem}
+.sumtable th,.sumtable td{padding:11px 13px;line-height:1.85}
+.flash-face{border-radius:16px;padding:30px}
+.readbar .btn,.dlrow .btn{min-height:52px}
+footer{margin-top:34px}
+@media(max-width:959px){
+body{font-size:16.5px}
+.wrap{padding:0 12px 52px}
+.topbar{padding:10px 0 9px}
+.sec-title{font-size:1.22rem}
+.sec-title small{font-size:.82rem}
+.chip{min-height:44px;padding:7px 14px;font-size:.88rem}
+.mainnav-btn{flex:0 0 auto;min-height:48px;padding:9px 13px;font-size:.95rem}
+.mainnav-btn svg{width:17px;height:17px}
+.offbtn{flex:1 1 auto;min-height:48px;font-size:.98rem}
+.offstat{font-size:.9rem}
+.counter .lbl{font-size:.9rem}
+.counter .big{font-size:1.12rem}
+h1{font-size:1.22rem}
+.sub{font-size:.88rem}
+.stage{padding:6px;border-radius:14px}
+.nav{position:sticky;bottom:8px;z-index:30;background:rgba(255,254,250,.97);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 6px 20px rgba(84,64,32,.14);gap:6px}
+.nav .btn{min-height:50px;padding:9px 4px;font-size:.92rem;border-radius:10px}
+.pcount{font-size:1.05rem}
+.pg{width:44px;height:44px;font-size:.88rem}
+.panel,.card{padding:18px 16px;margin-top:18px}
+.sheetbtn{min-height:54px}
+.sheetbtn .st{font-size:.88rem}
+.sheetbtn small{font-size:.76rem}
+.sheetpick-head{font-size:1rem}
+.daylabel{font-size:.95rem}
+}
 </style>
 </head>
 <body>
@@ -477,7 +550,7 @@ footer{text-align:center;color:var(--mut);font-size:.86rem;font-weight:600;margi
 
 <script>
 'use strict';
-var VERSION='2026-12-24-public3';
+var VERSION='2026-12-24-public4';
 document.getElementById('ver').textContent='· الإصدار '+VERSION;
 
 /* ===== Data and state (same storage key and topic) ===== */
@@ -785,7 +858,7 @@ function wireLectureParts(root,s){
 }
 function renderBelow(s){
   var below=document.getElementById('belowViewer');
-  var html=summaryHtml(s)+lecturePartsHtml(s);
+  var html=lecturePartsHtml(s)+summaryHtml(s);
   if(s.flashcards&&s.flashcards.length){
     html+='<div class="panel"><h2>بطاقات الحفظ: '+esc(s.title)+'</h2><p class="plead">اضغطي البطاقة عشان تتقلب: المصطلح قدام، ومعناه وشرحه ورا. تقدمك بيتحفظ في جهازك.</p><div id="cardsBox"></div></div>';
   }
