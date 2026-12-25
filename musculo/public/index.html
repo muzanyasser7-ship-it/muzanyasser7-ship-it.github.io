@@ -324,7 +324,7 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12
 .v3label.on{background:#ffdf8a;border-color:#c9a227}
 .v3load{position:absolute;inset:0;display:grid;place-items:center;color:#f3e2c2;font-weight:800;z-index:5}
 .v3hint{position:absolute;bottom:8px;inset-inline:0;text-align:center;color:rgba(243,226,194,.85);font-size:.78rem;font-weight:700;z-index:5;pointer-events:none;text-shadow:0 1px 4px #000}
-.v3labelbar{display:flex;gap:8px;align-items:stretch;margin-bottom:10px}.v3labelbar button{flex:0 0 86px;background:var(--paper);border:1.5px solid var(--line);border-radius:11px;padding:10px 4px;font-weight:800;color:var(--burg);min-height:54px}.v3labelbar span{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#fdf3df;border:1.5px solid var(--goldsoft);border-radius:11px;padding:7px 8px;line-height:1.2}.v3labelbar span b{color:var(--burg);font-size:1rem}.v3labelbar span span{border:0;background:none;padding:0;font-weight:800;color:#8a6a45;font-size:.82rem}
+.v3wrap [hidden]{display:none!important}.v3labelbar{display:flex;gap:8px;align-items:stretch;margin-bottom:10px}.v3labelbar button{flex:0 0 68px;background:var(--paper);border:1.5px solid var(--line);border-radius:11px;padding:10px 4px;font-weight:800;color:var(--burg);min-height:54px}.v3labelbar span{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#fdf3df;border:1.5px solid var(--goldsoft);border-radius:11px;padding:7px 8px;line-height:1.2}.v3labelbar span b{color:var(--burg);font-size:1rem}.v3labelbar span span{border:0;background:none;padding:0;font-weight:800;color:#8a6a45;font-size:.82rem}
 .v3stage.skel{background:radial-gradient(ellipse 90% 68% at 50% 42%,#101820 0%,#05080c 58%,#010203 100%)}
 .v3skelhead{position:absolute;top:18px;inset-inline:12px;z-index:6;text-align:center;pointer-events:none;text-shadow:0 3px 18px #000}
 .v3skelregion{color:#ff5a68;font-weight:900;letter-spacing:.24em;font-size:.72rem}
@@ -369,7 +369,7 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12
 
 <script>
 'use strict';
-var VERSION='2026-12-25-public25';
+var VERSION='2026-12-25-public27';
 var PUB=true;
 var BASE=PUB?'../':'';
 var KEY='musculo-public-v1';
@@ -1777,7 +1777,7 @@ function bone3dHtml(s){var st=curStation();if(!st||!BONE3D[st.id])return '<div c
   '<div class="v3actions">'+(skel?'<button type="button" id="v3skelPlay">تشغيل الجولة</button><button type="button" id="v3explodeBtn">تفكيك متحرك</button>':
  '<button type="button" id="v3joint">'+({clavicle:'حركة الترقوة',scapula:'حركة لوح الكتف',humerus:'حركة الكتف', 'radius-ulna':'حركة الساعد',hand:'حركة الرسغ والأصابع'}[st.id]||'حركة المفصل')+'</button>'+
   '<button type="button" id="v3tourBtn">جولة موجهة</button>'+(st.id==='hand'?'<button type="button" id="v3asmBtn">تركيب اليد</button>':'')+'<button type="button" id="v3explodeBtn">تفكيك متحرك</button>')+'</div>'+
- (skel?'':'<div class="v3labelbar" aria-label="تنقل المعالم"><button type="button" id="v3labelPrev">السابق</button><span id="v3labelPos"></span><button type="button" id="v3labelNext">التالي</button></div>')+
+ (skel?'':'<div class="v3labelbar" aria-label="تنقل المعالم"><button type="button" id="v3labelPrev">السابق</button><span id="v3labelPos"></span><button type="button" id="v3labelSpeak">النطق</button><button type="button" id="v3labelNext">التالي</button></div>')+
   '<div class="v3stage'+(skel?' skel':'')+'" id="v3stage"><canvas id="v3canvas"></canvas><svg id="v3lines"></svg><div id="v3pins"></div>'+
  (skel?'<div class="v3skelhead" id="v3skelHead"></div><div class="v3skelaccum" id="v3skelAccum"></div>':'<div class="v3skelhead" id="v3asmHead" hidden></div><div class="v3skelaccum" id="v3asmAccum" hidden></div>')+
  '<div class="v3caption" id="v3caption" hidden></div>'+
@@ -1936,6 +1936,8 @@ function v3pins(m,w,h){var box=document.getElementById('v3pins');if(!box)return;
    return '<button type="button" class="v3pin" data-v3pin="'+i+'" aria-label="'+esc(pin[0])+'"></button>'+lab;}).join('');
   box.querySelectorAll('[data-v3pin],[data-v3label]').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();v3pick(Number(b.dataset.v3pin||b.dataset.v3label),true);};});}
  var posEl=document.getElementById('v3labelPos');
+ var speakBtn=document.getElementById('v3labelSpeak');
+ if(speakBtn)speakBtn.disabled=!!V3.quiz;
  if(posEl)posEl.innerHTML='<b class="en">'+esc(d.pins[cur][0])+'</b><span>'+esc(d.pins[cur][1])+' · '+(cur+1)+' / '+d.pins.length+'</span>';
  var svg=document.getElementById('v3lines');
  var items=d.pins.map(function(pin,i){var pc=v3pinPos(pin),q=v3rot(m,pc),f=V3.f/(V3.dist+q[1]);
@@ -1959,6 +1961,43 @@ function v3pins(m,w,h){var box=document.getElementById('v3pins');if(!box)return;
  });
  if(svg){svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=lines;}}
 
+/* Pronunciation: always an explicit English voice (never the device default,
+   which may be Arabic and mangles English bone names). The visible English
+   name is spoken directly, once, with no syllable spelling. */
+var V3_VOICE=null,V3_SPEAK_SEQ=0;
+function v3enVoice(){if(!window.speechSynthesis||!speechSynthesis.getVoices)return null;
+ var vs=[];try{vs=speechSynthesis.getVoices()||[];}catch(e){}
+ var best=null,bs=-1;
+ vs.forEach(function(v){var lang=(v.lang||'').toLowerCase().replace('_','-');
+  if(lang.indexOf('en')!==0)return;
+  var name=(v.name||'').toLowerCase(),s=0;
+  if(lang==='en-us')s+=40;else if(lang==='en-gb')s+=30;else s+=15;
+  if(name.indexOf('google us english')>=0)s+=60;
+  if(/microsoft (aria|jenny|guy|zira|david|mark)/.test(name))s+=50;
+  if(/samantha|karen|daniel|moira|tessa/.test(name))s+=45;
+  if(/natural|neural|premium|enhanced/.test(name))s+=25;
+  if(v.localService)s+=5;if(v.default)s+=3;
+  if(s>bs){bs=s;best=v;}});
+ if(best)V3_VOICE=best;return best;}
+if(window.speechSynthesis&&speechSynthesis.addEventListener)try{speechSynthesis.addEventListener('voiceschanged',v3enVoice);}catch(e){}
+function v3speakEnglish(name){
+ if(!window.speechSynthesis||typeof SpeechSynthesisUtterance==='undefined')return;
+ var seq=++V3_SPEAK_SEQ;
+ var speak=function(){if(seq!==V3_SPEAK_SEQ)return;
+  try{speechSynthesis.cancel();
+   var voice=v3enVoice()||V3_VOICE;
+   var u=new SpeechSynthesisUtterance(name);
+   u.lang=voice&&voice.lang?voice.lang:'en-US';
+   if(voice)try{u.voice=voice;}catch(e){}
+   u.rate=.9;u.pitch=1;u.volume=1;
+   speechSynthesis.speak(u);}catch(e){}};
+ var voices=[];try{voices=speechSynthesis.getVoices?speechSynthesis.getVoices():[];}catch(e){}
+ if(voices&&voices.length){speak();return;}
+ /* Voice list not loaded yet (common on Android): wait for it briefly so an
+    English voice can be chosen instead of falling back to the default. */
+ var done=false,go=function(){if(done)return;done=true;speak();};
+ if(speechSynthesis.addEventListener)try{speechSynthesis.addEventListener('voiceschanged',go,{once:true});}catch(e){}
+ setTimeout(go,700);}
 function v3skelUI(){var step=SKEL_TOUR[V3.skelIdx]||SKEL_TOUR[0];
  var head=document.getElementById('v3skelHead'),acc=document.getElementById('v3skelAccum');
  if(head)head.innerHTML='<div class="v3skelregion en">'+esc(step.region)+'</div>'+
@@ -1973,9 +2012,12 @@ function v3skelUI(){var step=SKEL_TOUR[V3.skelIdx]||SKEL_TOUR[0];
   acc.scrollLeft=acc.scrollWidth;}
  var play=document.getElementById('v3skelPlay');
  if(play){play.textContent=V3.skelPlay?'إيقاف الجولة':'تشغيل الجولة';play.classList.toggle('on',V3.skelPlay);}}
-function v3skelSpeak(){var step=SKEL_TOUR[V3.skelIdx];if(!step||!window.speechSynthesis)return;
- try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(step.en.toLowerCase());
-  u.lang='en-US';u.rate=.82;speechSynthesis.speak(u);}catch(e){}}
+function v3skelSpeak(){var step=SKEL_TOUR[V3.skelIdx];if(!step)return;
+ v3speakEnglish(step.en.toLowerCase());}
+function v3labelSpeak(){var st=curStation();if(!st||!BONE3D[st.id]||V3.quiz)return;
+ var pins=BONE3D[st.id].pins;
+ var cur=Math.max(0,Math.min(pins.length-1,V3.labelIdx||0));V3.labelIdx=cur;
+ v3speakEnglish(pins[cur][0]);}
 function v3skelGo(i,speak){i=Math.max(0,Math.min(SKEL_TOUR.length-1,i));V3.skelIdx=i;
  var step=SKEL_TOUR[i];v3skelUI();
  V3.camAnim={t0:performance.now(),f0:V3.focus.slice(),f1:step.center.slice(),
@@ -1986,22 +2028,21 @@ function v3skelPlayToggle(){if(V3.skelPlay){V3.skelPlay=false;clearTimeout(V3.sk
  V3.skelPlay=true;v3skelGo(V3.skelIdx,true);
  var advance=function(){if(!V3.skelPlay)return;
   if(V3.skelIdx>=SKEL_TOUR.length-1){V3.skelPlay=false;v3skelUI();return;}
-  v3skelGo(V3.skelIdx+1,true);V3.skelTimer=setTimeout(advance,3400);};
- clearTimeout(V3.skelTimer);V3.skelTimer=setTimeout(advance,3400);v3skelUI();}
+  v3skelGo(V3.skelIdx+1,true);V3.skelTimer=setTimeout(advance,4600);};
+ clearTimeout(V3.skelTimer);V3.skelTimer=setTimeout(advance,4600);v3skelUI();}
 function v3skelSeparate(){var step=SKEL_TOUR[V3.skelIdx];if(!step)return;
  V3.skelPlay=false;clearTimeout(V3.skelTimer);
- if(window.speechSynthesis)try{speechSynthesis.cancel();}catch(e){}
+ V3_SPEAK_SEQ++;if(window.speechSynthesis)try{speechSynthesis.cancel();}catch(e){}
  if(step.station===V3.station){V3.mode='detail';render();}
  else{var idx=stations().findIndex(function(x){return x.id===step.station;});
   if(idx<0)return;openStation(idx);view.tool='bone3d';V3.mode='detail';V3.keepDetail=true;render();}
  if(step.label!==undefined)setTimeout(function(){if(V3.mode==='detail')v3pick(step.label,true);},80);}
 
 var ASM_COLORS=[[.25,.85,1.05],[1.05,.45,.72],[.45,.95,.38],[1.05,.78,.18],[.72,.48,1.05],[.25,.95,.82],[1.05,.48,.22],[.45,.62,1.1]];
-var ASM_PRON=['SKAF-oyd','LOO-nayt','TRY-kweh-trum','PIZ-ih-form','truh-PEE-zee-um','TRAP-uh-zoyd','KAP-ih-tayt','HAM-ayt','met-uh-KAR-pul 1','met-uh-KAR-pul 2','met-uh-KAR-pul 3','met-uh-KAR-pul 4','met-uh-KAR-pul 5'];
+var ASM_PRON=['SKAF-oyd','LOO-nayt','try-KWEE-trum','PIS-ih-form','truh-PEE-zee-um','TRAP-uh-zoyd','KAP-ih-tayt','HAY-mayt','met-uh-KAR-pul 1','met-uh-KAR-pul 2','met-uh-KAR-pul 3','met-uh-KAR-pul 4','met-uh-KAR-pul 5'];
 function v3asmDist(){var o=V3.asmOffsets[V3.asmIdx]||[0,0,0];return Math.hypot(o[0],o[2]);}
-function v3asmSpeak(){if(!window.speechSynthesis||V3.asmIdx>=13)return;
- try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(BONE3D.hand.parts[V3.asmIdx][0]);
-  u.lang='en-US';u.rate=.82;speechSynthesis.speak(u);}catch(e){}}
+function v3asmSpeak(){if(V3.asmIdx>=13)return;
+ v3speakEnglish(BONE3D.hand.parts[V3.asmIdx][0].toLowerCase());}
 function v3asmUI(){var head=document.getElementById('v3asmHead'),acc=document.getElementById('v3asmAccum');
  var done=V3.asmIdx>=13,part=done?null:BONE3D.hand.parts[V3.asmIdx];
  if(head){head.hidden=!V3.assembly;
@@ -2032,7 +2073,7 @@ function v3asmStart(){if(V3.station!=='hand'||V3.mode!=='detail'||V3.parts.lengt
 function v3asmStop(){V3.assembly=false;V3.asmDrag=null;V3.asmAnim=null;V3.asmOffsets=[];V3.asmLocked=[];
  var canvas=document.getElementById('v3canvas');if(canvas)canvas.style.touchAction='pan-y';
  var stage=document.getElementById('v3stage');if(stage)stage.classList.remove('skel');
- if(window.speechSynthesis)try{speechSynthesis.cancel();}catch(e){}
+ V3_SPEAK_SEQ++;if(window.speechSynthesis)try{speechSynthesis.cancel();}catch(e){}
  v3asmUI();v3draw();}
 function v3asmLock(){var i=V3.asmIdx;if(i>=13)return;
  V3.asmLocked[i]=true;V3.asmOffsets[i]=[0,0,0];V3.asmIdx++;
@@ -2190,7 +2231,9 @@ function v3bind(canvas){var pts={},last=null,pinch=0,moved=0;
  if(tn)tn.onclick=function(){v3tourGo(V3.tour+1);};
  if(tp)tp.onclick=function(){v3tourGo(V3.tour-1);};
  if(tst)tst.onclick=v3tourStop;
- var lprev=document.getElementById('v3labelPrev'),lnext=document.getElementById('v3labelNext');
+ var lprev=document.getElementById('v3labelPrev'),lnext=document.getElementById('v3labelNext'),
+     lspeak=document.getElementById('v3labelSpeak');
+ if(lspeak)lspeak.onclick=v3labelSpeak;
  function labelNav(delta){if(V3.tour>=0)v3tourStop();V3.labels=true;var lb2=document.getElementById('v3labelsBtn');if(lb2)lb2.classList.add('on');v3pick((V3.labelIdx||0)+delta,true);}
  if(lprev)lprev.onclick=function(){labelNav(-1);};
  if(lnext)lnext.onclick=function(){labelNav(1);}
