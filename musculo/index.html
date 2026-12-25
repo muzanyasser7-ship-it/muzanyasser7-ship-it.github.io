@@ -308,14 +308,19 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12
 .orderen2{color:var(--ink);font-weight:700;font-size:.95rem}
 
 .v3wrap{margin-top:12px}
-.v3stage{position:relative;height:430px;border-radius:16px;overflow:hidden;border:1px solid #e3cfa8;background:radial-gradient(ellipse 90% 62% at 50% 38%,#fffdf6 0%,#f7ead2 55%,#ecd9b8 100%)}
-.v3stage::after{content:"";position:absolute;left:18%;right:18%;bottom:34px;height:34px;border-radius:50%;background:radial-gradient(ellipse,rgba(90,55,25,.32),transparent 70%)}
+.v3stage{position:relative;height:min(74vh,580px);min-height:470px;border-radius:18px;overflow:hidden;border:1px solid #4a2b30;background:radial-gradient(ellipse 95% 70% at 50% 36%,#4b2b31 0%,#2c181d 52%,#170d10 100%);box-shadow:inset 0 0 90px rgba(0,0,0,.55)}
+.v3stage::after{content:"";position:absolute;left:16%;right:16%;bottom:30px;height:36px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.62),transparent 70%)}
 #v3canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
-#v3pins{position:absolute;inset:0;z-index:3;pointer-events:none}
-.v3pin{position:absolute;top:0;left:0;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--burg);color:#fff;font-weight:800;font-size:.78rem;display:grid;place-items:center;box-shadow:0 3px 9px rgba(60,20,20,.4);pointer-events:auto;padding:0}
-.v3pin.on{background:var(--gold);color:#3d2a24;transform-origin:center}
-.v3load{position:absolute;inset:0;display:grid;place-items:center;color:var(--burg);font-weight:800;z-index:4}
-.v3hint{position:absolute;bottom:8px;inset-inline:0;text-align:center;color:#8a6a45;font-size:.8rem;font-weight:700;z-index:4;pointer-events:none}
+#v3lines{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#v3pins{position:absolute;inset:0;z-index:4;pointer-events:none}
+.v3pin{position:absolute;top:0;left:0;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;border:2px solid #fff7e8;background:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.35),0 2px 7px rgba(0,0,0,.55);pointer-events:auto;padding:0;transition:opacity .18s}
+.v3pin.on{background:#ffcf4d;box-shadow:0 0 0 6px rgba(255,207,77,.4),0 0 22px rgba(255,207,77,.9)}
+.v3label{position:absolute;top:0;left:0;width:110px;pointer-events:auto;text-align:start;background:rgba(255,250,238,.96);border:1.5px solid #d9bd85;border-radius:9px;padding:4px 8px 5px;box-shadow:0 4px 14px rgba(0,0,0,.45);transition:opacity .18s;line-height:1.15}
+.v3label b{display:block;font-size:.68rem;color:#5b1f2a;letter-spacing:.01em}
+.v3label span{display:block;font-size:.66rem;font-weight:700;color:#8a6a45}
+.v3label.on{background:#ffdf8a;border-color:#c9a227}
+.v3load{position:absolute;inset:0;display:grid;place-items:center;color:#f3e2c2;font-weight:800;z-index:5}
+.v3hint{position:absolute;bottom:8px;inset-inline:0;text-align:center;color:rgba(243,226,194,.85);font-size:.78rem;font-weight:700;z-index:5;pointer-events:none;text-shadow:0 1px 4px #000}
 .v3views{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 .v3views button{flex:1;min-width:70px;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:9px 4px;font-weight:800;color:var(--burg);min-height:46px}
 .v3views button.on{background:var(--burg);color:#fff;border-color:var(--burg)}
@@ -347,7 +352,7 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12
 <div class="overlay" id="pickOverlay"><div class="pick"><h2>منو الداخل؟</h2><p>اختار اسمك عشان نقاطك وتقدمك يتحسبوا ليك انت.</p><button type="button" class="b1" onclick="pick('p1')">أنا مزن</button><button type="button" class="b2" onclick="pick('p2')">أنا محمد</button></div></div>
 <script>
 'use strict';
-var VERSION='2026-12-25-board20';
+var VERSION='2026-12-25-board21';
 var PUB=false;
 var BASE=PUB?'../':'';
 var KEY='musculo-challenge-v1';
@@ -1482,7 +1487,7 @@ var BONE3D={
  ['Middle third','الثلث الأوسط',[0,-.4,.05],'Most common fracture site. Proximal fragment up by sternocleidomastoid, distal down by deltoid and gravity.',10],
  ['Conoid tubercle','الحديبة المخروطية',[-.7,.4,-.12],'Attachment of the conoid part of the coracoclavicular ligament.',-1],
  ['Trapezoid line','الخط شبه المنحرف',[-.86,-.02,-.14],'Attachment of the trapezoid part of the coracoclavicular ligament.',-1],
- ['Subclavian groove','أخدود تحت الترقوة',[.05,.05,-.2],'Groove on the inferior surface for the subclavius muscle.',-1]]},
+ ['Subclavian groove','أخدود تحت الترقوة',[.05,-.12,-.09],'Groove on the inferior surface for the subclavius muscle.',-1]]},
 'scapula':{file:'scapula',parts:[['Scapula','لوح الكتف']],pins:[
  ['Acromion','الأخرم',[-.6,.2,.93],'Lateral end of the spine; articulates with the clavicle, origin of deltoid, insertion of trapezius.',5],
  ['Coracoid process','النتوء الغرابي',[-.52,-.6,.76],'Origin of coracobrachialis and biceps brachii, insertion of pectoralis minor.',6],
@@ -1531,18 +1536,18 @@ var BONE3D={
  ['Hamate','الكلابي',[.34,.24,.76],'Distal row, medial; its hook (hamulus) points palmarly.',12],
  ['Metacarpals','عظام المشط',[.1,.22,.25],'Five metacarpals form the palm; heads form the knuckles.',-1],
  ['Phalanges','السلاميات',[.05,-.05,-.45],'Fourteen phalanges: two in the thumb, three in each finger.',-1]]}};
-var V3={data:{},gl:null,parts:[],yaw:0,pitch:0,dist:3.4,vel:[0,0],auto:false,quiz:false,quizIdx:-1,quizScore:0,quizDone:0,sel:-1,explode:0,raf:0,station:null};
+var V3={data:{},gl:null,parts:[],yaw:0,pitch:0,dist:3.55,f:2.6,labels:true,vel:[0,0],auto:false,quiz:false,quizIdx:-1,quizScore:0,quizDone:0,sel:-1,explode:0,raf:0,station:null};
 function bone3dHtml(s){var st=curStation();if(!st||!BONE3D[st.id])return '<div class="card empty">ما في نموذج ثلاثي الأبعاد للمحطة دي</div>';
  var d=BONE3D[st.id];
- return '<div class="v3wrap"><div class="v3stage" id="v3stage"><canvas id="v3canvas"></canvas><div id="v3pins"></div>'+
+ return '<div class="v3wrap"><div class="v3stage" id="v3stage"><canvas id="v3canvas"></canvas><svg id="v3lines"></svg><div id="v3pins"></div>'+
  '<div class="v3load" id="v3load">جاري تحميل العظمة…</div>'+
- '<div class="v3hint">اسحب للتدوير · قرّب بإصبعين للتكبير · اضغط الدبوس</div></div>'+
+ '<div class="v3hint">اسحب للتدوير · قرّب بإصبعين للتكبير · اضغط اسم المَعلم</div></div>'+
  '<div class="v3views">'+[['front','أمامي'],['back','خلفي'],['lateral','وحشي'],['medial','إنسي'],['top','علوي'],['reset','إعادة ضبط']].map(function(v){return '<button type="button" data-v3view="'+v[0]+'">'+v[1]+'</button>';}).join('')+
- '<button type="button" id="v3auto">تدوير تلقائي</button><button type="button" id="v3quizBtn">وضع الاختبار</button></div>'+
+ '<button type="button" id="v3auto">تدوير تلقائي</button><button type="button" id="v3labelsBtn" class="on">الأسماء</button><button type="button" id="v3full">ملء الشاشة</button><button type="button" id="v3quizBtn">وضع الاختبار</button></div>'+
  '<div class="v3quiz" id="v3quiz" hidden></div>'+
  '<input class="v3search" id="v3search" type="search" placeholder="ابحث عن معلم… مثال: coracoid أو الغرابي">'+
  '<div class="v3chips" id="v3chips"></div>'+
- '<div class="v3info" id="v3info"><b>'+esc(st.ar)+'</b> <span class="en">'+esc(st.en)+'</span><p>اضغط أي دبوس ذهبي عشان يظهر اسم المَعلم وارتباطه من الشيت، وروابطه لبطاقته ومحاضرته.</p></div>'+
+ '<div class="v3info" id="v3info"><b>'+esc(st.ar)+'</b> <span class="en">'+esc(st.en)+'</span><p>أسماء المعالم ظاهرة على العظمة نفسها. اضغط أي اسم عشان يظهر ارتباطه من الشيت، وروابطه لبطاقته ومحاضرته.</p></div>'+
  (d.parts.length>1?'<div class="v3parts"><div class="v3pt">العظام — اعزل أو شفّف أو اخفِ</div><div id="v3partList"></div>'+
  '<label class="v3slider">تفكيك العظام <input type="range" id="v3explode" min="0" max="100" value="0"></label></div>':'')+
  '<div class="v3credit">النموذج: BodyParts3D, © The Database Center for Life Science — CC BY 4.0 · عظمة يمين، مخففة للهاتف</div></div>';}
@@ -1554,17 +1559,16 @@ function init3d(){var st=curStation();if(!st)return;V3.station=st.id;V3.sel=-1;V
  var gl=canvas.getContext('webgl',{antialias:true,alpha:true});V3.gl=gl;
  if(!gl){document.getElementById('v3load').textContent='المتصفح دا ما بدعم WebGL.';return;}
  var vs='attribute vec3 p;attribute vec3 n;uniform mat3 R;uniform float D;uniform float AR;uniform vec3 OFF;varying vec3 N;varying vec3 WP;'+
- 'void main(){vec3 q=R*(p+OFF);N=R*n;WP=q;float f=2.6;gl_Position=vec4(q.x*f/AR,q.z*f,-(q.y+D)*.4,(q.y+D));}';
+ 'void main(){vec3 q=R*(p+OFF);N=R*n;WP=q;float f=2.6;gl_Position=vec4(q.x*f/AR,q.z*f,1.5*(q.y+D)-3.,(q.y+D));}';
  var fs='precision mediump float;varying vec3 N;varying vec3 WP;uniform float ALPHA;uniform vec3 TINT;'+
- 'float hash(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}'+
  'void main(){vec3 n=normalize(N);if(!gl_FrontFacing)n=-n;'+
- 'vec3 L1=normalize(vec3(-.55,-.75,.85));vec3 L2=normalize(vec3(.7,-.25,-.4));vec3 L3=normalize(vec3(.1,.9,.35));'+
- 'float d1=max(dot(n,L1),0.);float d2=max(dot(n,L2),0.);float d3=max(dot(n,L3),0.);'+
- 'vec3 V=normalize(vec3(0.,-1.,.25));vec3 H=normalize(L1+V);float spec=pow(max(dot(n,H),0.),46.)*.34;'+
- 'float fres=pow(1.-abs(dot(n,V)),3.)*.22;'+
- 'float grain=.97+.05*hash(floor(WP*90.));float pore=smoothstep(.9,.99,hash(floor(WP*170.)))*.06;'+
- 'vec3 bone=TINT*grain-pore;'+
- 'vec3 col=bone*(.46+.82*d1)+bone*vec3(.75,.82,1.)*.22*d2+bone*vec3(1.,.82,.6)*.3*d3+spec+fres*vec3(1.,.9,.72);'+
+ 'vec3 L1=normalize(vec3(-.5,-.8,.75));vec3 L2=normalize(vec3(.75,-.35,-.3));vec3 L3=normalize(vec3(.15,.85,.3));'+
+ 'float wrap=max((dot(n,L1)+.45)/1.45,0.);float d1=wrap*wrap;'+
+ 'float d2=max(dot(n,L2),0.);float d3=max(dot(n,L3),0.);'+
+ 'vec3 V=normalize(vec3(0.,-1.,.22));vec3 H=normalize(L1+V);float spec=pow(max(dot(n,H),0.),60.)*.16;'+
+ 'float fres=pow(1.-abs(dot(n,V)),3.);'+
+ 'vec3 bone=TINT;'+
+ 'vec3 col=bone*(.34+.82*d1)+bone*vec3(.72,.8,1.)*.20*d2+bone*vec3(1.,.8,.58)*.34*d3+spec+fres*vec3(.55,.42,.30)*.5;'+
  'gl_FragColor=vec4(col,ALPHA);}';
  function sh(t,src){var s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s;}
  var prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));
@@ -1572,7 +1576,7 @@ function init3d(){var st=curStation();if(!st)return;V3.station=st.id;V3.sel=-1;V
  V3.loc={p:gl.getAttribLocation(prog,'p'),n:gl.getAttribLocation(prog,'n'),R:gl.getUniformLocation(prog,'R'),
   D:gl.getUniformLocation(prog,'D'),AR:gl.getUniformLocation(prog,'AR'),OFF:gl.getUniformLocation(prog,'OFF'),
   ALPHA:gl.getUniformLocation(prog,'ALPHA'),TINT:gl.getUniformLocation(prog,'TINT')};
- gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.getExtension('OES_element_index_uint');gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  v3bind(canvas);v3chips();v3partList();
  if(V3.data[st.id]){v3setup(V3.data[st.id]);}
  else{fetchCached(BASE+'assets/bones3d/'+BONE3D[st.id].file+'.bin.txt').then(function(b){return b.text();}).then(function(t){
@@ -1584,7 +1588,12 @@ function v3setup(buf){var st=curStation(),d=BONE3D[st.id],gl=V3.gl;if(!gl||!d)re
  var meta=window.BONE3D_META[st.id];V3.parts=[];
  meta.parts.forEach(function(pm,i){var q=new Int16Array(buf,pm.vOff,pm.vCount*3);
   var pos=new Float32Array(pm.vCount*3);for(var j=0;j<pos.length;j++)pos[j]=q[j]/16000;
-  var idx=pm.i32?new Uint32Array(buf,pm.iOff,pm.iCount):new Uint16Array(buf,pm.iOff,pm.iCount);
+  var rawIdx=pm.i32?new Uint32Array(buf,pm.iOff,pm.iCount):new Uint16Array(buf,pm.iOff,pm.iCount);
+  var weld={},remap=new Uint32Array(pm.vCount),wpos=[];
+  for(var vi=0;vi<pm.vCount;vi++){var key=Math.round(pos[vi*3]*4000)+','+Math.round(pos[vi*3+1]*4000)+','+Math.round(pos[vi*3+2]*4000);
+   if(weld[key]===undefined){weld[key]=wpos.length/3;wpos.push(pos[vi*3],pos[vi*3+1],pos[vi*3+2]);}remap[vi]=weld[key];}
+  pos=new Float32Array(wpos);
+  var idx=new Uint32Array(rawIdx.length);for(var ii=0;ii<rawIdx.length;ii++)idx[ii]=remap[rawIdx[ii]];
   var nor=new Float32Array(pos.length);
   for(var t=0;t<idx.length;t+=3){var a=idx[t]*3,b=idx[t+1]*3,c=idx[t+2]*3;
    var ux=pos[b]-pos[a],uy=pos[b+1]-pos[a+1],uz=pos[b+2]-pos[a+2];
@@ -1594,10 +1603,10 @@ function v3setup(buf){var st=curStation(),d=BONE3D[st.id],gl=V3.gl;if(!gl||!d)re
   for(var k=0;k<nor.length;k+=3){var l=Math.hypot(nor[k],nor[k+1],nor[k+2])||1;nor[k]/=l;nor[k+1]/=l;nor[k+2]/=l;}
   function bufOf(arr){var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);return b;}
   var ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
-  V3.parts.push({name:d.parts[i][0],ar:d.parts[i][1],pb:bufOf(pos),nb:bufOf(nor),ib:ib,count:idx.length,i32:pm.i32,
+  V3.parts.push({name:d.parts[i][0],ar:d.parts[i][1],pb:bufOf(pos),nb:bufOf(nor),ib:ib,count:idx.length,i32:true,
    center:pm.center,state:'show',alpha:1});});
  var load=document.getElementById('v3load');if(load)load.remove();
- V3.yaw=.28;V3.pitch=.1;V3.dist=3.4;v3draw();}
+ V3.yaw=.28;V3.pitch=.1;V3.dist={clavicle:5.5,scapula:3.9,humerus:3.9,'radius-ulna':3.9,hand:4.0}[st.id]||3.55;v3draw();}
 function v3draw(){var canvas=document.getElementById('v3canvas');if(!canvas||!V3.gl)return;
  var gl=V3.gl,dpr=Math.min(window.devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;
  if(canvas.width!==w*dpr){canvas.width=w*dpr;canvas.height=h*dpr;}
@@ -1610,7 +1619,7 @@ function v3draw(){var canvas=document.getElementById('v3canvas');if(!canvas||!V3
   var off=p.center.map(function(c){return c*V3.explode*.55;});
   gl.uniform3fv(V3.loc.OFF,off);
   gl.uniform1f(V3.loc.ALPHA,p.state==='fade'?.16:1);
-  gl.uniform3fv(V3.loc.TINT,V3.selPart===i?[1.02,.82,.62]:[.97,.89,.75]);
+  gl.uniform3fv(V3.loc.TINT,V3.selPart===i?[1.02,.80,.55]:[.90,.80,.65]);
   gl.bindBuffer(gl.ARRAY_BUFFER,p.pb);gl.enableVertexAttribArray(V3.loc.p);gl.vertexAttribPointer(V3.loc.p,3,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ARRAY_BUFFER,p.nb);gl.enableVertexAttribArray(V3.loc.n);gl.vertexAttribPointer(V3.loc.n,3,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,p.ib);
@@ -1619,15 +1628,38 @@ function v3draw(){var canvas=document.getElementById('v3canvas');if(!canvas||!V3
  gl.depthMask(true);v3pins(m,w,h);}
 function v3pins(m,w,h){var box=document.getElementById('v3pins');if(!box)return;
  var st=curStation(),d=BONE3D[st.id];if(!d)return;
- if(box.children.length!==d.pins.length){box.innerHTML=d.pins.map(function(pin,i){
-  return '<button type="button" class="v3pin" data-v3pin="'+i+'" aria-label="'+esc(pin[0])+'"><span>'+(i+1)+'</span></button>';}).join('');
-  box.querySelectorAll('[data-v3pin]').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();v3pick(Number(b.dataset.v3pin));};});}
- d.pins.forEach(function(pin,i){var el=box.children[i],q=v3rot(m,pin[2]),f=2.6/(V3.dist+q[1]);
-  var x=(.5+q[0]*f/(w/h)*.5)*w,y=(.5-q[2]*f*.5)*h;
-  var front=q[1]<.55;
-  el.style.transform='translate('+(x-15)+'px,'+(y-15)+'px)';
-  el.style.opacity=front?1:.14;el.style.pointerEvents=front?'auto':'none';
-  el.classList.toggle('on',V3.sel===i);});}
+ var key=st.id+':'+(V3.quiz?'q':'n')+':'+(V3.labels?'l':'h');
+ if(box.dataset.key!==key){box.dataset.key=key;
+  box.innerHTML=d.pins.map(function(pin,i){
+   var lab=(!V3.quiz&&V3.labels)?'<button type="button" class="v3label" data-v3label="'+i+'" aria-label="'+esc(pin[0])+'"><b class="en">'+esc(pin[0])+'</b><span>'+esc(pin[1])+'</span></button>':'';
+   return '<button type="button" class="v3pin" data-v3pin="'+i+'" aria-label="'+esc(pin[0])+'"></button>'+lab;}).join('');
+  box.querySelectorAll('[data-v3pin],[data-v3label]').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();v3pick(Number(b.dataset.v3pin||b.dataset.v3label));};});}
+ var svg=document.getElementById('v3lines');
+ var items=d.pins.map(function(pin,i){var q=v3rot(m,pin[2]),f=V3.f/(V3.dist+q[1]);
+  return {i:i,q:q,x:(.5+q[0]*f/(w/h)*.5)*w,y:(.5-q[2]*f*.5)*h};});
+ var showLabels=!V3.quiz&&V3.labels;
+ if(showLabels){var LW=110,LH=37;
+  [0,1].forEach(function(side){
+   var col=items.filter(function(it){return (it.x<w/2?0:1)===side&&it.q[1]<.28;}).sort(function(a,b){return a.y-b.y;});
+   var ly=8;col.forEach(function(it){it.lx=side? w-LW-6:6;it.ly=Math.max(ly,Math.min(it.y-LH/2,h-LH-26));ly=it.ly+LH+5;});
+   for(var k=col.length-1;k>=0;k--){var maxY=h-LH-26-(col.length-1-k)*(LH+5);if(col[k].ly>maxY)col[k].ly=Math.max(8,maxY);}
+  });}
+ var lines='';
+ items.forEach(function(it){var pinEl=box.querySelector('[data-v3pin="'+it.i+'"]');
+  var vis=it.q[1]<.62||V3.sel===it.i;
+  var op=V3.sel===it.i?1:(it.q[1]<.12?1:Math.max(0,1-(it.q[1]-.12)/.3));
+  if(pinEl){pinEl.style.transform='translate('+it.x+'px,'+it.y+'px)';
+   pinEl.style.opacity=op;pinEl.style.pointerEvents=vis?'auto':'none';
+   pinEl.classList.toggle('on',V3.sel===it.i);}
+  if(showLabels){var lab=box.querySelector('[data-v3label="'+it.i+'"]');
+   if(lab){if(it.lx===undefined){lab.style.opacity=0;lab.style.pointerEvents='none';}
+    else{lab.style.transform='translate('+it.lx+'px,'+it.ly+'px)';
+     lab.style.opacity=op;lab.style.pointerEvents=vis?'auto':'none';
+     lab.classList.toggle('on',V3.sel===it.i);
+     var ex=it.lx<w/2?it.lx+110:it.lx,ey=it.ly+18;
+     lines+='<line x1="'+ex+'" y1="'+ey+'" x2="'+it.x+'" y2="'+it.y+'" stroke="'+(V3.sel===it.i?'#ffcf4d':'rgba(255,207,77,.85)')+'" stroke-width="'+(V3.sel===it.i?2.6:1.7)+'"/><circle cx="'+ex+'" cy="'+ey+'" r="3" fill="#ffcf4d"/>';}}}
+ });
+ if(svg){svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=lines;}}
 function v3pick(i){var st=curStation(),s=curSheet(),d=BONE3D[st.id],pin=d.pins[i];
  if(V3.quiz){var box=document.getElementById('v3quiz');
   if(i===V3.quizIdx){V3.quizScore++;V3.quizDone++;box.innerHTML='<b>صح ✓</b> '+esc(pin[0])+' — '+esc(pin[1])+' · نتيجتك '+V3.quizScore+'/'+V3.quizDone+' <button type="button" id="v3qNext">البعدو</button> <button type="button" id="v3qEnd">إنهاء</button>';}
@@ -1646,7 +1678,7 @@ function v3chips(filter){var box=document.getElementById('v3chips');if(!box)retu
  var st=curStation(),d=BONE3D[st.id];filter=(filter||'').toLowerCase();
  box.innerHTML=d.pins.map(function(pin,i){
   if(filter&&pin[0].toLowerCase().indexOf(filter)<0&&pin[1].indexOf(filter)<0)return '';
-  return '<button type="button" data-v3chip="'+i+'" class="'+(V3.sel===i?'on':'')+'">'+(V3.quiz?(i+1):esc(pin[0]))+'</button>';}).join('')||
+  return V3.quiz?'':'<button type="button" data-v3chip="'+i+'" class="'+(V3.sel===i?'on':'')+'">'+esc(pin[0])+' · '+esc(pin[1])+'</button>';}).join('')||
   '<span class="note">ما في معلم بالاسم دا</span>';
  box.querySelectorAll('[data-v3chip]').forEach(function(b){b.onclick=function(){v3pick(Number(b.dataset.v3chip));};});}
 function v3partList(){var box=document.getElementById('v3partList');if(!box)return;
@@ -1690,7 +1722,7 @@ function v3bind(canvas){var pts={},last=null,pinch=0,moved=0;
   var v=b.dataset.v3view;
   if(v==='front'){V3.yaw=0;V3.pitch=0;}else if(v==='back'){V3.yaw=Math.PI;V3.pitch=0;}
   else if(v==='lateral'){V3.yaw=-Math.PI/2;V3.pitch=0;}else if(v==='medial'){V3.yaw=Math.PI/2;V3.pitch=0;}
-  else if(v==='top'){V3.yaw=0;V3.pitch=1.35;}else{V3.yaw=.28;V3.pitch=.1;V3.dist=3.4;}
+  else if(v==='top'){V3.yaw=0;V3.pitch=1.35;}else{V3.yaw=.28;V3.pitch=.1;V3.dist={clavicle:5.5,scapula:3.9,humerus:3.9,'radius-ulna':3.9,hand:4.0}[V3.station]||3.55;}
   v3draw();};});
  var auto=document.getElementById('v3auto');
  if(auto)auto.onclick=function(){V3.auto=!V3.auto;auto.classList.toggle('on',V3.auto);
@@ -1699,6 +1731,12 @@ function v3bind(canvas){var pts={},last=null,pinch=0,moved=0;
  if(qb)qb.onclick=function(){if(V3.quiz){v3quizEnd();return;}V3.quiz=true;V3.quizScore=0;V3.quizDone=0;qb.classList.add('on');v3quizNext();};
  var search=document.getElementById('v3search');
  if(search)search.oninput=function(){v3chips(search.value);};
+ var lb=document.getElementById('v3labelsBtn');
+ if(lb)lb.onclick=function(){V3.labels=!V3.labels;lb.classList.toggle('on',V3.labels);v3draw();};
+ var fu=document.getElementById('v3full');
+ if(fu)fu.onclick=function(){var stg=document.getElementById('v3stage');
+  if(document.fullscreenElement)document.exitFullscreen();
+  else if(stg.requestFullscreen)stg.requestFullscreen();setTimeout(v3draw,350);};
  var ex=document.getElementById('v3explode');
  if(ex)ex.oninput=function(){V3.explode=ex.value/100;v3draw();};}
 /* ===== Bindings ===== */
