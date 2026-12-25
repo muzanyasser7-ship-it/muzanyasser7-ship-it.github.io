@@ -310,7 +310,10 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12
 .v3wrap{margin-top:12px}
 .v3stage{position:relative;height:min(74vh,580px);min-height:470px;border-radius:18px;overflow:hidden;border:1px solid #4a2b30;background:radial-gradient(ellipse 95% 70% at 50% 36%,#4b2b31 0%,#2c181d 52%,#170d10 100%);box-shadow:inset 0 0 90px rgba(0,0,0,.55)}
 .v3stage::after{content:"";position:absolute;left:16%;right:16%;bottom:30px;height:36px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.62),transparent 70%)}
-#v3canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+#v3canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y}
+.v3modebar{display:flex;gap:8px;margin-bottom:10px}.v3modebar button{flex:1;background:var(--paper);border:1.5px solid var(--line);border-radius:11px;padding:11px;font-weight:800;color:var(--burg);min-height:48px}.v3modebar button.on{background:var(--burg);color:#fff;border-color:var(--burg)}
+.v3skelnote{background:#fdf3df;border:1.5px solid var(--goldsoft);border-radius:12px;padding:11px 14px;margin-bottom:10px;font-weight:700}
+.v3pin{touch-action:pan-y}.v3label{touch-action:pan-y}.v3skelpin{width:20px;height:20px;margin:-10px 0 0 -10px}
 #v3lines{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 #v3pins{position:absolute;inset:0;z-index:4;pointer-events:none}
 .v3pin{position:absolute;top:0;left:0;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;border:2px solid #fff7e8;background:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.35),0 2px 7px rgba(0,0,0,.55);pointer-events:auto;padding:0;transition:opacity .18s}
@@ -352,7 +355,7 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12
 <div class="overlay" id="pickOverlay"><div class="pick"><h2>منو الداخل؟</h2><p>اختار اسمك عشان نقاطك وتقدمك يتحسبوا ليك انت.</p><button type="button" class="b1" onclick="pick('p1')">أنا مزن</button><button type="button" class="b2" onclick="pick('p2')">أنا محمد</button></div></div>
 <script>
 'use strict';
-var VERSION='2026-12-25-board21';
+var VERSION='2026-12-25-board22';
 var PUB=false;
 var BASE=PUB?'../':'';
 var KEY='musculo-challenge-v1';
@@ -1482,12 +1485,12 @@ window.BONE3D_META={"clavicle": {"parts": [{"vOff": 0, "vCount": 2558, "iOff": 1
 /* ===== 3D bone viewer — BodyParts3D (CC BY 4.0) ===== */
 var BONE3D={
 'clavicle':{file:'clavicle',parts:[['Clavicle','الترقوة']],pins:[
- ['Sternal end','الطرف القصي',[.95,-.08,0],'Articulates with the sternum at the sternoclavicular joint — connects the upper limb to the axial skeleton.',1],
- ['Acromial end','الطرف الأخرمي',[-.95,.08,.05],'Articulates with the acromion of the scapula at the acromioclavicular joint.',2],
- ['Middle third','الثلث الأوسط',[0,-.4,.05],'Most common fracture site. Proximal fragment up by sternocleidomastoid, distal down by deltoid and gravity.',10],
- ['Conoid tubercle','الحديبة المخروطية',[-.7,.4,-.12],'Attachment of the conoid part of the coracoclavicular ligament.',-1],
- ['Trapezoid line','الخط شبه المنحرف',[-.86,-.02,-.14],'Attachment of the trapezoid part of the coracoclavicular ligament.',-1],
- ['Subclavian groove','أخدود تحت الترقوة',[.05,-.12,-.09],'Groove on the inferior surface for the subclavius muscle.',-1]]},
+ ['Sternal end','الطرف القصي',[.94,-.5,-.02],'Articulates with the sternum at the sternoclavicular joint — connects the upper limb to the axial skeleton.',1],
+ ['Acromial end','الطرف الأخرمي',[-.94,.18,.13],'Articulates with the acromion of the scapula at the acromioclavicular joint.',2],
+ ['Middle third','الثلث الأوسط',[0,-.46,.02],'Most common fracture site. Proximal fragment up by sternocleidomastoid, distal down by deltoid and gravity.',10],
+ ['Conoid tubercle','الحديبة المخروطية',[-.72,.55,-.1],'Attachment of the conoid part of the coracoclavicular ligament.',-1],
+ ['Trapezoid line','الخط شبه المنحرف',[-.88,.22,-.13],'Attachment of the trapezoid part of the coracoclavicular ligament.',-1],
+ ['Subclavian groove','أخدود تحت الترقوة',[-.3,-.05,-.2],'Groove on the inferior surface for the subclavius muscle.',-1]]},
 'scapula':{file:'scapula',parts:[['Scapula','لوح الكتف']],pins:[
  ['Acromion','الأخرم',[-.6,.2,.93],'Lateral end of the spine; articulates with the clavicle, origin of deltoid, insertion of trapezius.',5],
  ['Coracoid process','النتوء الغرابي',[-.52,-.6,.76],'Origin of coracobrachialis and biceps brachii, insertion of pectoralis minor.',6],
@@ -1536,25 +1539,31 @@ var BONE3D={
  ['Hamate','الكلابي',[.34,.24,.76],'Distal row, medial; its hook (hamulus) points palmarly.',12],
  ['Metacarpals','عظام المشط',[.1,.22,.25],'Five metacarpals form the palm; heads form the knuckles.',-1],
  ['Phalanges','السلاميات',[.05,-.05,-.45],'Fourteen phalanges: two in the thumb, three in each finger.',-1]]}};
-var V3={data:{},gl:null,parts:[],yaw:0,pitch:0,dist:3.55,f:2.6,labels:true,vel:[0,0],auto:false,quiz:false,quizIdx:-1,quizScore:0,quizDone:0,sel:-1,explode:0,raf:0,station:null};
+var SKEL_META=[{"name": "axial", "vOff": 0, "vCount": 18496, "iOff": 110976, "iCount": 59061, "i32": false, "center": [-0.003, 0.002, 0.621], "min": [-0.17, -0.124, -0.034], "max": [0.168, 0.151, 1.0]}, {"name": "clavicle", "vOff": 229098, "vCount": 583, "iOff": 232596, "iCount": 3438, "i32": false, "center": [-0.093, 0.008, 0.648], "min": [-0.171, -0.046, 0.616], "max": [-0.012, 0.062, 0.671]}, {"name": "scapula", "vOff": 239472, "vCount": 1104, "iOff": 246096, "iCount": 6597, "i32": false, "center": [-0.14, 0.073, 0.608], "min": [-0.195, 0.005, 0.47], "max": [-0.067, 0.132, 0.664]}, {"name": "humerus", "vOff": 259290, "vCount": 1084, "iOff": 265794, "iCount": 5997, "i32": false, "center": [-0.219, 0.04, 0.479], "min": [-0.283, 0.009, 0.289], "max": [-0.164, 0.066, 0.649]}, {"name": "radius-ulna", "vOff": 277788, "vCount": 888, "iOff": 283116, "iCount": 4518, "i32": false, "center": [-0.273, 0.023, 0.18], "min": [-0.328, -0.023, 0.026], "max": [-0.231, 0.073, 0.316]}, {"name": "hand", "vOff": 292152, "vCount": 1593, "iOff": 301710, "iCount": 7800, "i32": false, "center": [-0.314, -0.049, -0.07], "min": [-0.38, -0.103, -0.152], "max": [-0.257, -0.006, 0.017]}, {"name": "rest", "vOff": 317310, "vCount": 5680, "iOff": 351390, "iCount": 29997, "i32": false, "center": [0.064, -0.009, -0.505], "min": [-0.198, -0.151, -1.0], "max": [0.38, 0.132, 0.67]}];
+var SKEL_STATIONS=['clavicle','scapula','humerus','radius-ulna','hand'];
+var V3={mode:'skeleton',skel:null,detail:null,data:{},gl:null,parts:[],yaw:0,pitch:0,dist:3.55,f:2.6,labels:true,vel:[0,0],auto:false,quiz:false,quizIdx:-1,quizScore:0,quizDone:0,sel:-1,explode:0,raf:0,station:null};
 function bone3dHtml(s){var st=curStation();if(!st||!BONE3D[st.id])return '<div class="card empty">ما في نموذج ثلاثي الأبعاد للمحطة دي</div>';
  var d=BONE3D[st.id];
- return '<div class="v3wrap"><div class="v3stage" id="v3stage"><canvas id="v3canvas"></canvas><svg id="v3lines"></svg><div id="v3pins"></div>'+
+ var skel=V3.mode==='skeleton';
+ return '<div class="v3wrap"><div class="v3modebar"><button type="button" id="v3toSkel" class="'+(skel?'on':'')+'">الهيكل الكامل</button>'+
+ '<button type="button" id="v3toDetail" class="'+(!skel?'on':'')+'">فصل العظمة</button></div>'+
+ (skel?'<div class="v3skelnote">دي <b>'+esc(st.ar)+'</b> مظللة بالذهبي في مكانها بالهيكل. اضغطها عشان تفصلها وتشوف معالمها.</div>':'')+
+ '<div class="v3stage" id="v3stage"><canvas id="v3canvas"></canvas><svg id="v3lines"></svg><div id="v3pins"></div>'+
  '<div class="v3load" id="v3load">جاري تحميل العظمة…</div>'+
- '<div class="v3hint">اسحب للتدوير · قرّب بإصبعين للتكبير · اضغط اسم المَعلم</div></div>'+
- '<div class="v3views">'+[['front','أمامي'],['back','خلفي'],['lateral','وحشي'],['medial','إنسي'],['top','علوي'],['reset','إعادة ضبط']].map(function(v){return '<button type="button" data-v3view="'+v[0]+'">'+v[1]+'</button>';}).join('')+
- '<button type="button" id="v3auto">تدوير تلقائي</button><button type="button" id="v3labelsBtn" class="on">الأسماء</button><button type="button" id="v3full">ملء الشاشة</button><button type="button" id="v3quizBtn">وضع الاختبار</button></div>'+
+ '<div class="v3hint">اسحب يمين ويسار للتدوير · مرّر فوق وتحت للنزول بالصفحة</div></div>'+
+ (skel?'':'<div class="v3views">'+[['front','أمامي'],['back','خلفي'],['lateral','وحشي'],['medial','إنسي'],['top','علوي'],['reset','إعادة ضبط']].map(function(v){return '<button type="button" data-v3view="'+v[0]+'">'+v[1]+'</button>';}).join('')+
+ '<button type="button" id="v3zin">تكبير +</button><button type="button" id="v3zout">تصغير −</button><button type="button" id="v3auto">تدوير تلقائي</button><button type="button" id="v3labelsBtn" class="on">الأسماء</button><button type="button" id="v3full">ملء الشاشة</button><button type="button" id="v3quizBtn">وضع الاختبار</button></div>'+
  '<div class="v3quiz" id="v3quiz" hidden></div>'+
  '<input class="v3search" id="v3search" type="search" placeholder="ابحث عن معلم… مثال: coracoid أو الغرابي">'+
  '<div class="v3chips" id="v3chips"></div>'+
- '<div class="v3info" id="v3info"><b>'+esc(st.ar)+'</b> <span class="en">'+esc(st.en)+'</span><p>أسماء المعالم ظاهرة على العظمة نفسها. اضغط أي اسم عشان يظهر ارتباطه من الشيت، وروابطه لبطاقته ومحاضرته.</p></div>'+
+ '<div class="v3info" id="v3info"><b>'+esc(st.ar)+'</b> <span class="en">'+esc(st.en)+'</span><p>أسماء المعالم ظاهرة على العظمة نفسها. اضغط أي اسم عشان يظهر ارتباطه من الشيت، وروابطه لبطاقته ومحاضرته.</p></div>')+
  (d.parts.length>1?'<div class="v3parts"><div class="v3pt">العظام — اعزل أو شفّف أو اخفِ</div><div id="v3partList"></div>'+
  '<label class="v3slider">تفكيك العظام <input type="range" id="v3explode" min="0" max="100" value="0"></label></div>':'')+
  '<div class="v3credit">النموذج: BodyParts3D, © The Database Center for Life Science — CC BY 4.0 · عظمة يمين، مخففة للهاتف</div></div>';}
 function v3mat(yaw,pitch){var cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch);
  return [cy,0,-sy, -sx*sy,cx,-sx*cy, cx*sy,sx,cx*cy];}
 function v3rot(m,p){return [m[0]*p[0]+m[1]*p[1]+m[2]*p[2],m[3]*p[0]+m[4]*p[1]+m[5]*p[2],m[6]*p[0]+m[7]*p[1]+m[8]*p[2]];}
-function init3d(){var st=curStation();if(!st)return;V3.station=st.id;V3.sel=-1;V3.quiz=false;V3.explode=0;
+function init3d(){var st=curStation();if(!st)return;if(V3.station!==st.id)V3.mode='skeleton';V3.station=st.id;V3.sel=-1;V3.quiz=false;V3.explode=0;V3.detail=null;
  var canvas=document.getElementById('v3canvas');if(!canvas)return;
  var gl=canvas.getContext('webgl',{antialias:true,alpha:true});V3.gl=gl;
  if(!gl){document.getElementById('v3load').textContent='المتصفح دا ما بدعم WebGL.';return;}
@@ -1577,15 +1586,16 @@ function init3d(){var st=curStation();if(!st)return;V3.station=st.id;V3.sel=-1;V
   D:gl.getUniformLocation(prog,'D'),AR:gl.getUniformLocation(prog,'AR'),OFF:gl.getUniformLocation(prog,'OFF'),
   ALPHA:gl.getUniformLocation(prog,'ALPHA'),TINT:gl.getUniformLocation(prog,'TINT')};
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.getExtension('OES_element_index_uint');gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
- v3bind(canvas);v3chips();v3partList();
- if(V3.data[st.id]){v3setup(V3.data[st.id]);}
- else{fetchCached(BASE+'assets/bones3d/'+BONE3D[st.id].file+'.bin.txt').then(function(b){return b.text();}).then(function(t){
+ v3bind(canvas);if(V3.mode==='detail'){v3chips();v3partList();}
+ var file=V3.mode==='skeleton'?'skeleton':BONE3D[st.id].file;
+ if(V3.data[file]){v3setup(V3.data[file]);}
+ else{fetchCached(BASE+'assets/bones3d/'+file+'.bin.txt').then(function(b){return b.text();}).then(function(t){
    var bin=atob(t.replace(/\s/g,'')),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-   V3.data[st.id]=bytes.buffer;v3setup(bytes.buffer);
+   V3.data[file]=bytes.buffer;v3setup(bytes.buffer);
   }).catch(function(){var l=document.getElementById('v3load');if(l)l.textContent='تعذر تحميل النموذج — اتأكد من النت وحاول تاني.';});}}
 function v3setup(buf){var st=curStation(),d=BONE3D[st.id],gl=V3.gl;if(!gl||!d)return;
- var meta=window.BONE3D_META[st.id];V3.parts=[];
+ var meta=V3.mode==='skeleton'?{parts:SKEL_META}:window.BONE3D_META[st.id];V3.parts=[];
  meta.parts.forEach(function(pm,i){var q=new Int16Array(buf,pm.vOff,pm.vCount*3);
   var pos=new Float32Array(pm.vCount*3);for(var j=0;j<pos.length;j++)pos[j]=q[j]/16000;
   var rawIdx=pm.i32?new Uint32Array(buf,pm.iOff,pm.iCount):new Uint16Array(buf,pm.iOff,pm.iCount);
@@ -1603,10 +1613,10 @@ function v3setup(buf){var st=curStation(),d=BONE3D[st.id],gl=V3.gl;if(!gl||!d)re
   for(var k=0;k<nor.length;k+=3){var l=Math.hypot(nor[k],nor[k+1],nor[k+2])||1;nor[k]/=l;nor[k+1]/=l;nor[k+2]/=l;}
   function bufOf(arr){var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);return b;}
   var ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
-  V3.parts.push({name:d.parts[i][0],ar:d.parts[i][1],pb:bufOf(pos),nb:bufOf(nor),ib:ib,count:idx.length,i32:true,
+  V3.parts.push({name:V3.mode==='skeleton'?pm.name:d.parts[i][0],ar:V3.mode==='skeleton'?pm.name:d.parts[i][1],pb:bufOf(pos),nb:bufOf(nor),ib:ib,count:idx.length,i32:true,
    center:pm.center,state:'show',alpha:1});});
  var load=document.getElementById('v3load');if(load)load.remove();
- V3.yaw=.28;V3.pitch=.1;V3.dist={clavicle:5.5,scapula:3.9,humerus:3.9,'radius-ulna':3.9,hand:4.0}[st.id]||3.55;v3draw();}
+ V3.yaw=V3.mode==='skeleton'?0:.28;V3.pitch=V3.mode==='skeleton'?0:.1;V3.dist=V3.mode==='skeleton'?3.55:{clavicle:4.05,scapula:3.25,humerus:3.25,'radius-ulna':3.25,hand:3.35}[st.id]||3.55;v3draw();}
 function v3draw(){var canvas=document.getElementById('v3canvas');if(!canvas||!V3.gl)return;
  var gl=V3.gl,dpr=Math.min(window.devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;
  if(canvas.width!==w*dpr){canvas.width=w*dpr;canvas.height=h*dpr;}
@@ -1619,7 +1629,7 @@ function v3draw(){var canvas=document.getElementById('v3canvas');if(!canvas||!V3
   var off=p.center.map(function(c){return c*V3.explode*.55;});
   gl.uniform3fv(V3.loc.OFF,off);
   gl.uniform1f(V3.loc.ALPHA,p.state==='fade'?.16:1);
-  gl.uniform3fv(V3.loc.TINT,V3.selPart===i?[1.02,.80,.55]:[.90,.80,.65]);
+  gl.uniform3fv(V3.loc.TINT,V3.mode==='skeleton'?(p.name===V3.station?[1.15,.72,.22]:[.78,.70,.58]):(V3.selPart===i?[1.02,.80,.55]:[.90,.80,.65]));
   gl.bindBuffer(gl.ARRAY_BUFFER,p.pb);gl.enableVertexAttribArray(V3.loc.p);gl.vertexAttribPointer(V3.loc.p,3,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ARRAY_BUFFER,p.nb);gl.enableVertexAttribArray(V3.loc.n);gl.vertexAttribPointer(V3.loc.n,3,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,p.ib);
@@ -1628,6 +1638,28 @@ function v3draw(){var canvas=document.getElementById('v3canvas');if(!canvas||!V3
  gl.depthMask(true);v3pins(m,w,h);}
 function v3pins(m,w,h){var box=document.getElementById('v3pins');if(!box)return;
  var st=curStation(),d=BONE3D[st.id];if(!d)return;
+ if(V3.mode==='skeleton'){var skey='skel:'+st.id;
+  if(box.dataset.key!==skey){box.dataset.key=skey;
+   box.innerHTML=SKEL_STATIONS.map(function(id,i){var cur=id===st.id;
+    var nm=stations().filter(function(x){return x.id===id;})[0];
+    return '<button type="button" class="v3pin v3skelpin'+(cur?' on':'')+'" data-v3skel="'+i+'" aria-label="'+esc(nm?nm.ar:id)+'"></button>'+
+    (cur&&nm?'<button type="button" class="v3label v3skellabel" data-v3skel="'+i+'"><b class="en">'+esc(nm.en)+'</b><span>'+esc(nm.ar)+' — اضغطها</span></button>':'');}).join('');
+   box.querySelectorAll('[data-v3skel]').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();
+    var id=SKEL_STATIONS[Number(b.dataset.v3skel)];
+    if(id===st.id){V3.mode='detail';render();}
+    else{var idx=stations().findIndex(function(x){return x.id===id;});if(idx>=0){openStation(idx);view.tool='bone3d';V3.mode='detail';render();}}};});}
+  var svg2=document.getElementById('v3lines');var lines2='';
+  SKEL_STATIONS.forEach(function(id,i){var part=V3.parts.filter(function(p){return p.name===id;})[0];if(!part)return;
+   var q=v3rot(m,part.center),f=V3.f/(V3.dist+q[1]);
+   var x=(.5+q[0]*f/(w/h)*.5)*w,y=(.5-q[2]*f*.5)*h;
+   var el=box.querySelector('.v3skelpin[data-v3skel="'+i+'"]');
+   if(el){el.style.transform='translate('+x+'px,'+y+'px)';el.style.opacity=q[1]<.3?1:.25;}
+   if(id===st.id){var lab=box.querySelector('.v3skellabel');
+    if(lab){var lx=x<w/2?Math.min(x+18,w-128):Math.max(6,x-128),ly=Math.max(8,y-58);
+     lab.style.transform='translate('+lx+'px,'+ly+'px)';
+     lines2='<line x1="'+(lx+55)+'" y1="'+(ly+37)+'" x2="'+x+'" y2="'+y+'" stroke="#ffcf4d" stroke-width="2.2"/>';}}});
+  if(svg2){svg2.setAttribute('viewBox','0 0 '+w+' '+h);svg2.innerHTML=lines2;}
+  return;}
  var key=st.id+':'+(V3.quiz?'q':'n')+':'+(V3.labels?'l':'h');
  if(box.dataset.key!==key){box.dataset.key=key;
   box.innerHTML=d.pins.map(function(pin,i){
@@ -1703,9 +1735,14 @@ function v3quizEnd(){V3.quiz=false;var box=document.getElementById('v3quiz');
  box.innerHTML='خلص الاختبار: نتيجتك <b>'+V3.quizScore+'/'+V3.quizDone+'</b> ✓';
  var b=document.getElementById('v3quizBtn');if(b)b.classList.remove('on');v3chips();}
 function v3bind(canvas){var pts={},last=null,pinch=0,moved=0;
- canvas.style.touchAction='none';
+ var ts=document.getElementById('v3toSkel'),td=document.getElementById('v3toDetail');
+ if(ts)ts.onclick=function(){V3.mode='skeleton';render();};
+ if(td)td.onclick=function(){V3.mode='detail';render();};
+ canvas.style.touchAction='pan-y';
  canvas.onpointerdown=function(e){canvas.setPointerCapture(e.pointerId);pts[e.pointerId]=[e.clientX,e.clientY];last=[e.clientX,e.clientY];moved=0;V3.vel=[0,0];};
- canvas.onpointermove=function(e){if(!pts[e.pointerId])return;pts[e.pointerId]=[e.clientX,e.clientY];
+ canvas.onpointermove=function(e){if(!pts[e.pointerId])return;
+  if(Object.keys(pts).length===1&&last&&Math.abs(e.clientY-last[1])>Math.abs(e.clientX-last[0])*1.6&&moved<14){return;}
+  pts[e.pointerId]=[e.clientX,e.clientY];
   var ids=Object.keys(pts);
   if(ids.length===2){var a=pts[ids[0]],b=pts[ids[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);
    if(pinch)V3.dist=Math.max(1.7,Math.min(6,V3.dist*pinch/d));pinch=d;v3draw();return;}
@@ -1722,8 +1759,11 @@ function v3bind(canvas){var pts={},last=null,pinch=0,moved=0;
   var v=b.dataset.v3view;
   if(v==='front'){V3.yaw=0;V3.pitch=0;}else if(v==='back'){V3.yaw=Math.PI;V3.pitch=0;}
   else if(v==='lateral'){V3.yaw=-Math.PI/2;V3.pitch=0;}else if(v==='medial'){V3.yaw=Math.PI/2;V3.pitch=0;}
-  else if(v==='top'){V3.yaw=0;V3.pitch=1.35;}else{V3.yaw=.28;V3.pitch=.1;V3.dist={clavicle:5.5,scapula:3.9,humerus:3.9,'radius-ulna':3.9,hand:4.0}[V3.station]||3.55;}
+  else if(v==='top'){V3.yaw=0;V3.pitch=1.35;}else{V3.yaw=.28;V3.pitch=.1;V3.dist={clavicle:4.05,scapula:3.25,humerus:3.25,'radius-ulna':3.25,hand:3.35}[V3.station]||3.55;}
   v3draw();};});
+ var zin=document.getElementById('v3zin'),zout=document.getElementById('v3zout');
+ if(zin)zin.onclick=function(){V3.dist=Math.max(1.7,V3.dist*.85);v3draw();};
+ if(zout)zout.onclick=function(){V3.dist=Math.min(6,V3.dist*1.18);v3draw();};
  var auto=document.getElementById('v3auto');
  if(auto)auto.onclick=function(){V3.auto=!V3.auto;auto.classList.toggle('on',V3.auto);
   if(V3.auto){var spin=function(){if(!V3.auto||!document.getElementById('v3canvas'))return;V3.yaw+=.014;v3draw();requestAnimationFrame(spin);};requestAnimationFrame(spin);}};
