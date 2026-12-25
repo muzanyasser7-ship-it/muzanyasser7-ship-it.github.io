@@ -308,14 +308,23 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12
 .orderen2{color:var(--ink);font-weight:700;font-size:.95rem}
 
 .v3wrap{margin-top:12px}
-.v3stage{position:relative;height:430px;border-radius:16px;overflow:hidden;border:1px solid #e3cfa8;background:radial-gradient(ellipse 90% 62% at 50% 38%,#fffdf6 0%,#f7ead2 55%,#ecd9b8 100%)}
-.v3stage::after{content:"";position:absolute;left:18%;right:18%;bottom:34px;height:34px;border-radius:50%;background:radial-gradient(ellipse,rgba(90,55,25,.32),transparent 70%)}
-#v3canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
-#v3pins{position:absolute;inset:0;z-index:3;pointer-events:none}
-.v3pin{position:absolute;top:0;left:0;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--burg);color:#fff;font-weight:800;font-size:.78rem;display:grid;place-items:center;box-shadow:0 3px 9px rgba(60,20,20,.4);pointer-events:auto;padding:0}
-.v3pin.on{background:var(--gold);color:#3d2a24;transform-origin:center}
-.v3load{position:absolute;inset:0;display:grid;place-items:center;color:var(--burg);font-weight:800;z-index:4}
-.v3hint{position:absolute;bottom:8px;inset-inline:0;text-align:center;color:#8a6a45;font-size:.8rem;font-weight:700;z-index:4;pointer-events:none}
+.v3stage{position:relative;height:min(78vh,620px);min-height:500px;border-radius:18px;overflow:hidden;border:1px solid #4a2b30;background:radial-gradient(ellipse 95% 70% at 50% 36%,#4b2b31 0%,#2c181d 52%,#170d10 100%);box-shadow:inset 0 0 90px rgba(0,0,0,.55)}
+.v3stage::after{content:"";position:absolute;left:16%;right:16%;bottom:30px;height:36px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.62),transparent 70%)}
+#v3canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y}
+.v3modebar{display:flex;gap:8px;margin-bottom:10px}.v3modebar button{flex:1;background:var(--paper);border:1.5px solid var(--line);border-radius:11px;padding:11px;font-weight:800;color:var(--burg);min-height:48px}.v3modebar button.on{background:var(--burg);color:#fff;border-color:var(--burg)}
+.v3skelnote{background:#fdf3df;border:1.5px solid var(--goldsoft);border-radius:12px;padding:11px 14px;margin-bottom:10px;font-weight:700}
+.v3pin{touch-action:pan-y}.v3label{touch-action:pan-y}.v3skelpin{width:20px;height:20px;margin:-10px 0 0 -10px}
+#v3lines{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#v3pins{position:absolute;inset:0;z-index:4;pointer-events:none}#v3pins.quiz .v3pin{width:16px;height:16px;margin:-8px 0 0 -8px;opacity:1}
+.v3pin{position:absolute;top:0;left:0;width:10px;height:10px;margin:-5px 0 0 -5px;opacity:.82;border-radius:50%;border:2px solid #fff7e8;background:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.35),0 2px 7px rgba(0,0,0,.55);pointer-events:auto;padding:0;transition:opacity .18s}
+.v3pin.on{width:18px;height:18px;margin:-9px 0 0 -9px;opacity:1;background:#ffcf4d;box-shadow:0 0 0 6px rgba(255,207,77,.4),0 0 22px rgba(255,207,77,.9)}
+.v3label{box-sizing:border-box;position:absolute;top:0;left:0;width:140px;pointer-events:auto;text-align:start;background:rgba(255,250,238,.96);border:1.5px solid #d9bd85;border-radius:10px;padding:6px 10px 7px;box-shadow:0 4px 14px rgba(0,0,0,.45);transition:opacity .18s;line-height:1.15}
+.v3label b{display:block;font-size:.9rem;color:#5b1f2a;letter-spacing:.01em}
+.v3label span{display:block;font-size:.82rem;font-weight:700;color:#8a6a45}
+.v3label.on{background:#ffdf8a;border-color:#c9a227}
+.v3load{position:absolute;inset:0;display:grid;place-items:center;color:#f3e2c2;font-weight:800;z-index:5}
+.v3hint{position:absolute;bottom:8px;inset-inline:0;text-align:center;color:rgba(243,226,194,.85);font-size:.78rem;font-weight:700;z-index:5;pointer-events:none;text-shadow:0 1px 4px #000}
+.v3labelbar{display:flex;gap:8px;align-items:stretch;margin-bottom:10px}.v3labelbar button{flex:0 0 86px;background:var(--paper);border:1.5px solid var(--line);border-radius:11px;padding:10px 4px;font-weight:800;color:var(--burg);min-height:54px}.v3labelbar span{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#fdf3df;border:1.5px solid var(--goldsoft);border-radius:11px;padding:7px 8px;line-height:1.2}.v3labelbar span b{color:var(--burg);font-size:1rem}.v3labelbar span span{border:0;background:none;padding:0;font-weight:800;color:#8a6a45;font-size:.82rem}
 .v3views{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
 .v3views button{flex:1;min-width:70px;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:9px 4px;font-weight:800;color:var(--burg);min-height:46px}
 .v3views button.on{background:var(--burg);color:#fff;border-color:var(--burg)}
@@ -339,6 +348,7 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12
 .v3slider{display:flex;align-items:center;gap:12px;margin-top:12px;font-weight:800;color:var(--burg)}
 .v3slider input{flex:1;accent-color:var(--burg);height:36px}
 .v3credit{margin-top:14px;color:var(--mut);font-size:.78rem;text-align:center}
+.v3actions{display:flex;gap:8px;margin-bottom:10px}.v3actions button{flex:1;background:var(--burg);color:#fff;border:1.5px solid var(--burg);border-radius:11px;padding:12px 6px;font-weight:800;min-height:52px;font-size:.95rem}.v3actions button.on{background:var(--gold);border-color:var(--gold);color:#3a2405}.v3caption{position:absolute;bottom:12px;inset-inline:14px;z-index:6;background:rgba(255,250,238,.97);border:2px solid var(--gold);border-radius:13px;padding:10px 14px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none}.v3caption b{display:block;font-size:1.15rem;color:var(--burg)}.v3caption span{display:block;font-weight:800;color:#8a6a45}.v3tourbar{display:flex;gap:8px;align-items:center;margin-top:10px}.v3tourbar button{flex:1;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:10px 4px;font-weight:800;color:var(--burg);min-height:48px}.v3tourbar span{font-weight:800;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -347,7 +357,7 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12
 
 <script>
 'use strict';
-var VERSION='2026-12-25-public19';
+var VERSION='2026-12-25-public23';
 var PUB=true;
 var BASE=PUB?'../':'';
 var KEY='musculo-public-v1';
@@ -1676,114 +1686,133 @@ window.BONE3D_META={"clavicle": {"parts": [{"vOff": 0, "vCount": 2558, "iOff": 1
 /* ===== 3D bone viewer — BodyParts3D (CC BY 4.0) ===== */
 var BONE3D={
 'clavicle':{file:'clavicle',parts:[['Clavicle','الترقوة']],pins:[
- ['Sternal end','الطرف القصي',[.95,-.08,0],'Articulates with the sternum at the sternoclavicular joint — connects the upper limb to the axial skeleton.',1],
- ['Acromial end','الطرف الأخرمي',[-.95,.08,.05],'Articulates with the acromion of the scapula at the acromioclavicular joint.',2],
- ['Middle third','الثلث الأوسط',[0,-.4,.05],'Most common fracture site. Proximal fragment up by sternocleidomastoid, distal down by deltoid and gravity.',10],
- ['Conoid tubercle','الحديبة المخروطية',[-.7,.4,-.12],'Attachment of the conoid part of the coracoclavicular ligament.',-1],
- ['Trapezoid line','الخط شبه المنحرف',[-.86,-.02,-.14],'Attachment of the trapezoid part of the coracoclavicular ligament.',-1],
- ['Subclavian groove','أخدود تحت الترقوة',[.05,.05,-.2],'Groove on the inferior surface for the subclavius muscle.',-1]]},
+ ['Sternal end','الطرف القصي',[0.949,-0.485,-0.011],'Articulates with the sternum at the sternoclavicular joint — connects the upper limb to the axial skeleton.',1,[1,-0.3,0],0],
+ ['Acromial end','الطرف الأخرمي',[-0.956,0.364,0.171],'Articulates with the acromion of the scapula at the acromioclavicular joint.',2,[-1,-0.2,0.3],0],
+ ['Middle third','الثلث الأوسط',[0.024,-0.348,0.033],'Most common fracture site. Proximal fragment up by sternocleidomastoid, distal down by deltoid and gravity.',10,[0,-1,0.2],0],
+ ['Conoid tubercle','الحديبة المخروطية',[-0.642,0.547,0.067],'Attachment of the conoid part of the coracoclavicular ligament.',-1,[0,0.3,-1],0],
+ ['Trapezoid line','الخط شبه المنحرف',[-0.847,0.417,0.107],'Attachment of the trapezoid part of the coracoclavicular ligament.',-1,[0,0.2,-1],0],
+ ['Subclavian groove','أخدود تحت الترقوة',[-0.181,-0.021,0.025],'Groove on the inferior surface for the subclavius muscle.',-1,[0,0,-1],0]]},
 'scapula':{file:'scapula',parts:[['Scapula','لوح الكتف']],pins:[
- ['Acromion','الأخرم',[-.6,.2,.93],'Lateral end of the spine; articulates with the clavicle, origin of deltoid, insertion of trapezius.',5],
- ['Coracoid process','النتوء الغرابي',[-.52,-.6,.76],'Origin of coracobrachialis and biceps brachii, insertion of pectoralis minor.',6],
- ['Glenoid cavity','التجويف الحقاني',[-.68,0,.7],'Deepened by the glenoid labrum to receive the head of the humerus.',8],
- ['Spine of scapula','شوكة لوح الكتف',[.12,.6,.6],'Divides the posterior surface into supraspinous and infraspinous fossae.',4],
- ['Supraspinous fossa','الحفرة فوق الشوكة',[.18,.45,.84],'Origin of supraspinatus.',-1],
- ['Infraspinous fossa','الحفرة تحت الشوكة',[.15,.45,.05],'Origin of infraspinatus.',-1],
- ['Subscapular fossa','الحفرة تحت اللوح',[.1,-.45,.25],'Origin of subscapularis on the anterior (costal) surface.',-1],
- ['Scapular notch','الثلمة اللوحية',[-.14,.08,.9],'Bridged by the superior transverse scapular ligament; transmits the suprascapular nerve.',7],
- ['Inferior angle','الزاوية السفلية',[.16,0,-.9],'Lower tip of the scapula, at about the level of the 7th rib.',-1],
- ['Medial border','الحافة الإنسية',[.66,.2,.1],'Attachment of rhomboids and serratus anterior.',-1],
- ['Lateral border','الحافة الوحشية',[-.1,.05,-.3],'Attachment of teres minor and teres major.',-1],
- ['Superior angle','الزاوية العلوية',[.44,.05,.8],'Attachment of levator scapulae.',-1]]},
+ ['Acromion','الأخرم',[-0.604,0.139,0.827],'Lateral end of the spine; articulates with the clavicle, origin of deltoid, insertion of trapezius.',5,[-0.4,0.6,0.6],0],
+ ['Coracoid process','النتوء الغرابي',[-0.303,-0.644,0.704],'Origin of coracobrachialis and biceps brachii, insertion of pectoralis minor.',6,[-0.5,-1,0.2],0],
+ ['Glenoid cavity','التجويف الحقاني',[-0.635,0.035,0.787],'Deepened by the glenoid labrum to receive the head of the humerus.',8,[-1,-0.2,0],0],
+ ['Spine of scapula','شوكة لوح الكتف',[0.124,0.488,0.559],'Divides the posterior surface into supraspinous and infraspinous fossae.',4,[0,1,0.2],0],
+ ['Supraspinous fossa','الحفرة فوق الشوكة',[0.094,0.43,0.656],'Origin of supraspinatus.',-1,[0,1,0.4],0],
+ ['Infraspinous fossa','الحفرة تحت الشوكة',[0.203,0.384,0.03],'Origin of infraspinatus.',-1,[0,1,0],0],
+ ['Subscapular fossa','الحفرة تحت اللوح',[0.11,0.255,0.105],'Origin of subscapularis on the anterior (costal) surface.',-1,[0,-1,0],0],
+ ['Scapular notch','الثلمة اللوحية',[-0.294,0.146,0.843],'Bridged by the superior transverse scapular ligament; transmits the suprascapular nerve.',7,[0,0.3,1],0],
+ ['Inferior angle','الزاوية السفلية',[0.286,0.552,-1.0],'Lower tip of the scapula, at about the level of the 7th rib.',-1,[0,0.4,-1],0],
+ ['Medial border','الحافة الإنسية',[0.69,0.535,0.387],'Attachment of rhomboids and serratus anterior.',-1,[1,0.3,0],0],
+ ['Lateral border','الحافة الوحشية',[-0.073,0.202,-0.276],'Attachment of teres minor and teres major.',-1,[-1,0.2,-0.2],0],
+ ['Superior angle','الزاوية العلوية',[0.384,0.178,0.819],'Attachment of levator scapulae.',-1,[0.5,0.3,0.8],0]]},
 'humerus':{file:'humerus',parts:[['Humerus','عظم العضد']],pins:[
- ['Head of humerus','رأس العضد',[.13,.02,.93],'Articulates with the glenoid cavity at the shoulder joint.',0],
- ['Greater tubercle','الحديبة الكبرى',[-.17,0,.86],'Attachment of supraspinatus, infraspinatus and teres minor.',2],
- ['Lesser tubercle','الحديبة الصغرى',[.05,-.15,.82],'Insertion of subscapularis.',3],
- ['Intertubercular groove','الأخدود بين الحديبتين',[-.04,-.14,.78],'Holds the long head of biceps tendon; pectoralis major laterally, teres major medially, latissimus dorsi in the floor.',4],
- ['Surgical neck','العنق الجراحي',[0,0,.66],'Common fracture site, beside the axillary nerve and posterior circumflex humeral artery.',5],
- ['Deltoid tuberosity','حديبة الدالية',[-.09,-.03,.22],'Insertion of deltoid.',-1],
- ['Spiral groove','الأخدود الحلزوني',[.02,.15,.02],'Contains the radial nerve, between the lateral and medial heads of triceps.',6],
- ['Capitulum','الرؤيس',[-.09,-.08,-.92],'Rounded lateral surface articulating with the head of the radius.',7],
- ['Trochlea','البكرة',[.05,-.04,-.95],'Spool-shaped medial surface articulating with the trochlear notch of the ulna.',7],
- ['Medial epicondyle','اللقيمة الإنسية',[.21,.04,-.87],'Common flexor origin and pronator teres; ulnar nerve passes behind it.',8],
- ['Lateral epicondyle','اللقيمة الوحشية',[-.21,.02,-.84],'Common extensor origin and supinator.',-1],
- ['Olecranon fossa','حفرة النتوء المرفقي',[0,.15,-.87],'Receives the olecranon in full extension of the elbow.',-1]]},
+ ['Head of humerus','رأس العضد',[0.171,0.012,1.0],'Articulates with the glenoid cavity at the shoulder joint.',0,[-0.3,0.2,0.8],0],
+ ['Greater tubercle','الحديبة الكبرى',[0.328,0.002,0.85],'Attachment of supraspinatus, infraspinatus and teres minor.',2,[1,-0.2,0.3],0],
+ ['Lesser tubercle','الحديبة الصغرى',[0.161,-0.161,0.851],'Insertion of subscapularis.',3,[0,-1,0.2],0],
+ ['Intertubercular groove','الأخدود بين الحديبتين',[0.193,-0.135,0.809],'Holds the long head of biceps tendon; pectoralis major laterally, teres major medially, latissimus dorsi in the floor.',4,[0.2,-1,0],0],
+ ['Surgical neck','العنق الجراحي',[0.004,0.002,0.659],'Common fracture site, beside the axillary nerve and posterior circumflex humeral artery.',5,[1,-0.3,0],0],
+ ['Deltoid tuberosity','حديبة الدالية',[0.064,0.002,0.248],'Insertion of deltoid.',-1,[1,-0.3,0],0],
+ ['Spiral groove','الأخدود الحلزوني',[-0.015,0.103,0.007],'Contains the radial nerve, between the lateral and medial heads of triceps.',6,[0,1,0],0],
+ ['Capitulum','الرؤيس',[0.063,0.022,-0.882],'Rounded lateral surface articulating with the head of the radius.',7,[0.3,-1,-0.3],0],
+ ['Trochlea','البكرة',[-0.05,-0.044,-0.951],'Spool-shaped medial surface articulating with the trochlear notch of the ulna.',7,[-0.2,-1,-0.3],0],
+ ['Medial epicondyle','اللقيمة الإنسية',[-0.328,0.091,-0.842],'Common flexor origin and pronator teres; ulnar nerve passes behind it.',8,[-1,0,0],0],
+ ['Lateral epicondyle','اللقيمة الوحشية',[0.083,0.049,-0.866],'Common extensor origin and supinator.',-1,[1,0,0],0],
+ ['Olecranon fossa','حفرة النتوء المرفقي',[-0.01,0.095,-0.858],'Receives the olecranon in full extension of the elbow.',-1,[0,1,-0.2],0]]},
 'radius-ulna':{file:'radius-ulna',parts:[['Radius','الكعبرة'],['Ulna','الزند']],pins:[
- ['Head of radius','رأس الكعبرة',[-.22,-.04,.82],'Articulates with the capitulum and the radial notch of the ulna, inside the annular ligament.',-1],
- ['Radial tuberosity','حديبة الكعبرة',[-.1,-.14,.6],'Insertion of the biceps brachii tendon.',10],
- ['Radial styloid process','النتوء الإبري للكعبرة',[-.33,-.04,-.96],'Insertion of brachioradialis; about 1 cm distal to the ulnar styloid.',-1],
- ['Distal radius (Colles)','الطرف السفلي للكعبرة',[-.16,-.1,-.9],'Colles fracture: dorsal and radial displacement of the hand — dinner-fork deformity.',9],
- ['Olecranon','النتوء المرفقي',[.13,.3,.96],'Insertion of triceps brachii; enters the olecranon fossa in extension.',11],
- ['Coronoid process','النتوء المنقاري',[.04,-.22,.76],'With the olecranon forms the trochlear notch; brachialis attaches below it.',-1],
- ['Trochlear notch','الثلمة البكرية',[.08,-.06,.89],'Receives the trochlea of the humerus — the main elbow joint surface.',-1],
- ['Ulnar tuberosity','حديبة الزند',[.07,-.24,.58],'Insertion of brachialis.',-1],
- ['Head of ulna','رأس الزند',[.22,.1,-.93],'Meets the distal radioulnar disc; does not reach the carpus.',-1],
- ['Ulnar styloid process','النتوء الإبري للزند',[.31,.16,-.98],'Attachment of the ulnar collateral ligament of the wrist.',-1]]},
+ ['Head of radius','رأس الكعبرة',[-0.013,0.068,0.828],'Articulates with the capitulum and the radial notch of the ulna, inside the annular ligament.',-1,[-1,-0.3,0.3],0],
+ ['Radial tuberosity','حديبة الكعبرة',[0.011,-0.042,0.577],'Insertion of the biceps brachii tendon.',10,[0.4,-1,0],0],
+ ['Radial styloid process','النتوء الإبري للكعبرة',[-0.24,-0.152,-0.94],'Insertion of brachioradialis; about 1 cm distal to the ulnar styloid.',-1,[-1,0,-0.5],0],
+ ['Distal radius (Colles)','الطرف السفلي للكعبرة',[-0.193,-0.15,-0.887],'Colles fracture: dorsal and radial displacement of the hand — dinner-fork deformity.',9,[0,1,-0.3],0],
+ ['Olecranon','النتوء المرفقي',[0.17,0.289,0.961],'Insertion of triceps brachii; enters the olecranon fossa in extension.',11,[0,1,0.5],1],
+ ['Coronoid process','النتوء المنقاري',[0.229,0.039,0.838],'With the olecranon forms the trochlear notch; brachialis attaches below it.',-1,[0,-1,0.3],1],
+ ['Trochlear notch','الثلمة البكرية',[0.161,0.065,0.827],'Receives the trochlea of the humerus — the main elbow joint surface.',-1,[0,-0.5,0.8],1],
+ ['Ulnar tuberosity','حديبة الزند',[0.18,0.096,0.638],'Insertion of brachialis.',-1,[0,-1,0],1],
+ ['Head of ulna','رأس الزند',[0.045,-0.164,-0.849],'Meets the distal radioulnar disc; does not reach the carpus.',-1,[0,1,-0.3],1],
+ ['Ulnar styloid process','النتوء الإبري للزند',[0.016,-0.217,-1.0],'Attachment of the ulnar collateral ligament of the wrist.',-1,[0.3,0.5,-1],1]]},
 'hand':{file:'hand',parts:[['Scaphoid','القاربي'],['Lunate','الهلالي'],['Triquetrum','المثلثي'],['Pisiform','الحمصي'],['Trapezium','المربعي'],['Trapezoid','شبه المنحرف'],['Capitate','الكبير'],['Hamate','الكلابي'],['Metacarpal 1','المشط الأول'],['Metacarpal 2','المشط الثاني'],['Metacarpal 3','المشط الثالث'],['Metacarpal 4','المشط الرابع'],['Metacarpal 5','المشط الخامس'],['Proximal phalanx (thumb)','سلامية الإبهام القريبة'],['Proximal phalanx (index)','سلامية السبابة القريبة'],['Proximal phalanx (middle)','سلامية الوسطى القريبة'],['Proximal phalanx (ring)','سلامية البنصر القريبة'],['Proximal phalanx (little)','سلامية الخنصر القريبة'],['Middle phalanx (index)','سلامية السبابة الوسطى'],['Middle phalanx (middle)','سلامية الوسطى الوسطى'],['Middle phalanx (ring)','سلامية البنصر الوسطى'],['Middle phalanx (little)','سلامية الخنصر الوسطى'],['Distal phalanx (thumb)','سلامية الإبهام البعيدة'],['Distal phalanx (index)','سلامية السبابة البعيدة'],['Distal phalanx (middle)','سلامية الوسطى البعيدة'],['Distal phalanx (ring)','سلامية البنصر البعيدة'],['Distal phalanx (little)','سلامية الخنصر البعيدة']],pins:[
- ['Scaphoid','القاربي',[.13,.3,.95],'Proximal row, lateral to medial first; articulates with the radius.',12],
- ['Lunate','الهلالي',[.33,.3,.94],'Proximal row; articulates with the radius.',12],
- ['Triquetrum','المثلثي',[.44,.27,.84],'Proximal row; does not articulate with the radius.',12],
- ['Pisiform','الحمصي',[.45,.18,.8],'Sesamoid bone in the flexor carpi ulnaris tendon; only proximal carpal not articulating with the radius.',13],
- ['Trapezium','المربعي',[-.02,.2,.86],'Distal row; articulates with the first metacarpal at the thumb saddle joint.',12],
- ['Trapezoid','شبه المنحرف',[.06,.29,.74],'Distal row, second from lateral.',12],
- ['Capitate','الكبير',[.19,.3,.8],'Largest carpal bone, centre of the wrist.',12],
- ['Hamate','الكلابي',[.34,.24,.76],'Distal row, medial; its hook (hamulus) points palmarly.',12],
- ['Metacarpals','عظام المشط',[.1,.22,.25],'Five metacarpals form the palm; heads form the knuckles.',-1],
- ['Phalanges','السلاميات',[.05,-.05,-.45],'Fourteen phalanges: two in the thumb, three in each finger.',-1]]}};
-var V3={data:{},gl:null,parts:[],yaw:0,pitch:0,dist:3.4,vel:[0,0],auto:false,quiz:false,quizIdx:-1,quizScore:0,quizDone:0,sel:-1,explode:0,raf:0,station:null};
+ ['Scaphoid','القاربي',[0.144,0.375,0.944],'Proximal row, lateral to medial first; articulates with the radius.',12,[0,-1,0.2],0],
+ ['Lunate','الهلالي',[0.326,0.334,0.929],'Proximal row; articulates with the radius.',12,[0,-1,0.2],1],
+ ['Triquetrum','المثلثي',[0.417,0.305,0.834],'Proximal row; does not articulate with the radius.',12,[0,-1,0.2],2],
+ ['Pisiform','الحمصي',[0.441,0.192,0.802],'Sesamoid bone in the flexor carpi ulnaris tendon; only proximal carpal not articulating with the radius.',13,[0,-1,0.2],3],
+ ['Trapezium','المربعي',[-0.007,0.245,0.846],'Distal row; articulates with the first metacarpal at the thumb saddle joint.',12,[0,-1,0.2],4],
+ ['Trapezoid','شبه المنحرف',[0.054,0.307,0.748],'Distal row, second from lateral.',12,[0,-1,0.2],5],
+ ['Capitate','الكبير',[0.191,0.333,0.792],'Largest carpal bone, centre of the wrist.',12,[0,-1,0.2],6],
+ ['Hamate','الكلابي',[0.334,0.251,0.763],'Distal row, medial; its hook (hamulus) points palmarly.',12,[0,-1,0.2],7],
+ ['Metacarpals','عظام المشط',[0.108,0.287,0.23],'Five metacarpals form the palm; heads form the knuckles.',-1,[0,-1,0.2],10],
+ ['Phalanges','السلاميات',[0.074,-0.03,-0.461],'Fourteen phalanges: two in the thumb, three in each finger.',-1,[0,-1,0.2],15]]}};
+var SKEL_META=[{"name": "axial", "vOff": 0, "vCount": 18496, "iOff": 110976, "iCount": 59061, "i32": false, "center": [-0.003, 0.002, 0.621], "min": [-0.17, -0.124, -0.034], "max": [0.168, 0.151, 1.0]}, {"name": "clavicle", "vOff": 229098, "vCount": 583, "iOff": 232596, "iCount": 3438, "i32": false, "center": [-0.093, 0.008, 0.648], "min": [-0.171, -0.046, 0.616], "max": [-0.012, 0.062, 0.671]}, {"name": "scapula", "vOff": 239472, "vCount": 1104, "iOff": 246096, "iCount": 6597, "i32": false, "center": [-0.14, 0.073, 0.608], "min": [-0.195, 0.005, 0.47], "max": [-0.067, 0.132, 0.664]}, {"name": "humerus", "vOff": 259290, "vCount": 1084, "iOff": 265794, "iCount": 5997, "i32": false, "center": [-0.219, 0.04, 0.479], "min": [-0.283, 0.009, 0.289], "max": [-0.164, 0.066, 0.649]}, {"name": "radius-ulna", "vOff": 277788, "vCount": 888, "iOff": 283116, "iCount": 4518, "i32": false, "center": [-0.273, 0.023, 0.18], "min": [-0.328, -0.023, 0.026], "max": [-0.231, 0.073, 0.316]}, {"name": "hand", "vOff": 292152, "vCount": 1593, "iOff": 301710, "iCount": 7800, "i32": false, "center": [-0.314, -0.049, -0.07], "min": [-0.38, -0.103, -0.152], "max": [-0.257, -0.006, 0.017]}, {"name": "rest", "vOff": 317310, "vCount": 5680, "iOff": 351390, "iCount": 29997, "i32": false, "center": [0.064, -0.009, -0.505], "min": [-0.198, -0.151, -1.0], "max": [0.38, 0.132, 0.67]}];
+var SKEL_STATIONS=['clavicle','scapula','humerus','radius-ulna','hand'];
+var V3INIT={clavicle:[.12,.35,5.2],scapula:[3.14,3.0,3.9],humerus:[.2,.05,3.25],'radius-ulna':[.18,.05,3.25],hand:[.12,.05,3.35]};
+var V3DEF={clavicle:0,scapula:0,humerus:1,'radius-ulna':0,hand:0};
+var V3={mode:'skeleton',skel:null,detail:null,data:{},gl:null,parts:[],yaw:0,pitch:0,dist:3.55,f:2.6,labels:true,vel:[0,0],auto:false,quiz:false,quizIdx:-1,quizScore:0,quizDone:0,sel:0,labelIdx:0,explode:0,explodeTarget:0,anim:false,animT:0,tour:-1,tourTimer:0,tourAnim:null,raf:0,station:null};
 function bone3dHtml(s){var st=curStation();if(!st||!BONE3D[st.id])return '<div class="card empty">ما في نموذج ثلاثي الأبعاد للمحطة دي</div>';
  var d=BONE3D[st.id];
- return '<div class="v3wrap"><div class="v3stage" id="v3stage"><canvas id="v3canvas"></canvas><div id="v3pins"></div>'+
+ var skel=V3.mode==='skeleton';
+ return '<div class="v3wrap"><div class="v3modebar"><button type="button" id="v3toSkel" class="'+(skel?'on':'')+'">الهيكل الكامل</button>'+
+ '<button type="button" id="v3toDetail" class="'+(!skel?'on':'')+'">فصل العظمة</button></div>'+
+ (skel?'<div class="v3skelnote">دي <b>'+esc(st.ar)+'</b> مظللة بالذهبي في مكانها بالهيكل. اضغطها عشان تفصلها وتشوف معالمها.</div>':'')+
+ '<div class="v3actions">'+(skel?'<button type="button" id="v3explodeBtn">تفكيك متحرك</button>':
+ '<button type="button" id="v3joint">'+({clavicle:'حركة الترقوة',scapula:'حركة لوح الكتف',humerus:'حركة الكتف', 'radius-ulna':'حركة الساعد',hand:'حركة الرسغ والأصابع'}[st.id]||'حركة المفصل')+'</button>'+
+ '<button type="button" id="v3tourBtn">جولة موجهة</button><button type="button" id="v3explodeBtn">تفكيك متحرك</button>')+'</div>'+
+ (skel?'':'<div class="v3labelbar" aria-label="تنقل المعالم"><button type="button" id="v3labelPrev">السابق</button><span id="v3labelPos"></span><button type="button" id="v3labelNext">التالي</button></div>')+
+ '<div class="v3stage" id="v3stage"><canvas id="v3canvas"></canvas><svg id="v3lines"></svg><div id="v3pins"></div>'+
+ '<div class="v3caption" id="v3caption" hidden></div>'+
  '<div class="v3load" id="v3load">جاري تحميل العظمة…</div>'+
- '<div class="v3hint">اسحب للتدوير · قرّب بإصبعين للتكبير · اضغط الدبوس</div></div>'+
+ '<div class="v3hint">اسحب يمين ويسار للتدوير · مرّر فوق وتحت للنزول بالصفحة</div></div>'+
+ (skel?'':'<div class="v3tourbar" id="v3tourbar" hidden><button type="button" id="v3tourPrev">السابق</button><span id="v3tourPos"></span><button type="button" id="v3tourNext">التالي</button><button type="button" id="v3tourStop">إيقاف الجولة</button></div>'+
  '<div class="v3views">'+[['front','أمامي'],['back','خلفي'],['lateral','وحشي'],['medial','إنسي'],['top','علوي'],['reset','إعادة ضبط']].map(function(v){return '<button type="button" data-v3view="'+v[0]+'">'+v[1]+'</button>';}).join('')+
- '<button type="button" id="v3auto">تدوير تلقائي</button><button type="button" id="v3quizBtn">وضع الاختبار</button></div>'+
+ '<button type="button" id="v3zin">تكبير +</button><button type="button" id="v3zout">تصغير −</button><button type="button" id="v3auto">تدوير تلقائي</button><button type="button" id="v3labelsBtn" class="on">الأسماء</button><button type="button" id="v3full">ملء الشاشة</button><button type="button" id="v3quizBtn">وضع الاختبار</button></div>'+
  '<div class="v3quiz" id="v3quiz" hidden></div>'+
  '<input class="v3search" id="v3search" type="search" placeholder="ابحث عن معلم… مثال: coracoid أو الغرابي">'+
  '<div class="v3chips" id="v3chips"></div>'+
- '<div class="v3info" id="v3info"><b>'+esc(st.ar)+'</b> <span class="en">'+esc(st.en)+'</span><p>اضغط أي دبوس ذهبي عشان يظهر اسم المَعلم وارتباطه من الشيت، وروابطه لبطاقته ومحاضرته.</p></div>'+
+ '<div class="v3info" id="v3info"><b>'+esc(st.ar)+'</b> <span class="en">'+esc(st.en)+'</span><p>يظهر اسم معلم واحد بس في المرة عشان ما تحصل زحمة. تنقّل بالسابق والتالي أو اختر من القائمة تحت، واضغط النقطة الصغيرة على العظمة.</p></div>')+
  (d.parts.length>1?'<div class="v3parts"><div class="v3pt">العظام — اعزل أو شفّف أو اخفِ</div><div id="v3partList"></div>'+
  '<label class="v3slider">تفكيك العظام <input type="range" id="v3explode" min="0" max="100" value="0"></label></div>':'')+
  '<div class="v3credit">النموذج: BodyParts3D, © The Database Center for Life Science — CC BY 4.0 · عظمة يمين، مخففة للهاتف</div></div>';}
 function v3mat(yaw,pitch){var cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch);
  return [cy,0,-sy, -sx*sy,cx,-sx*cy, cx*sy,sx,cx*cy];}
 function v3rot(m,p){return [m[0]*p[0]+m[1]*p[1]+m[2]*p[2],m[3]*p[0]+m[4]*p[1]+m[5]*p[2],m[6]*p[0]+m[7]*p[1]+m[8]*p[2]];}
-function init3d(){var st=curStation();if(!st)return;V3.station=st.id;V3.sel=-1;V3.quiz=false;V3.explode=0;
+function init3d(){var st=curStation();if(!st)return;if(V3.station!==st.id)V3.mode='skeleton';V3.station=st.id;V3.sel=V3DEF[st.id]||0;V3.labelIdx=V3DEF[st.id]||0;V3.quiz=false;V3.explode=0;V3.explodeTarget=0;V3.anim=false;V3.tour=-1;clearTimeout(V3.tourTimer);V3.detail=null;
  var canvas=document.getElementById('v3canvas');if(!canvas)return;
  var gl=canvas.getContext('webgl',{antialias:true,alpha:true});V3.gl=gl;
  if(!gl){document.getElementById('v3load').textContent='المتصفح دا ما بدعم WebGL.';return;}
- var vs='attribute vec3 p;attribute vec3 n;uniform mat3 R;uniform float D;uniform float AR;uniform vec3 OFF;varying vec3 N;varying vec3 WP;'+
- 'void main(){vec3 q=R*(p+OFF);N=R*n;WP=q;float f=2.6;gl_Position=vec4(q.x*f/AR,q.z*f,-(q.y+D)*.4,(q.y+D));}';
+ var vs='attribute vec3 p;attribute vec3 n;uniform mat3 R;uniform float D;uniform float AR;uniform vec3 OFF;uniform mat3 ROT;uniform vec3 PIVOT;varying vec3 N;varying vec3 WP;'+
+ 'void main(){vec3 q=R*((ROT*(p-PIVOT)+PIVOT)+OFF);N=R*(ROT*n);WP=q;float f=2.6;gl_Position=vec4(q.x*f/AR,q.z*f,1.5*(q.y+D)-3.,(q.y+D));}';
  var fs='precision mediump float;varying vec3 N;varying vec3 WP;uniform float ALPHA;uniform vec3 TINT;'+
- 'float hash(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}'+
  'void main(){vec3 n=normalize(N);if(!gl_FrontFacing)n=-n;'+
- 'vec3 L1=normalize(vec3(-.55,-.75,.85));vec3 L2=normalize(vec3(.7,-.25,-.4));vec3 L3=normalize(vec3(.1,.9,.35));'+
- 'float d1=max(dot(n,L1),0.);float d2=max(dot(n,L2),0.);float d3=max(dot(n,L3),0.);'+
- 'vec3 V=normalize(vec3(0.,-1.,.25));vec3 H=normalize(L1+V);float spec=pow(max(dot(n,H),0.),46.)*.34;'+
- 'float fres=pow(1.-abs(dot(n,V)),3.)*.22;'+
- 'float grain=.97+.05*hash(floor(WP*90.));float pore=smoothstep(.9,.99,hash(floor(WP*170.)))*.06;'+
- 'vec3 bone=TINT*grain-pore;'+
- 'vec3 col=bone*(.46+.82*d1)+bone*vec3(.75,.82,1.)*.22*d2+bone*vec3(1.,.82,.6)*.3*d3+spec+fres*vec3(1.,.9,.72);'+
+ 'vec3 L1=normalize(vec3(-.5,-.8,.75));vec3 L2=normalize(vec3(.75,-.35,-.3));vec3 L3=normalize(vec3(.15,.85,.3));'+
+ 'float wrap=max((dot(n,L1)+.45)/1.45,0.);float d1=wrap*wrap;'+
+ 'float d2=max(dot(n,L2),0.);float d3=max(dot(n,L3),0.);'+
+ 'vec3 V=normalize(vec3(0.,-1.,.22));vec3 H=normalize(L1+V);float spec=pow(max(dot(n,H),0.),60.)*.16;'+
+ 'float fres=pow(1.-abs(dot(n,V)),3.);'+
+ 'vec3 bone=TINT;'+
+ 'vec3 col=bone*(.34+.82*d1)+bone*vec3(.72,.8,1.)*.20*d2+bone*vec3(1.,.8,.58)*.34*d3+spec+fres*vec3(.55,.42,.30)*.5;'+
  'gl_FragColor=vec4(col,ALPHA);}';
  function sh(t,src){var s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s;}
  var prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));
  gl.linkProgram(prog);gl.useProgram(prog);V3.prog=prog;
  V3.loc={p:gl.getAttribLocation(prog,'p'),n:gl.getAttribLocation(prog,'n'),R:gl.getUniformLocation(prog,'R'),
   D:gl.getUniformLocation(prog,'D'),AR:gl.getUniformLocation(prog,'AR'),OFF:gl.getUniformLocation(prog,'OFF'),
-  ALPHA:gl.getUniformLocation(prog,'ALPHA'),TINT:gl.getUniformLocation(prog,'TINT')};
- gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
- v3bind(canvas);v3chips();v3partList();
- if(V3.data[st.id]){v3setup(V3.data[st.id]);}
- else{fetchCached(BASE+'assets/bones3d/'+BONE3D[st.id].file+'.bin.txt').then(function(b){return b.text();}).then(function(t){
+  ROT:gl.getUniformLocation(prog,'ROT'),PIVOT:gl.getUniformLocation(prog,'PIVOT'),ALPHA:gl.getUniformLocation(prog,'ALPHA'),TINT:gl.getUniformLocation(prog,'TINT')};
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.getExtension('OES_element_index_uint');gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ v3bind(canvas);if(V3.mode==='detail'){v3chips();v3partList();}
+ var file=V3.mode==='skeleton'?'skeleton':BONE3D[st.id].file;
+ if(V3.data[file]){v3setup(V3.data[file]);}
+ else{fetchCached(BASE+'assets/bones3d/'+file+'.bin.txt').then(function(b){return b.text();}).then(function(t){
    var bin=atob(t.replace(/\s/g,'')),bytes=new Uint8Array(bin.length);
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-   V3.data[st.id]=bytes.buffer;v3setup(bytes.buffer);
+   V3.data[file]=bytes.buffer;v3setup(bytes.buffer);
   }).catch(function(){var l=document.getElementById('v3load');if(l)l.textContent='تعذر تحميل النموذج — اتأكد من النت وحاول تاني.';});}}
 function v3setup(buf){var st=curStation(),d=BONE3D[st.id],gl=V3.gl;if(!gl||!d)return;
- var meta=window.BONE3D_META[st.id];V3.parts=[];
+ var meta=V3.mode==='skeleton'?{parts:SKEL_META}:window.BONE3D_META[st.id];V3.parts=[];
  meta.parts.forEach(function(pm,i){var q=new Int16Array(buf,pm.vOff,pm.vCount*3);
   var pos=new Float32Array(pm.vCount*3);for(var j=0;j<pos.length;j++)pos[j]=q[j]/16000;
-  var idx=pm.i32?new Uint32Array(buf,pm.iOff,pm.iCount):new Uint16Array(buf,pm.iOff,pm.iCount);
+  var rawIdx=pm.i32?new Uint32Array(buf,pm.iOff,pm.iCount):new Uint16Array(buf,pm.iOff,pm.iCount);
+  var weld={},remap=new Uint32Array(pm.vCount),wpos=[];
+  for(var vi=0;vi<pm.vCount;vi++){var key=Math.round(pos[vi*3]*4000)+','+Math.round(pos[vi*3+1]*4000)+','+Math.round(pos[vi*3+2]*4000);
+   if(weld[key]===undefined){weld[key]=wpos.length/3;wpos.push(pos[vi*3],pos[vi*3+1],pos[vi*3+2]);}remap[vi]=weld[key];}
+  pos=new Float32Array(wpos);
+  var idx=new Uint32Array(rawIdx.length);for(var ii=0;ii<rawIdx.length;ii++)idx[ii]=remap[rawIdx[ii]];
   var nor=new Float32Array(pos.length);
   for(var t=0;t<idx.length;t+=3){var a=idx[t]*3,b=idx[t+1]*3,c=idx[t+2]*3;
    var ux=pos[b]-pos[a],uy=pos[b+1]-pos[a+1],uz=pos[b+2]-pos[a+2];
@@ -1793,10 +1822,11 @@ function v3setup(buf){var st=curStation(),d=BONE3D[st.id],gl=V3.gl;if(!gl||!d)re
   for(var k=0;k<nor.length;k+=3){var l=Math.hypot(nor[k],nor[k+1],nor[k+2])||1;nor[k]/=l;nor[k+1]/=l;nor[k+2]/=l;}
   function bufOf(arr){var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);return b;}
   var ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
-  V3.parts.push({name:d.parts[i][0],ar:d.parts[i][1],pb:bufOf(pos),nb:bufOf(nor),ib:ib,count:idx.length,i32:pm.i32,
+  V3.parts.push({name:V3.mode==='skeleton'?pm.name:d.parts[i][0],ar:V3.mode==='skeleton'?pm.name:d.parts[i][1],pb:bufOf(pos),nb:bufOf(nor),ib:ib,count:idx.length,i32:true,
    center:pm.center,state:'show',alpha:1});});
  var load=document.getElementById('v3load');if(load)load.remove();
- V3.yaw=.28;V3.pitch=.1;V3.dist=3.4;v3draw();}
+ var iv=V3INIT[st.id]||[.25,.08,3.4];
+ V3.yaw=V3.mode==='skeleton'?0:iv[0];V3.pitch=V3.mode==='skeleton'?0:iv[1];V3.dist=V3.mode==='skeleton'?3.55:iv[2];v3draw();}
 function v3draw(){var canvas=document.getElementById('v3canvas');if(!canvas||!V3.gl)return;
  var gl=V3.gl,dpr=Math.min(window.devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;
  if(canvas.width!==w*dpr){canvas.width=w*dpr;canvas.height=h*dpr;}
@@ -1806,10 +1836,15 @@ function v3draw(){var canvas=document.getElementById('v3canvas');if(!canvas||!V3
  var order=V3.parts.map(function(p,i){return i;}).sort(function(a,b){
   return v3rot(m,V3.parts[b].center)[1]-v3rot(m,V3.parts[a].center)[1];});
  order.forEach(function(i){var p=V3.parts[i];if(p.state==='hide')return;
-  var off=p.center.map(function(c){return c*V3.explode*.55;});
+  var xf=v3xform(i),off=xf.off.slice();
+  if(V3.mode==='skeleton'){if(p.name===V3.station){var cl=Math.hypot(p.center[0],p.center[1],p.center[2])||1;
+    off=p.center.map(function(c){return c/cl*V3.explode*.55;});}}
+  else p.center.forEach(function(c,k){off[k]+=c*V3.explode*.4;});
   gl.uniform3fv(V3.loc.OFF,off);
+  gl.uniformMatrix3fv(V3.loc.ROT,false,[xf.m[0],xf.m[3],xf.m[6],xf.m[1],xf.m[4],xf.m[7],xf.m[2],xf.m[5],xf.m[8]]);
+  gl.uniform3fv(V3.loc.PIVOT,xf.pivot);
   gl.uniform1f(V3.loc.ALPHA,p.state==='fade'?.16:1);
-  gl.uniform3fv(V3.loc.TINT,V3.selPart===i?[1.02,.82,.62]:[.97,.89,.75]);
+  gl.uniform3fv(V3.loc.TINT,V3.mode==='skeleton'?(p.name===V3.station?[1.15,.72,.22]:[.78,.70,.58]):(V3.selPart===i?[1.02,.80,.55]:[.90,.80,.65]));
   gl.bindBuffer(gl.ARRAY_BUFFER,p.pb);gl.enableVertexAttribArray(V3.loc.p);gl.vertexAttribPointer(V3.loc.p,3,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ARRAY_BUFFER,p.nb);gl.enableVertexAttribArray(V3.loc.n);gl.vertexAttribPointer(V3.loc.n,3,gl.FLOAT,false,0,0);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,p.ib);
@@ -1818,16 +1853,60 @@ function v3draw(){var canvas=document.getElementById('v3canvas');if(!canvas||!V3
  gl.depthMask(true);v3pins(m,w,h);}
 function v3pins(m,w,h){var box=document.getElementById('v3pins');if(!box)return;
  var st=curStation(),d=BONE3D[st.id];if(!d)return;
- if(box.children.length!==d.pins.length){box.innerHTML=d.pins.map(function(pin,i){
-  return '<button type="button" class="v3pin" data-v3pin="'+i+'" aria-label="'+esc(pin[0])+'"><span>'+(i+1)+'</span></button>';}).join('');
-  box.querySelectorAll('[data-v3pin]').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();v3pick(Number(b.dataset.v3pin));};});}
- d.pins.forEach(function(pin,i){var el=box.children[i],q=v3rot(m,pin[2]),f=2.6/(V3.dist+q[1]);
-  var x=(.5+q[0]*f/(w/h)*.5)*w,y=(.5-q[2]*f*.5)*h;
-  var front=q[1]<.55;
-  el.style.transform='translate('+(x-15)+'px,'+(y-15)+'px)';
-  el.style.opacity=front?1:.14;el.style.pointerEvents=front?'auto':'none';
-  el.classList.toggle('on',V3.sel===i);});}
-function v3pick(i){var st=curStation(),s=curSheet(),d=BONE3D[st.id],pin=d.pins[i];
+ if(V3.mode==='skeleton'){var skey='skel:'+st.id;
+  if(box.dataset.key!==skey){box.dataset.key=skey;
+   box.innerHTML=SKEL_STATIONS.map(function(id,i){var cur=id===st.id;
+    var nm=stations().filter(function(x){return x.id===id;})[0];
+    return '<button type="button" class="v3pin v3skelpin'+(cur?' on':'')+'" data-v3skel="'+i+'" aria-label="'+esc(nm?nm.ar:id)+'"></button>'+
+    (cur&&nm?'<button type="button" class="v3label v3skellabel" data-v3skel="'+i+'"><b class="en">'+esc(nm.en)+'</b><span>'+esc(nm.ar)+' — اضغطها</span></button>':'');}).join('');
+   box.querySelectorAll('[data-v3skel]').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();
+    var id=SKEL_STATIONS[Number(b.dataset.v3skel)];
+    if(id===st.id){V3.mode='detail';render();}
+    else{var idx=stations().findIndex(function(x){return x.id===id;});if(idx>=0){openStation(idx);view.tool='bone3d';V3.mode='detail';render();}}};});}
+  var svg2=document.getElementById('v3lines');var lines2='';
+  SKEL_STATIONS.forEach(function(id,i){var part=V3.parts.filter(function(p){return p.name===id;})[0];if(!part)return;
+   var q=v3rot(m,part.center),f=V3.f/(V3.dist+q[1]);
+   var x=(.5+q[0]*f/(w/h)*.5)*w,y=(.5-q[2]*f*.5)*h;
+   var el=box.querySelector('.v3skelpin[data-v3skel="'+i+'"]');
+   if(el){el.style.transform='translate('+x+'px,'+y+'px)';el.style.opacity=q[1]<.3?1:.25;}
+   if(id===st.id){var lab=box.querySelector('.v3skellabel');
+    if(lab){var lx=x<w/2?Math.min(x+18,w-128):Math.max(6,x-128),ly=Math.max(8,y-58);
+     lab.style.transform='translate('+lx+'px,'+ly+'px)';
+     lines2='<line x1="'+(lx+55)+'" y1="'+(ly+37)+'" x2="'+x+'" y2="'+y+'" stroke="#ffcf4d" stroke-width="2.2"/>';}}});
+  if(svg2){svg2.setAttribute('viewBox','0 0 '+w+' '+h);svg2.innerHTML=lines2;}
+  return;}
+ var cur=Math.max(0,Math.min(d.pins.length-1,V3.labelIdx||0));V3.labelIdx=cur;
+ var key=st.id+':'+(V3.quiz?'q':'n')+':'+(V3.labels?'l':'h')+':'+cur;
+ box.classList.toggle('quiz',!!V3.quiz);
+ if(box.dataset.key!==key){box.dataset.key=key;
+  box.innerHTML=d.pins.map(function(pin,i){
+   var lab=(!V3.quiz&&V3.labels&&i===cur)?'<button type="button" class="v3label" data-v3label="'+i+'" aria-label="'+esc(pin[0])+'"><b class="en">'+esc(pin[0])+'</b><span>'+esc(pin[1])+'</span></button>':'';
+   return '<button type="button" class="v3pin" data-v3pin="'+i+'" aria-label="'+esc(pin[0])+'"></button>'+lab;}).join('');
+  box.querySelectorAll('[data-v3pin],[data-v3label]').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();v3pick(Number(b.dataset.v3pin||b.dataset.v3label),true);};});}
+ var posEl=document.getElementById('v3labelPos');
+ if(posEl)posEl.innerHTML='<b class="en">'+esc(d.pins[cur][0])+'</b><span>'+esc(d.pins[cur][1])+' · '+(cur+1)+' / '+d.pins.length+'</span>';
+ var svg=document.getElementById('v3lines');
+ var items=d.pins.map(function(pin,i){var pc=v3pinPos(pin),q=v3rot(m,pc),f=V3.f/(V3.dist+q[1]);
+  var rf=v3rot(m,v3rot(v3xform(pin[6]).m,pin[5]));
+  return {i:i,q:q,rf:rf,x:(.5+q[0]*f/(w/h)*.5)*w,y:(.5-q[2]*f*.5)*h};});
+ var lines='';
+ items.forEach(function(it){var pinEl=box.querySelector('[data-v3pin="'+it.i+'"]');
+  var vis=it.rf[1]<.02;
+  if(pinEl){pinEl.style.transform='translate('+it.x+'px,'+it.y+'px)';
+   pinEl.style.opacity=vis?1:0;pinEl.style.pointerEvents=vis?'auto':'none';
+   pinEl.classList.toggle('on',!V3.quiz&&it.i===cur);}
+  if(!V3.quiz&&V3.labels&&it.i===cur){var lab=box.querySelector('[data-v3label="'+it.i+'"]');
+   if(lab){var LW=140,LH=62;
+    var lx=it.x<w/2?Math.min(it.x+18,w-LW-6):Math.max(6,it.x-LW-18);
+    var ly=Math.max(8,Math.min(it.y-LH/2,h-LH-34));
+    lab.style.transform='translate('+lx+'px,'+ly+'px)';
+    lab.style.opacity=vis?1:0;lab.style.pointerEvents=vis?'auto':'none';
+    lab.classList.add('on');
+    if(vis){var ex=it.x>=lx+70?lx+140:lx,ey=ly+31;
+     lines='<line x1="'+ex+'" y1="'+ey+'" x2="'+it.x+'" y2="'+it.y+'" stroke="#ffcf4d" stroke-width="2.6"/><circle cx="'+ex+'" cy="'+ey+'" r="3.2" fill="#ffcf4d"/>';}}}
+ });
+ if(svg){svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=lines;}}
+function v3pick(i,face){var st=curStation(),s=curSheet(),d=BONE3D[st.id];i=((i%d.pins.length)+d.pins.length)%d.pins.length;var pin=d.pins[i];V3.labelIdx=i;if(face&&!V3.quiz)v3face(pin,false);
  if(V3.quiz){var box=document.getElementById('v3quiz');
   if(i===V3.quizIdx){V3.quizScore++;V3.quizDone++;box.innerHTML='<b>صح ✓</b> '+esc(pin[0])+' — '+esc(pin[1])+' · نتيجتك '+V3.quizScore+'/'+V3.quizDone+' <button type="button" id="v3qNext">البعدو</button> <button type="button" id="v3qEnd">إنهاء</button>';}
   else{V3.quizDone++;box.innerHTML='<b>غلط.</b> دا '+esc(pin[0])+' — '+esc(pin[1])+'. المطلوب كان '+esc(d.pins[V3.quizIdx][0])+' · نتيجتك '+V3.quizScore+'/'+V3.quizDone+' <button type="button" id="v3qNext">البعدو</button> <button type="button" id="v3qEnd">إنهاء</button>';}
@@ -1845,9 +1924,9 @@ function v3chips(filter){var box=document.getElementById('v3chips');if(!box)retu
  var st=curStation(),d=BONE3D[st.id];filter=(filter||'').toLowerCase();
  box.innerHTML=d.pins.map(function(pin,i){
   if(filter&&pin[0].toLowerCase().indexOf(filter)<0&&pin[1].indexOf(filter)<0)return '';
-  return '<button type="button" data-v3chip="'+i+'" class="'+(V3.sel===i?'on':'')+'">'+(V3.quiz?(i+1):esc(pin[0]))+'</button>';}).join('')||
+  return V3.quiz?'':'<button type="button" data-v3chip="'+i+'" class="'+(V3.sel===i?'on':'')+'">'+esc(pin[0])+' · '+esc(pin[1])+'</button>';}).join('')||
   '<span class="note">ما في معلم بالاسم دا</span>';
- box.querySelectorAll('[data-v3chip]').forEach(function(b){b.onclick=function(){v3pick(Number(b.dataset.v3chip));};});}
+ box.querySelectorAll('[data-v3chip]').forEach(function(b){b.onclick=function(){if(V3.tour>=0)v3tourStop();v3pick(Number(b.dataset.v3chip),true);};});}
 function v3partList(){var box=document.getElementById('v3partList');if(!box)return;
  var st=curStation(),d=BONE3D[st.id];
  box.innerHTML=d.parts.map(function(p,i){
@@ -1862,35 +1941,122 @@ function v3partList(){var box=document.getElementById('v3partList');if(!box)retu
   v3draw();};});
  var all=document.getElementById('v3showAll');if(all)all.onclick=function(){V3.parts.forEach(function(p){p.state='show';});V3.selPart=-1;v3draw();};}
 function v3quizNext(){var st=curStation(),d=BONE3D[st.id];
- V3.quizIdx=Math.floor(Math.random()*d.pins.length);V3.sel=-1;
+ V3.quizIdx=Math.floor(Math.random()*d.pins.length);V3.sel=-1;v3face(d.pins[V3.quizIdx],true);
  var box=document.getElementById('v3quiz');box.hidden=false;
  box.innerHTML='اضغط على العظمة: <b class="en">'+esc(d.pins[V3.quizIdx][0])+'</b> — '+esc(d.pins[V3.quizIdx][1])+' · نتيجتك '+V3.quizScore+'/'+V3.quizDone;
  v3chips();v3draw();}
 function v3quizEnd(){V3.quiz=false;var box=document.getElementById('v3quiz');
  box.innerHTML='خلص الاختبار: نتيجتك <b>'+V3.quizScore+'/'+V3.quizDone+'</b> ✓';
  var b=document.getElementById('v3quizBtn');if(b)b.classList.remove('on');v3chips();}
+
+function v3rotX(a){var c=Math.cos(a),s=Math.sin(a);return [1,0,0,0,c,-s,0,s,c];}
+function v3rotY(a){var c=Math.cos(a),s=Math.sin(a);return [c,0,s,0,1,0,-s,0,c];}
+function v3rotZ(a){var c=Math.cos(a),s=Math.sin(a);return [c,-s,0,s,c,0,0,0,1];}
+function v3mul(a,b){var o=[];for(var r=0;r<3;r++)for(var c=0;c<3;c++)o.push(a[r*3]*b[c]+a[r*3+1]*b[3+c]+a[r*3+2]*b[6+c]);return o;}
+var V3I=[1,0,0,0,1,0,0,0,1];
+function v3xform(i){var I={m:V3I,pivot:[0,0,0],off:[0,0,0]};
+ if(V3.mode!=='detail'||!V3.anim)return I;
+ var t=V3.animT,sn=Math.sin(t*2.2),cyc=(1-Math.cos(t*2.2))/2,st=V3.station;
+ if(st==='clavicle')return {m:v3rotY(.3*cyc),pivot:[.9,-.45,0],off:[0,0,0]};
+ if(st==='scapula')return {m:v3rotY(.34*cyc),pivot:[-.6,0,.7],off:[0,0,0]};
+ if(st==='humerus')return {m:v3rotY(-.8*cyc),pivot:[.12,0,.93],off:[0,0,0]};
+ if(st==='radius-ulna'){if(i!==0)return I;return {m:v3rotZ(.95*sn),pivot:[.12,0,0],off:[0,0,0]};}
+ if(st==='hand'){var wrist=v3rotX(-.3*sn),wp=[0,.35,.95];
+  if(i<13)return {m:wrist,pivot:wp,off:[0,0,0]};
+  var row=i<18?0:(i<22?1:2),cen=(V3.parts[i]||{}).center||[0,0,0];
+  var curl=v3rotX(-(.38+row*.22)*cyc),cp=[cen[0],cen[1],cen[2]+.17],rot=v3mul(wrist,curl);
+  var ccp=v3rot(curl,cp),inner=[cp[0]-ccp[0]-wp[0],cp[1]-ccp[1]-wp[1],cp[2]-ccp[2]-wp[2]];
+  var wi=v3rot(wrist,inner),rwp=v3rot(rot,wp);
+  return {m:rot,pivot:wp,off:[wi[0]+rwp[0],wi[1]+rwp[1],wi[2]+rwp[2]]};}
+ return I;}
+function v3pinPos(pin){var xf=v3xform(pin[6]),p=pin[2];
+ var q=v3rot(xf.m,[p[0]-xf.pivot[0],p[1]-xf.pivot[1],p[2]-xf.pivot[2]]);
+ var base=[q[0]+xf.pivot[0]+xf.off[0],q[1]+xf.pivot[1]+xf.off[1],q[2]+xf.pivot[2]+xf.off[2]];
+ if(V3.mode==='detail'&&V3.parts[pin[6]]){var c=V3.parts[pin[6]].center;
+  base=[base[0]+c[0]*V3.explode*.4,base[1]+c[1]*V3.explode*.4,base[2]+c[2]*V3.explode*.4];}
+ return base;}
+function v3face(pin,instant){var best=null;
+ for(var yaw=-Math.PI;yaw<Math.PI;yaw+=.12)for(var pitch=-3.1;pitch<=3.1;pitch+=.12){
+  var m=v3mat(yaw,pitch),rf=v3rot(m,pin[5]),q=v3rot(m,pin[2]);
+  var score=-rf[1]-.25*Math.abs(q[0])-.15*Math.abs(q[2]);
+  if(!best||score>best[0])best=[score,yaw,pitch];}
+ if(instant){V3.yaw=best[1];V3.pitch=best[2];return;}
+ var y0=V3.yaw,p0=V3.pitch,dy=best[1]-y0;
+ while(dy>Math.PI)dy-=2*Math.PI;while(dy<-Math.PI)dy+=2*Math.PI;
+ V3.tourAnim={t0:performance.now(),y0:y0,p0:p0,dy:dy,dp:best[2]-p0};v3loop();}
+function v3loop(){if(V3.raf)return;var last=performance.now();
+ var step=function(now){V3.raf=0;if(!document.getElementById('v3canvas'))return;
+  var dt=Math.min(.05,(now-last)/1000);last=now;var busy=false;
+  if(V3.anim){V3.animT+=dt;busy=true;}
+  if(Math.abs(V3.explode-V3.explodeTarget)>.003){V3.explode+=(V3.explodeTarget-V3.explode)*Math.min(1,dt*3.2);busy=true;
+   var ex=document.getElementById('v3explode');if(ex)ex.value=V3.explode*100;}
+  if(V3.tourAnim){var k=Math.min(1,(now-V3.tourAnim.t0)/900),e=1-Math.pow(1-k,3);
+   V3.yaw=V3.tourAnim.y0+V3.tourAnim.dy*e;V3.pitch=V3.tourAnim.p0+V3.tourAnim.dp*e;
+   if(k>=1)V3.tourAnim=null;else busy=true;}
+  v3draw();
+  if(busy||V3.anim)V3.raf=requestAnimationFrame(step);};
+ V3.raf=requestAnimationFrame(step);}
+function v3tourGo(i){var st=curStation(),d=BONE3D[st.id];
+ V3.tour=((i%d.pins.length)+d.pins.length)%d.pins.length;
+ var pin=d.pins[V3.tour],bar=document.getElementById('v3tourbar'),cap=document.getElementById('v3caption');
+ if(bar)bar.hidden=false;
+ var pos=document.getElementById('v3tourPos');if(pos)pos.textContent=(V3.tour+1)+' / '+d.pins.length;
+ if(cap){cap.hidden=false;cap.innerHTML='<b class="en">'+esc(pin[0])+'</b><span>'+esc(pin[1])+'</span>';}
+ v3face(pin,false);v3pick(V3.tour);
+ clearTimeout(V3.tourTimer);
+ V3.tourTimer=setTimeout(function(){if(V3.tour>=0)v3tourGo(V3.tour+1);},4200);}
+function v3tourStop(){V3.tour=-1;clearTimeout(V3.tourTimer);
+ var bar=document.getElementById('v3tourbar'),cap=document.getElementById('v3caption');
+ if(bar)bar.hidden=true;if(cap)cap.hidden=true;
+ var b=document.getElementById('v3tourBtn');if(b)b.classList.remove('on');}
 function v3bind(canvas){var pts={},last=null,pinch=0,moved=0;
- canvas.style.touchAction='none';
- canvas.onpointerdown=function(e){canvas.setPointerCapture(e.pointerId);pts[e.pointerId]=[e.clientX,e.clientY];last=[e.clientX,e.clientY];moved=0;V3.vel=[0,0];};
- canvas.onpointermove=function(e){if(!pts[e.pointerId])return;pts[e.pointerId]=[e.clientX,e.clientY];
+ var ts=document.getElementById('v3toSkel'),td=document.getElementById('v3toDetail');
+ if(ts)ts.onclick=function(){V3.mode='skeleton';render();};
+ if(td)td.onclick=function(){V3.mode='detail';render();};
+ canvas.style.touchAction='pan-y';
+ var jb=document.getElementById('v3joint');
+ if(jb)jb.onclick=function(){V3.anim=!V3.anim;jb.classList.toggle('on',V3.anim);
+  jb.textContent=(V3.anim?'إيقاف ':'')+jb.textContent.replace('إيقاف ','');if(V3.anim)v3loop();else v3draw();};
+ var tb=document.getElementById('v3tourBtn');
+ if(tb)tb.onclick=function(){if(V3.tour>=0){v3tourStop();return;}tb.classList.add('on');v3tourGo(0);};
+ var tn=document.getElementById('v3tourNext'),tp=document.getElementById('v3tourPrev'),tst=document.getElementById('v3tourStop');
+ if(tn)tn.onclick=function(){v3tourGo(V3.tour+1);};
+ if(tp)tp.onclick=function(){v3tourGo(V3.tour-1);};
+ if(tst)tst.onclick=v3tourStop;
+ var lprev=document.getElementById('v3labelPrev'),lnext=document.getElementById('v3labelNext');
+ function labelNav(delta){if(V3.tour>=0)v3tourStop();V3.labels=true;var lb2=document.getElementById('v3labelsBtn');if(lb2)lb2.classList.add('on');v3pick((V3.labelIdx||0)+delta,true);}
+ if(lprev)lprev.onclick=function(){labelNav(-1);};
+ if(lnext)lnext.onclick=function(){labelNav(1);}
+ var eb=document.getElementById('v3explodeBtn');
+ if(eb)eb.onclick=function(){
+  if(V3.mode==='detail'&&BONE3D[V3.station].parts.length===1){V3.mode='skeleton';V3.explodeTarget=1;render();
+   setTimeout(function(){var b2=document.getElementById('v3explodeBtn');if(b2)b2.classList.add('on');v3loop();},60);return;}
+  V3.explodeTarget=V3.explodeTarget>0?0:1;eb.classList.toggle('on',V3.explodeTarget>0);v3loop();};
+ canvas.onpointerdown=function(e){if(V3.tour>=0)v3tourStop();canvas.setPointerCapture(e.pointerId);pts[e.pointerId]=[e.clientX,e.clientY];last=[e.clientX,e.clientY];moved=0;V3.vel=[0,0];};
+ canvas.onpointermove=function(e){if(!pts[e.pointerId])return;
+  if(Object.keys(pts).length===1&&last&&Math.abs(e.clientY-last[1])>Math.abs(e.clientX-last[0])*1.6&&moved<14){return;}
+  pts[e.pointerId]=[e.clientX,e.clientY];
   var ids=Object.keys(pts);
   if(ids.length===2){var a=pts[ids[0]],b=pts[ids[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);
    if(pinch)V3.dist=Math.max(1.7,Math.min(6,V3.dist*pinch/d));pinch=d;v3draw();return;}
   if(!last)return;var dx=e.clientX-last[0],dy=e.clientY-last[1];last=[e.clientX,e.clientY];
-  moved+=Math.abs(dx)+Math.abs(dy);V3.yaw+=dx*.012;V3.pitch=Math.max(-1.4,Math.min(1.4,V3.pitch+dy*.01));
+  moved+=Math.abs(dx)+Math.abs(dy);V3.yaw+=dx*.012;V3.pitch=Math.max(-3.1,Math.min(3.1,V3.pitch+dy*.01));
   V3.vel=[Math.max(-.06,Math.min(.06,dx*.004)),Math.max(-.04,Math.min(.04,dy*.003))];v3draw();};
  function up(e){delete pts[e.pointerId];pinch=0;last=null;
-  if(Math.abs(V3.vel[0])>.004){var step=function(){V3.yaw+=V3.vel[0];V3.pitch=Math.max(-1.4,Math.min(1.4,V3.pitch+V3.vel[1]));
+  if(Math.abs(V3.vel[0])>.004){var step=function(){V3.yaw+=V3.vel[0];V3.pitch=Math.max(-3.1,Math.min(3.1,V3.pitch+V3.vel[1]));
    V3.vel=[V3.vel[0]*.93,V3.vel[1]*.93];v3draw();
    if(Math.abs(V3.vel[0])>.0006&&document.getElementById('v3canvas'))requestAnimationFrame(step);};requestAnimationFrame(step);}}
  canvas.onpointerup=up;canvas.onpointercancel=up;
  canvas.onwheel=function(e){e.preventDefault();V3.dist=Math.max(1.7,Math.min(6,V3.dist*(e.deltaY>0?1.09:.92)));v3draw();};
  document.querySelectorAll('[data-v3view]').forEach(function(b){b.onclick=function(){
   var v=b.dataset.v3view;
-  if(v==='front'){V3.yaw=0;V3.pitch=0;}else if(v==='back'){V3.yaw=Math.PI;V3.pitch=0;}
+  if(v==='front'){V3.yaw=0;V3.pitch=0;}else if(v==='back'){V3.yaw=Math.PI;V3.pitch=Math.PI;}
   else if(v==='lateral'){V3.yaw=-Math.PI/2;V3.pitch=0;}else if(v==='medial'){V3.yaw=Math.PI/2;V3.pitch=0;}
-  else if(v==='top'){V3.yaw=0;V3.pitch=1.35;}else{V3.yaw=.28;V3.pitch=.1;V3.dist=3.4;}
+  else if(v==='top'){V3.yaw=0;V3.pitch=1.35;}else{var iv=V3INIT[V3.station]||[.25,.08,3.4];V3.yaw=iv[0];V3.pitch=iv[1];V3.dist=iv[2];}
   v3draw();};});
+ var zin=document.getElementById('v3zin'),zout=document.getElementById('v3zout');
+ if(zin)zin.onclick=function(){V3.dist=Math.max(1.7,V3.dist*.85);v3draw();};
+ if(zout)zout.onclick=function(){V3.dist=Math.min(6,V3.dist*1.18);v3draw();};
  var auto=document.getElementById('v3auto');
  if(auto)auto.onclick=function(){V3.auto=!V3.auto;auto.classList.toggle('on',V3.auto);
   if(V3.auto){var spin=function(){if(!V3.auto||!document.getElementById('v3canvas'))return;V3.yaw+=.014;v3draw();requestAnimationFrame(spin);};requestAnimationFrame(spin);}};
@@ -1898,8 +2064,14 @@ function v3bind(canvas){var pts={},last=null,pinch=0,moved=0;
  if(qb)qb.onclick=function(){if(V3.quiz){v3quizEnd();return;}V3.quiz=true;V3.quizScore=0;V3.quizDone=0;qb.classList.add('on');v3quizNext();};
  var search=document.getElementById('v3search');
  if(search)search.oninput=function(){v3chips(search.value);};
+ var lb=document.getElementById('v3labelsBtn');
+ if(lb)lb.onclick=function(){V3.labels=!V3.labels;lb.classList.toggle('on',V3.labels);v3draw();};
+ var fu=document.getElementById('v3full');
+ if(fu)fu.onclick=function(){var stg=document.getElementById('v3stage');
+  if(document.fullscreenElement)document.exitFullscreen();
+  else if(stg.requestFullscreen)stg.requestFullscreen();setTimeout(v3draw,350);};
  var ex=document.getElementById('v3explode');
- if(ex)ex.oninput=function(){V3.explode=ex.value/100;v3draw();};}
+ if(ex)ex.oninput=function(){V3.explode=ex.value/100;V3.explodeTarget=V3.explode;v3draw();};}
 /* ===== Bindings ===== */
 function on(id,fn){var el=document.getElementById(id);if(el)el.onclick=fn;}
 function bind(){if(view.screen==='sheet'&&view.tool==='bone3d')init3d();
@@ -1980,3 +2152,7 @@ loadJson('basic-skill.json').then(function(d){BASIC=Array.isArray(d)?d:[];if(vie
 </script>
 </body>
 </html>
+
+.v3actions{display:flex;gap:8px;margin-bottom:10px}.v3actions button{flex:1;background:var(--burg);color:#fff;border:1.5px solid var(--burg);border-radius:11px;padding:12px 6px;font-weight:800;min-height:52px;font-size:.95rem}.v3actions button.on{background:var(--gold);border-color:var(--gold);color:#3a2405}
+.v3caption{position:absolute;bottom:12px;inset-inline:14px;z-index:6;background:rgba(255,250,238,.97);border:2px solid var(--gold);border-radius:13px;padding:10px 14px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none}.v3caption b{display:block;font-size:1.15rem;color:var(--burg)}.v3caption span{display:block;font-weight:800;color:#8a6a45}
+.v3tourbar{display:flex;gap:8px;align-items:center;margin-top:10px}.v3tourbar button{flex:1;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:10px 4px;font-weight:800;color:var(--burg);min-height:48px}.v3tourbar span{font-weight:800;color:var(--mut)}
