@@ -331,7 +331,7 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12
 .orderen2{color:var(--ink);font-weight:700;font-size:.95rem}
 
 .v3wrap{margin-top:12px}
-.v3stage{position:relative;height:min(78vh,620px);min-height:500px;border-radius:18px;overflow:hidden;border:1px solid #33424f;background:radial-gradient(ellipse 100% 78% at 50% 34%,#4a5a6b 0%,#2e3b49 55%,#1d2733 100%);box-shadow:inset 0 0 70px rgba(10,16,24,.45)}
+.v3stage{position:relative;height:min(78vh,620px);min-height:500px;border-radius:18px;overflow:hidden;border:1px solid #1c1c1c;background:#000}
 .v3stage::after{content:"";position:absolute;left:16%;right:16%;bottom:30px;height:36px;border-radius:50%;background:radial-gradient(ellipse,rgba(8,14,22,.5),transparent 70%)}
 #v3canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-y}
 .v3modebar{display:flex;gap:8px;margin-bottom:10px}.v3modebar button{flex:1;background:var(--paper);border:1.5px solid var(--line);border-radius:11px;padding:11px;font-weight:800;color:var(--burg);min-height:48px}.v3modebar button.on{background:var(--burg);color:#fff;border-color:var(--burg)}
@@ -340,23 +340,23 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12
 #v3lines{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 #v3pins{position:absolute;inset:0;z-index:4;pointer-events:none}#v3pins.quiz .v3pin{width:16px;height:16px;margin:-8px 0 0 -8px;opacity:1}
 .v3pin{position:absolute;top:0;left:0;width:10px;height:10px;margin:-5px 0 0 -5px;opacity:.82;border-radius:50%;border:2px solid #fff7e8;background:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.35),0 2px 7px rgba(0,0,0,.55);pointer-events:auto;padding:0;transition:opacity .18s}
-.v3pin.on{width:18px;height:18px;margin:-9px 0 0 -9px;opacity:1;background:#ffcf4d;box-shadow:0 0 0 6px rgba(255,207,77,.4),0 0 22px rgba(255,207,77,.9)}
+.v3pin.on{width:18px;height:18px;margin:-9px 0 0 -9px;opacity:1;background:#8dff2e;box-shadow:0 0 0 6px rgba(141,255,46,.35),0 0 22px rgba(141,255,46,.9)}
 .v3label{box-sizing:border-box;position:absolute;top:0;left:0;width:140px;pointer-events:auto;text-align:start;background:rgba(255,250,238,.96);border:1.5px solid #d9bd85;border-radius:10px;padding:6px 10px 7px;box-shadow:0 4px 14px rgba(0,0,0,.45);transition:opacity .18s;line-height:1.15}
 .v3label b{display:block;font-size:.9rem;color:#5b1f2a;letter-spacing:.01em}
 .v3label span{display:block;font-size:.82rem;font-weight:700;color:#8a6a45}
-.v3label.on{background:#ffdf8a;border-color:#c9a227}
+.v3label.on{background:#e9ffd2;border-color:#8dff2e}
 .v3load{position:absolute;inset:0;display:grid;place-items:center;color:#f3e2c2;font-weight:800;z-index:5}
 .v3hint{position:absolute;bottom:8px;inset-inline:0;text-align:center;color:rgba(243,226,194,.85);font-size:.78rem;font-weight:700;z-index:5;pointer-events:none;text-shadow:0 1px 4px #000}
 .v3wrap [hidden]{display:none!important}.v3labelbar{display:flex;gap:8px;align-items:stretch;margin-bottom:10px}.v3labelbar button{flex:0 0 68px;background:var(--paper);border:1.5px solid var(--line);border-radius:11px;padding:10px 4px;font-weight:800;color:var(--burg);min-height:54px}.v3labelbar span{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;background:#fdf3df;border:1.5px solid var(--goldsoft);border-radius:11px;padding:7px 8px;line-height:1.2}.v3labelbar span b{color:var(--burg);font-size:1rem}.v3labelbar span span{border:0;background:none;padding:0;font-weight:800;color:#8a6a45;font-size:.82rem}
-.v3stage.skel{background:radial-gradient(ellipse 100% 80% at 50% 38%,#4a5a6b 0%,#2e3b49 55%,#1d2733 100%)}
+.v3stage.skel{background:#000}
 .v3skelhead{position:absolute;top:18px;inset-inline:12px;z-index:6;text-align:center;pointer-events:none;text-shadow:0 3px 18px #000}
 .v3skelregion{color:#ff5a68;font-weight:900;letter-spacing:.24em;font-size:.72rem}
-.v3skelname{color:#62d9ff;font-weight:900;letter-spacing:.035em;font-size:clamp(2.15rem,11vw,3.6rem);line-height:1.02;text-shadow:0 0 24px rgba(55,190,255,.55),0 4px 18px #000}
+.v3skelname{color:#8dff2e;font-weight:900;letter-spacing:.035em;font-size:clamp(2.15rem,11vw,3.6rem);line-height:1.02;text-shadow:0 0 24px rgba(141,255,46,.45),0 4px 18px #000}
 .v3skelsub{display:flex;gap:9px;justify-content:center;align-items:baseline;color:#fff;font-size:1.05rem}.v3skelsub span{color:#c9d6df;font-weight:700}
 .v3skelpos{color:rgba(255,255,255,.62);font-weight:800;font-size:.78rem;margin-top:2px}
 .v3skelaccum{position:absolute;bottom:34px;inset-inline:10px;z-index:6;display:flex;gap:6px;overflow-x:auto;padding:4px 2px;scrollbar-width:none}.v3skelaccum::-webkit-scrollbar{display:none}
 .v3skelaccum button{flex:0 0 auto;display:flex;align-items:center;gap:6px;background:rgba(8,14,20,.78);color:#dce8ef;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 11px;font-weight:800;min-height:38px}
-.v3skelaccum button.on{border-color:#62d9ff;color:#fff;box-shadow:0 0 14px rgba(55,190,255,.45)}
+.v3skelaccum button.on{border-color:#8dff2e;color:#fff;box-shadow:0 0 14px rgba(141,255,46,.45)}
 .v3skelaccum i{width:10px;height:10px;border-radius:50%;display:block}
 .v3skelbar{display:flex;gap:8px;margin-top:10px}.v3skelbar button{flex:1;background:var(--paper);border:1.5px solid var(--line);border-radius:11px;padding:10px 4px;font-weight:800;color:var(--burg);min-height:52px}
 .v3skelbar #v3skelSeparate{background:var(--burg);color:#fff;border-color:var(--burg)}
@@ -392,7 +392,7 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12
 <div class="overlay" id="pickOverlay"><div class="pick"><h2>منو الداخل؟</h2><p>اختار اسمك عشان نقاطك وتقدمك يتحسبوا ليك انت.</p><button type="button" class="b1" onclick="pick('p1')">أنا مزن</button><button type="button" class="b2" onclick="pick('p2')">أنا محمد</button></div></div>
 <script>
 'use strict';
-var VERSION='2026-12-26-board31';
+var VERSION='2026-12-26-board32';
 var PUB=false;
 var BASE=PUB?'../':'';
 var KEY='musculo-challenge-v1';
@@ -1515,14 +1515,14 @@ var BONE3D={
 var SKEL_META=[{"name": "axial", "vOff": 0, "vCount": 18496, "iOff": 110976, "iCount": 59061, "i32": false, "center": [-0.003, 0.002, 0.621], "min": [-0.17, -0.124, -0.034], "max": [0.168, 0.151, 1.0]}, {"name": "clavicle", "vOff": 229098, "vCount": 583, "iOff": 232596, "iCount": 3438, "i32": false, "center": [-0.093, 0.008, 0.648], "min": [-0.171, -0.046, 0.616], "max": [-0.012, 0.062, 0.671]}, {"name": "scapula", "vOff": 239472, "vCount": 1104, "iOff": 246096, "iCount": 6597, "i32": false, "center": [-0.14, 0.073, 0.608], "min": [-0.195, 0.005, 0.47], "max": [-0.067, 0.132, 0.664]}, {"name": "humerus", "vOff": 259290, "vCount": 1084, "iOff": 265794, "iCount": 5997, "i32": false, "center": [-0.219, 0.04, 0.479], "min": [-0.283, 0.009, 0.289], "max": [-0.164, 0.066, 0.649]}, {"name": "radius-ulna", "vOff": 277788, "vCount": 888, "iOff": 283116, "iCount": 4518, "i32": false, "center": [-0.273, 0.023, 0.18], "min": [-0.328, -0.023, 0.026], "max": [-0.231, 0.073, 0.316]}, {"name": "hand", "vOff": 292152, "vCount": 1593, "iOff": 301710, "iCount": 7800, "i32": false, "center": [-0.314, -0.049, -0.07], "min": [-0.38, -0.103, -0.152], "max": [-0.257, -0.006, 0.017]}, {"name": "rest", "vOff": 317310, "vCount": 5680, "iOff": 351390, "iCount": 29997, "i32": false, "center": [0.064, -0.009, -0.505], "min": [-0.198, -0.151, -1.0], "max": [0.38, 0.132, 0.67]}];
 var SKEL_STATIONS=['clavicle','scapula','humerus','radius-ulna','hand'];
 var SKEL_TOUR=[
- {id:'clavicle',station:'clavicle',en:'CLAVICLE',ar:'الترقوة',pron:'KLAV-ih-kul',region:'SHOULDER GIRDLE',color:[.22,.62,1.05],center:[-0.093,0.008,0.648],dist:1.55,yaw:.08,pitch:.12},
- {id:'scapula',station:'scapula',en:'SCAPULA',ar:'لوح الكتف',pron:'SKAP-yuh-luh',region:'SHOULDER GIRDLE',color:[.22,.62,1.05],center:[-0.14,0.073,0.608],dist:1.75,yaw:.35,pitch:.08},
- {id:'humerus',station:'humerus',en:'HUMERUS',ar:'عظم العضد',pron:'HYOO-muh-rus',region:'ARM',color:[.22,.62,1.05],center:[-0.219,0.04,0.479],dist:2.15,yaw:.08,pitch:.05},
- {id:'radius',station:'radius-ulna',en:'RADIUS',ar:'الكعبرة',pron:'RAY-dee-us',region:'FOREARM · THUMB SIDE',color:[.22,.62,1.05],center:[-0.292,0.002,0.17],dist:2.05,yaw:.08,pitch:.05,label:0},
- {id:'ulna',station:'radius-ulna',en:'ULNA',ar:'الزند',pron:'UL-nuh',region:'FOREARM · LITTLE-FINGER SIDE',color:[.22,.62,1.05],center:[-0.254,0.04,0.18],dist:2.05,yaw:.08,pitch:.05,label:4},
- {id:'carpals',station:'hand',en:'CARPALS',ar:'عظام الرسغ',pron:'KAR-pulz',region:'WRIST · 8 BONES',color:[.22,.62,1.05],center:[-0.313,-0.035,-0.002],dist:1.25,yaw:.08,pitch:.05,label:0},
- {id:'metacarpals',station:'hand',en:'METACARPALS',ar:'عظام المشط',pron:'met-uh-KAR-pulz',region:'PALM · 5 BONES',color:[.22,.62,1.05],center:[-0.317,-0.055,-0.06],dist:1.3,yaw:.08,pitch:.05,label:8},
- {id:'phalanges',station:'hand',en:'PHALANGES',ar:'السلاميات',pron:'fuh-LAN-jeez',region:'FINGERS · 14 BONES',color:[.22,.62,1.05],center:[-0.314,-0.07,-0.118],dist:1.3,yaw:.08,pitch:.05,label:9}];
+ {id:'clavicle',station:'clavicle',en:'CLAVICLE',ar:'الترقوة',pron:'KLAV-ih-kul',region:'SHOULDER GIRDLE',color:[.55,1.0,.15],center:[-0.093,0.008,0.648],dist:1.55,yaw:.08,pitch:.12},
+ {id:'scapula',station:'scapula',en:'SCAPULA',ar:'لوح الكتف',pron:'SKAP-yuh-luh',region:'SHOULDER GIRDLE',color:[.55,1.0,.15],center:[-0.14,0.073,0.608],dist:1.75,yaw:.35,pitch:.08},
+ {id:'humerus',station:'humerus',en:'HUMERUS',ar:'عظم العضد',pron:'HYOO-muh-rus',region:'ARM',color:[.55,1.0,.15],center:[-0.219,0.04,0.479],dist:2.15,yaw:.08,pitch:.05},
+ {id:'radius',station:'radius-ulna',en:'RADIUS',ar:'الكعبرة',pron:'RAY-dee-us',region:'FOREARM · THUMB SIDE',color:[.55,1.0,.15],center:[-0.292,0.002,0.17],dist:2.05,yaw:.08,pitch:.05,label:0},
+ {id:'ulna',station:'radius-ulna',en:'ULNA',ar:'الزند',pron:'UL-nuh',region:'FOREARM · LITTLE-FINGER SIDE',color:[.55,1.0,.15],center:[-0.254,0.04,0.18],dist:2.05,yaw:.08,pitch:.05,label:4},
+ {id:'carpals',station:'hand',en:'CARPALS',ar:'عظام الرسغ',pron:'KAR-pulz',region:'WRIST · 8 BONES',color:[.55,1.0,.15],center:[-0.313,-0.035,-0.002],dist:1.25,yaw:.08,pitch:.05,label:0},
+ {id:'metacarpals',station:'hand',en:'METACARPALS',ar:'عظام المشط',pron:'met-uh-KAR-pulz',region:'PALM · 5 BONES',color:[.55,1.0,.15],center:[-0.317,-0.055,-0.06],dist:1.3,yaw:.08,pitch:.05,label:8},
+ {id:'phalanges',station:'hand',en:'PHALANGES',ar:'السلاميات',pron:'fuh-LAN-jeez',region:'FINGERS · 14 BONES',color:[.55,1.0,.15],center:[-0.314,-0.07,-0.118],dist:1.3,yaw:.08,pitch:.05,label:9}];
 var SKEL_STEP_OF={};SKEL_TOUR.forEach(function(x,i){SKEL_STEP_OF[x.id]=i;});
 function v3skelDefault(station){return {clavicle:0,scapula:1,humerus:2,'radius-ulna':3,hand:5}[station]||0;}
 var V3INIT={clavicle:[.12,.35,5.2],scapula:[3.14,3.0,3.9],humerus:[.2,.05,3.25],'radius-ulna':[.18,.05,3.25],hand:[.12,.05,3.35]};
@@ -1583,16 +1583,16 @@ function init3d(){var st=curStation();if(!st)return;if(V3.station!==st.id){if(!V
  'float wrap=pow(clamp((dot(n,L1)+.55)/1.55,0.,1.),1.6);' +
  'float sss=pow(clamp((dot(n,L1)+.9)/1.9,0.,1.),3.)*.35;' +
  'float d2=max(dot(n,L2),0.);float d3=max(dot(n,L3),0.);' +
- 'vec3 hemi=mix(vec3(.30,.32,.36),vec3(.58,.59,.60),n.z*.5+.5);' +
+ 'vec3 hemi=mix(vec3(.20,.19,.17),vec3(.48,.46,.42),n.z*.5+.5);' +
  'float rough=mix(.38,.72,grain2);' +
  'vec3 H=normalize(L1+V);float ndh=max(dot(n,H),0.);' +
  'float ggx=pow(ndh,mix(140.,18.,rough))*mix(.55,.12,rough);' +
  'vec3 H2=normalize(L2+V);float spec2=pow(max(dot(n,H2),0.),60.)*.10;' +
  'float fres=pow(1.-max(dot(n,V),0.),3.);' +
- 'vec3 env=mix(vec3(.22,.26,.32),vec3(.62,.66,.72),reflect(-V,n).z*.5+.5);' +
+ 'vec3 env=mix(vec3(.16,.15,.13),vec3(.52,.50,.46),reflect(-V,n).z*.5+.5);' +
  'float ao=.82+.18*smoothstep(.25,.75,grain);ao*=1.-pores*.14;' +
- 'vec3 col=albedo*(hemi+vec3(1.15,1.02,.86)*wrap*1.05+vec3(.45,.55,.75)*d2*.35+vec3(1.,.72,.48)*d3*.30+vec3(.85,.45,.30)*sss);' +
- 'col=col*ao+vec3(1.,.96,.90)*ggx+vec3(.7,.8,1.)*spec2+env*fres*.55;' +
+ 'vec3 col=albedo*(hemi+vec3(1.15,1.02,.86)*wrap*1.05+vec3(.55,.52,.46)*d2*.35+vec3(1.,.72,.48)*d3*.30+vec3(.85,.45,.30)*sss);' +
+ 'col=col*ao+vec3(1.,.96,.90)*ggx+vec3(.9,.88,.82)*spec2+env*fres*.55;' +
  'col=col/(col+.55)*1.22;' +
  'col=pow(col,vec3(.82));' +
  'gl_FragColor=vec4(col,ALPHA);}';
@@ -1730,21 +1730,21 @@ function v3draw(){var canvas=document.getElementById('v3canvas');if(!canvas||!V3
     var cl=Math.hypot(dv[0],dv[1],dv[2])||1;
     off=dv.map(function(c){return c/cl*V3.explode*.18;});}}
   else p.center.forEach(function(c,k){off[k]+=c*V3.explode*.4;});
-  var alpha=p.state==='fade'?.18:1,tint=V3.selPart===i?[.30,.68,1.22]:[1,1,1];
+  var alpha=p.state==='fade'?.18:1,tint=V3.selPart===i?[.42,1.30,.16]:[1,1,1];
   if(V3.assembly){
    if(i<13&&V3.asmLocked[i]){alpha=1;tint=[1,1,1];}
    else if(i===V3.asmIdx){var near=v3asmDist()<.16;
-    alpha=1;tint=near?[.35,1.02,.55]:[.30,.68,1.22];}
+    alpha=1;tint=[.42,1.30,.16];}
    else if(i<13){alpha=1;tint=[.88,.87,.85];}
    else{alpha=1;tint=[.92,.91,.89];}}
   else if(V3.mode==='skeleton'){var si=SKEL_STEP_OF[p.name];
    if(si===undefined){alpha=1;tint=[.94,.93,.90];}
-   else if(si===V3.skelIdx){alpha=1;tint=[.30,.68,1.22];}
+   else if(si===V3.skelIdx){alpha=1;tint=[.42,1.30,.16];}
    else if(si<V3.skelIdx){alpha=1;tint=[1,1,1];}
    else{alpha=1;tint=[.90,.89,.87];}}
   drawPart(p,off,alpha,tint,xf);
   if(V3.assembly&&i===V3.asmIdx&&i<13&&!V3.asmLocked[i])
-   drawPart(p,[0,0,0],.22,[.3,.68,1.22],xf);});
+   drawPart(p,[0,0,0],.22,[.42,1.30,.16],xf);});
  gl.depthMask(true);v3pins(m,w,h);}
 function v3pins(m,w,h){var box=document.getElementById('v3pins');if(!box)return;
  if(V3.assembly){if(box.dataset.key!=='asm'){box.dataset.key='asm';box.innerHTML='';}
@@ -1875,7 +1875,7 @@ function v3skelSeparate(){var step=SKEL_TOUR[V3.skelIdx];if(!step)return;
   if(idx<0)return;openStation(idx);view.tool='bone3d';V3.mode='detail';V3.keepDetail=true;render();}
  if(step.label!==undefined)setTimeout(function(){if(V3.mode==='detail')v3pick(step.label,true);},80);}
 
-var ASM_COLORS=[[.22,.62,1.05]];
+var ASM_COLORS=[[.55,1.0,.15]];
 var ASM_PRON=['SKAF-oyd','LOO-nayt','try-KWEE-trum','PIS-ih-form','truh-PEE-zee-um','TRAP-uh-zoyd','KAP-ih-tayt','HAY-mayt','met-uh-KAR-pul 1','met-uh-KAR-pul 2','met-uh-KAR-pul 3','met-uh-KAR-pul 4','met-uh-KAR-pul 5'];
 function v3asmDist(){var o=V3.asmOffsets[V3.asmIdx]||[0,0,0];return Math.hypot(o[0],o[2]);}
 function v3asmSpeak(){if(V3.asmIdx>=13)return;
