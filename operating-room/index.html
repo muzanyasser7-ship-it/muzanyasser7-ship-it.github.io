@@ -7,53 +7,53 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#071014;--panel:#0d1b22;--line:#1e3a44;--ink:#e8f2f0;--mut:#8fb3ad;--cyan:#37e0c8;--red:#ff5a5a;--amber:#ffb84d}
+html,body{overflow-y:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
-.wrap{max-width:480px;margin:0 auto;padding:14px 14px 28px}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--line);padding-bottom:10px}
-h1{font-size:24px;margin:0;letter-spacing:0}
-h1 small{display:block;font-size:12px;color:var(--cyan);letter-spacing:3px;direction:ltr;text-align:right}
-.monitor{background:#04100d;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:12px 0}
-.monitor .row{display:flex;gap:14px;align-items:center;direction:ltr}
-#pulse{font-size:30px;font-weight:800;color:var(--cyan);min-width:86px}
-#pulse small{font-size:11px;color:var(--mut)}
-#ecg{flex:1;height:44px;width:100%}
-.stats{display:flex;gap:8px;margin-top:8px}
-.stat{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px;text-align:center;font-size:13px;color:var(--mut)}
-.stat b{display:block;color:var(--ink);font-size:18px;direction:ltr}
-.casebar{display:flex;gap:6px;margin:12px 0}
+.wrap{max-width:480px;margin:0 auto;padding:10px 14px 24px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--line);padding-bottom:6px}
+h1{font-size:20px;margin:0}
+h1 small{display:inline;font-size:11px;color:var(--cyan);letter-spacing:2px;direction:ltr;margin-right:8px}
+.monitor{background:#04100d;border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:8px 0}
+.monitor .row{display:flex;gap:12px;align-items:center;direction:ltr}
+#pulse{font-size:24px;font-weight:800;color:var(--cyan);min-width:78px}
+#pulse small{font-size:10px;color:var(--mut)}
+#ecg{flex:1;height:32px;width:100%}
+.stats{display:flex;gap:8px;margin-top:4px}
+.stat{flex:1;text-align:center;font-size:12px;color:var(--mut)}
+.stat b{color:var(--ink);font-size:15px;direction:ltr;margin-right:5px}
+.casebar{display:flex;gap:6px;margin:8px 0}
 .casebar span{flex:1;height:6px;background:var(--line);border-radius:3px}
 .casebar span.on{background:var(--cyan)}
 .casebar span.boss.on{background:var(--amber)}
+.instruction{background:#2a1e08;border:2px solid var(--amber);color:#ffd9a0;border-radius:10px;padding:11px 12px;font-size:18px;font-weight:800;text-align:center;margin:0 0 10px;line-height:1.5}
 .stage{font-size:13px;color:var(--amber);letter-spacing:1px}
-h2{font-size:21px;margin:6px 0 4px}
-.story{color:var(--mut);font-size:15px;line-height:1.7;margin:0 0 12px}
+h2{font-size:20px;margin:4px 0}
+.story{color:var(--mut);font-size:14px;line-height:1.6;margin:0 0 8px}
 .story .en{direction:ltr;display:block;color:var(--ink);font-weight:600}
-.xray{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;aspect-ratio:4/5;touch-action:none}
+.xray{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;aspect-ratio:4/5;max-width:258px;margin:0 auto;touch-action:pan-y}
 .xray img{width:100%;height:100%;object-fit:cover;object-position:top;filter:invert(1) contrast(1.05);display:block;pointer-events:none}
-.hot{position:absolute;width:64px;height:64px;margin:-32px;border-radius:50%;border:2px dashed rgba(55,224,200,.0);background:transparent;cursor:pointer;padding:0}
+.hot{position:absolute;width:64px;height:64px;margin:-32px;border-radius:50%;border:2px dashed rgba(55,224,200,.0);background:transparent;cursor:pointer;padding:0;touch-action:manipulation}
 .hot:active{border-color:var(--cyan)}
 .hot.hit{border-color:var(--cyan);background:rgba(55,224,200,.18)}
 .hot.miss{border-color:var(--red);background:rgba(255,90,90,.18)}
 .target{position:absolute;width:74px;height:74px;margin:-37px;border-radius:50%;border:3px dashed var(--amber);animation:spin 7s linear infinite;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .frag{position:absolute;width:92px;padding:12px 6px;background:#12303a;border:2px solid var(--cyan);border-radius:10px;text-align:center;font-weight:700;direction:ltr;cursor:grab;touch-action:none;user-select:none;z-index:5;font-size:15px}
-.tray{position:relative;height:96px;background:var(--panel);border:1px dashed var(--line);border-radius:12px;margin-top:10px}
-.tray .frag{left:50%;top:16px;margin-left:-46px}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.opt{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:15px 10px;font-size:16px;font-weight:700;cursor:pointer;direction:ltr}
+.tray{position:relative;height:84px;background:var(--panel);border:1px dashed var(--line);border-radius:12px;margin-top:10px}
+.tray .frag{left:50%;top:14px;margin-left:-46px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.opt{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:14px 10px;font-size:16px;font-weight:700;cursor:pointer;direction:ltr;touch-action:manipulation}
 .opt.right{border-color:var(--cyan);background:#0d2f2a}
 .opt.wrong{border-color:var(--red);background:#33161a}
-.q{direction:ltr;text-align:left;font-size:18px;font-weight:700;line-height:1.5;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
-.stitches{display:flex;gap:8px;margin:14px 0;direction:ltr}
+.q{direction:ltr;text-align:left;font-size:18px;font-weight:700;line-height:1.5;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:10px}
+.stitches{display:flex;gap:8px;margin:12px 0;direction:ltr}
 .stitch{flex:1;height:12px;border:2px solid var(--line);border-radius:6px;position:relative;overflow:hidden}
 .stitch.done{background:var(--cyan)}
 .btn{display:block;width:100%;background:var(--cyan);color:#04231e;border:0;border-radius:10px;padding:16px;font-size:18px;font-weight:800;cursor:pointer;margin-top:16px;font-family:inherit}
-.btn.ghost{background:transparent;color:var(--cyan);border:1px solid var(--cyan)}
-.feedback{min-height:28px;text-align:center;font-weight:700;margin-top:12px;color:var(--amber)}
+.feedback{min-height:26px;text-align:center;font-weight:700;margin:6px 0;color:var(--amber);font-size:16px}
 .feedback .en{direction:ltr;display:block;color:var(--mut);font-weight:500;font-size:14px}
-.big{text-align:center;padding:34px 10px}
+.big{text-align:center;padding:26px 10px}
 .big .score{font-size:64px;font-weight:800;color:var(--cyan);direction:ltr}
-.hidden{display:none}
 .shake{animation:shk .35s}
 @keyframes shk{25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
 </style>
@@ -70,8 +70,8 @@ h2{font-size:21px;margin:6px 0 4px}
  </div>
 </div>
 <div class="casebar" id="casebar"></div>
-<main id="main"></main>
 <div class="feedback" id="fb"></div>
+<main id="main"></main>
 </div>
 <script>
 const $=s=>document.querySelector(s);
@@ -127,40 +127,40 @@ function xray(hots,target){
  (hots||[]).forEach(k=>{const p=SPOTS[k];h+='<button class="hot" data-spot="'+k+'" style="left:'+p[0]+'%;top:'+p[1]+'%" aria-label="'+k+'"></button>';});
  return h+'</div>';
 }
-function render(){bar();fb('');
+function ins(t){return '<div class="instruction">'+t+'</div>';}
+function render(){bar();fb('');window.scrollTo(0,0);
  const m=$('#main');
  if(S.phase==='start'){
-  m.innerHTML='<div class="big"><div class="stage">OPERATING ROOM</div><h2>المريض جاهز يا دكتورة</h2>'+
+  m.innerHTML=ins('اضغطي «ابدئي العملية»')+'<div class="big"><div class="stage">OPERATING ROOM</div><h2>المريض جاهز يا دكتورة</h2>'+
   '<p class="story">أربع حالات كسور من الشيتين، وبعدها الزعيم الأخير ضد الزمن.<span class="en">Diagnose. Operate. Suture. Keep the pulse alive.</span></p>'+
   '<button class="btn" id="startBtn">ابدئي العملية</button></div>';
   $('#startBtn').onclick=()=>{S.t0=Date.now();S.phase='diag';render();};return;
  }
  const c=CASES[S.case];
- if(S.phase==='diag'){
-  m.innerHTML='<div class="stage">المرحلة 1 — التشخيص</div><h2>'+c.title+'</h2><p class="story">'+c.en+'<span class="en">Tap the injury site on the X-ray.</span></p>'+
-   xray(['clavicle','humerus','elbow','wrist','hand']);
-  m.querySelectorAll('.hot').forEach(b=>b.onclick=()=>{
-   if(b.dataset.spot===c.spot){b.classList.add('hit');addScore(30);setPulse(2);fb('أصبتِ مكان الإصابة');setTimeout(()=>{S.phase='name';render();},650);}
-   else{b.classList.add('miss');setPulse(-9);fb('ما هنا، ركزي في الأشعة');m.classList.add('shake');setTimeout(()=>m.classList.remove('shake'),400);}
-  });return;
- }
- if(S.phase==='name'){
-  m.innerHTML='<div class="stage">المرحلة 1 — التشخيص</div><h2>العظمة المصابة؟</h2>'+xray([],c.spot)+
+ if(S.phase==='diag'||S.phase==='name'){
+  m.innerHTML=ins('اضغطي على مكان الإصابة في الأشعة، أو اختاري اسم العظمة')+
+   '<div class="stage">المرحلة 1 — التشخيص</div><h2>'+c.title+'</h2><p class="story">'+c.en+'</p>'+
+   xray(['clavicle','humerus','elbow','wrist','hand'],c.spot)+
    '<div class="opts">'+c.opts.map(o=>'<button class="opt" data-o="'+o+'">'+o+'</button>').join('')+'</div>';
+  const ok=()=>{addScore(40);setPulse(2);fb('تشخيص صاح: '+c.bone);setTimeout(()=>{S.phase='operate';render();},700);};
+  m.querySelectorAll('.hot').forEach(b=>b.onclick=()=>{
+   if(b.dataset.spot===c.spot){b.classList.add('hit');ok();}
+   else{b.classList.add('miss');setPulse(-9);fb('ما هنا — الدائرة الصفراء حول الإصابة، أو اختاري الاسم تحت');}
+  });
   m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-   if(b.dataset.o===c.bone){b.classList.add('right');addScore(30);setPulse(2);fb('تشخيص صاح');setTimeout(()=>{S.phase='operate';render();},650);}
-   else{b.classList.add('wrong');setPulse(-9);fb('لا، فكري تاني');}
+   if(b.dataset.o===c.bone){b.classList.add('right');ok();}
+   else{b.classList.add('wrong');setPulse(-9);fb('لا، دي ما العظمة المصابة — فكري تاني');}
   });return;
  }
  if(S.phase==='operate'){
-  m.innerHTML='<div class="stage">المرحلة 2 — العملية</div><h2>ركّبي القطعة في مكانها</h2>'+
+  m.innerHTML=ins('اسحبي القطعة بإصبعك وحطيها في الدائرة الصفراء')+'<div class="stage">المرحلة 2 — العملية</div><h2>ركّبي القطعة في مكانها</h2>'+
    '<p class="story"><span class="en">Drag the fragment to the marked site.</span></p>'+xray([],c.spot)+
    '<div class="tray" id="tray"><div class="frag" id="frag">'+c.frag+'</div></div>';
   dragFrag(c);return;
  }
  if(S.phase==='suture'){
   const q=c.qs[S.qi];
-  m.innerHTML='<div class="stage">المرحلة 3 — الخياطة</div><h2>غرزة '+(S.qi+1)+' من 3</h2>'+
+  m.innerHTML=ins('اختاري الإجابة الصحيحة عشان تخيّطي الغرزة')+'<div class="stage">المرحلة 3 — الخياطة</div><h2>غرزة '+(S.qi+1)+' من 3</h2>'+
    '<div class="stitches">'+[0,1,2].map(i=>'<div class="stitch'+(i<S.stitches?' done':'')+'"></div>').join('')+'</div>'+
    '<div class="q">'+q.q+'</div><div class="opts">'+q.o.map((o,i)=>'<button class="opt" data-i="'+i+'">'+o+'</button>').join('')+'</div>';
   m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
@@ -172,7 +172,7 @@ function render(){bar();fb('');
  }
  if(S.phase==='boss'){
   const cur=BOSS[S.qi];
-  m.innerHTML='<div class="stage">الزعيم الأخير — ضد الزمن</div><h2>ركّبي الطرف العلوي كامل</h2>'+
+  m.innerHTML=ins('اضغطي على العظمة المطلوبة في الهيكل، بالترتيب')+'<div class="stage">الزعيم الأخير — ضد الزمن</div><h2>ركّبي الطرف العلوي كامل</h2>'+
    '<p class="story"><span class="en">Tap in order. Find: <b>'+cur[0]+'</b> &nbsp;('+(S.qi+1)+' / 8)</span></p>'+
    xray(BOSS.map(b=>b[1]));
   m.querySelectorAll('.hot').forEach(b=>b.onclick=()=>{
