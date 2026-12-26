@@ -218,18 +218,6 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12
 .rollbtn:disabled{opacity:.55}
 .raceq{margin-top:14px;background:#fdf3df;border:1px solid var(--goldsoft);border-radius:12px;padding:13px 15px;animation:popin .3s}
 .raceqfront{font-size:1.15rem;font-weight:700;color:var(--burg)}
-/* maze */
-.maze{display:grid;margin-top:14px;background:#fff;border:3px solid var(--burg);border-radius:8px;overflow:hidden;position:relative;touch-action:none}
-.mzcell{aspect-ratio:.82;border:0 solid var(--burg);position:relative;display:grid;place-items:center;background:#fffaf1}
-.mzstar{color:var(--gold);font-style:normal;font-size:1.05rem;animation:starpulse 1.2s infinite}
-@keyframes starpulse{50%{transform:scale(1.35) rotate(20deg)}}
-.mzexit{font-style:normal;font-weight:800;color:var(--green);font-size:.8rem}
-.mzplayer{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--burg);color:var(--goldsoft);display:grid;place-items:center;transform:translate(-50%,-50%);transition:left .2s ease,top .2s ease;z-index:6;border:2px solid #fff;box-shadow:0 3px 8px rgba(61,42,36,.3)}
-.mzplayer .mzicon{width:18px;height:18px}
-.mzplayer.bump{animation:shake .35s}
-.mzpad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center;margin-top:16px;direction:ltr}
-.mzpad button{height:54px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--burg);font-size:1.3rem;font-weight:800}
-.mzpad button:active{background:var(--burg);color:#fff;transform:scale(.95)}
 /* coloring + hunt */
 .colorprompt{margin-top:14px;font-family:"El Messiri",serif;font-size:1.3rem;font-weight:800;color:var(--burg);text-align:center}
 .colorprompt .en{font-size:1.05rem;color:var(--mut)}
@@ -369,7 +357,7 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12
 <div class="overlay" id="pickOverlay"><div class="pick"><h2>منو الداخل؟</h2><p>اختار اسمك عشان نقاطك وتقدمك يتحسبوا ليك انت.</p><button type="button" class="b1" onclick="pick('p1')">أنا مزن</button><button type="button" class="b2" onclick="pick('p2')">أنا محمد</button></div></div>
 <script>
 'use strict';
-var VERSION='2026-12-25-board28';
+var VERSION='2026-12-26-board29';
 var PUB=false;
 var BASE=PUB?'../':'';
 var KEY='musculo-challenge-v1';
@@ -394,7 +382,7 @@ function points(p){var n=Object.keys(p.readDays||{}).length*10;
   var sts=sheetStations(s),hasSt=sts.some(function(st){return p.quiz[stKey(s,st)];});
   if(hasSt)sts.forEach(function(st){var q=p.quiz[stKey(s,st)];if(q)n+=(q.score||0)*5;});
   else if(p.quiz[s.id])n+=(p.quiz[s.id].score||0)*5;});
- ['memory','wordsearch','race','maze','color','order','hunt','swipe','whoami','match','bingo','minute','spot','sequence'].forEach(function(k){if(p.games&&p.games[k])n+=(p.games[k].best||0);});
+ ['memory','wordsearch','race','color','order','hunt','swipe','whoami','match','bingo','minute','spot'].forEach(function(k){if(p.games&&p.games[k])n+=(p.games[k].best||0);});
  BASIC.forEach(function(s){if(p.readSheets[s.id])n+=10;if(p.lectures[s.id])n+=10;if(p.quiz[s.id])n+=(p.quiz[s.id].score||0)*5;});
  return n;}
 function merge(a,b){var out=JSON.parse(JSON.stringify(a));['p1','p2'].forEach(function(pid){var x=out[pid],y=(b&&b[pid])||{};
@@ -650,7 +638,6 @@ var GAMES=[
  {id:'hunt',ar:'صيد المَعلم',desc:'اضغط مكان المَعلم في الرسم التشريحي قبل ما يخلص الوقت',max:5,icon:'M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'},
  {id:'color',ar:'لوّن العظمة',desc:'اضغط العظمة الصح في اللوحة التشريحية فتتلون',max:5,icon:'M12 3l7 7-9 9H5v-5zM14 5l5 5M5 21h14'},
  {id:'race',ar:'سباق الرحلة',desc:'ارمِ النرد وجاوب صح عشان تتحرك — الغلط يرجعك',max:5,icon:'M5 5h14v14H5zM9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01'},
- {id:'maze',ar:'متاهة الهيكل',desc:'حرّك العظمة من الترقوة لليد واجمع النجوم',max:5,icon:'M4 4h16v16H4zM4 9h10M14 9v6M9 20v-6M9 14h10'},
  {id:'wordsearch',ar:'صيد الكلمات',desc:'اسحب على الحروف واصطاد مصطلحات الشيتات',max:4,icon:'M4 4h16v16H4zM4 9h16M4 14h16M9 4v16M14 4v16'},
  {id:'whoami',ar:'من أنا؟',desc:'تلميحات تتدرج — كل ما خمنت بدري نقاطك أكتر',max:5,icon:'M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7M12 17h.01M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z'},
  {id:'match',ar:'وصّل وطابقي',desc:'اسحب المصطلح وحطه على وصفه الصح',max:5,icon:'M8 12h8M6 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM18 11a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'},
@@ -658,8 +645,7 @@ var GAMES=[
  {id:'minute',ar:'تحدي الدقيقة',desc:'أسئلة متسارعة في ستين ثانية — كم تجاوب صح؟',max:5,icon:'M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM12 7v5l3 3'},
  {id:'spot',ar:'اكتشف الخطأ',desc:'تسميات على الرسم فيها أخطاء مخبية — اضغط الغلط',max:5,icon:'M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15.5 15.5L21 21M8.5 8.5l5 5M13.5 8.5l-5 5'},
  {id:'swipe',ar:'صح ولا غلط',desc:'اسحب البطاقة يمين للصح ويسار للغلط بسرعة',max:4,icon:'M13 2L4 14h6l-1 8 9-12h-6z'},
- {id:'order',ar:'رتّب الرحلة',desc:'اسحب المحطات ورتبها بترتيب الجسم',max:3,icon:'M5 19c4-1 3-6 7-7s3-6 7-7M5 19h.01M12 12h.01M19 5h.01'},
- {id:'sequence',ar:'رتّب أجزاء المحاضرة',desc:'اسحب أجزاء المحاضرة ورتبها زي ما اتشرحت',max:3,icon:'M6 5h12M6 10h12M6 15h8M6 20h10'}];
+ {id:'order',ar:'رتّب الرحلة',desc:'اسحب المحطات ورتبها بترتيب الجسم',max:3,icon:'M5 19c4-1 3-6 7-7s3-6 7-7M5 19h.01M12 12h.01M19 5h.01'}];
 function gameDef(id){return GAMES.filter(function(g){return g.id===id;})[0];}
 function allCards(){var out=[];SHEETS.forEach(function(s){(s.flashcards||[]).forEach(function(c){out.push(c);});});return out;}
 function allQuiz(){var out=[];SHEETS.forEach(function(s){(s.quiz||[]).forEach(function(q){out.push(q);});});return out;}
@@ -693,7 +679,6 @@ function startGame(id){clearGameTimer();view.game=id;view.screen='game';
  else if(id==='wordsearch'){buildWordSearch(g);}
  else if(id==='race'){g.pos=0;g.opp=0;g.rolling=false;g.dice=1;g.stars=0;g.rolls=0;g.q=null;g.correct=0;g.wrong=0;g.streak=0;g.pendingRoll=0;
   g.tiles=raceTiles();}
- else if(id==='maze'){g.level=1;g.totalStars=0;buildMaze(g);}
  else if(id==='color'){g.regions=shuffle(COLOR_REGIONS.slice());g.i=0;g.mistakes=0;g.filled={};g.phase=1;}
  else if(id==='order'){g.round=1;g.attempts=0;g.checked=null;orderRound(g);}
  else if(id==='hunt'){g.targets=sample(HUNT_TARGETS,8);g.i=0;g.hits=0;g.time=60;g.misses=0;g.lock=false;}
@@ -708,11 +693,6 @@ function startGame(id){clearGameTimer();view.game=id;view.screen='game';
   g.marked={12:1};g.calls=shuffle(bc);g.ci=0;g.mistakes=0;g.lock=false;}
  else if(id==='minute'){g.items=shuffle(allQuiz());g.i=0;g.correct=0;g.streak=0;g.bestStreak=0;g.time=60;g.lock=false;}
  else if(id==='spot'){buildSpot(g);}
- else if(id==='sequence'){var sh=sample(SHEETS.filter(function(x){return (x.lectureParts||[]).length>=5;}),1)[0]||SHEETS[0];
-  var parts=(sh.lectureParts||[]).slice(0,8);
-  g.sheetTitle=sh.title;
-  do{g.items=shuffle(parts.map(function(pt,i){return{label:pt.label,ord:i};}));}
-  while(g.items.every(function(it,i){return it.ord===i;}));g.attempts=0;}
  else if(id==='swipe'){var cards=allCards();
   g.items=shuffle(cards.map(function(c,i){var truth=i%2===0;
    var other=sample(cards.filter(function(x){return x.front!==c.front;}),1)[0];
@@ -926,82 +906,6 @@ function bindRace(st){var btn=document.getElementById('rollBtn');if(!btn)return;
    st.dice=roll;st.pendingRoll=roll;dice.innerHTML=diceFace(roll);dice.classList.remove('rolling');
    askGate(roll);
   },720);};}
-
-/* ---------- 4) Maze: move the bone from clavicle to hand ---------- */
-function buildMaze(g){var cols=g.level===2?9:8,rows=g.level===2?11:10,cells=[];
- for(var r=0;r<rows;r++){cells.push([]);for(var c=0;c<cols;c++)
-  cells[r].push({v:false,w:[1,1,1,1]});} /* top right bottom left */
- var stack=[[0,0]];cells[0][0].v=true;
- while(stack.length){var cur=stack[stack.length-1],r0=cur[0],c0=cur[1],nexts=[];
-  [[-1,0,0,2],[0,1,1,3],[1,0,2,0],[0,-1,3,1]].forEach(function(d){
-   var nr=r0+d[0],nc=c0+d[1];
-   if(nr>=0&&nc>=0&&nr<rows&&nc<cols&&!cells[nr][nc].v)nexts.push([nr,nc,d[2],d[3]]);});
-  if(!nexts.length){stack.pop();continue;}
-  var nx=nexts[Math.floor(Math.random()*nexts.length)];
-  cells[r0][c0].w[nx[2]]=0;cells[nx[0]][nx[1]].w[nx[3]]=0;cells[nx[0]][nx[1]].v=true;
-  stack.push([nx[0],nx[1]]);}
- /* braid: knock out some walls so routes are shorter and livelier */
- for(var b=0;b<16;b++){var br=1+Math.floor(Math.random()*(rows-2)),bc=1+Math.floor(Math.random()*(cols-2));
-  var bd=Math.floor(Math.random()*4),opp=[2,3,0,1][bd];
-  var nr2=br+[-1,0,1,0][bd],nc2=bc+[0,1,0,-1][bd];
-  if(nr2>=0&&nc2>=0&&nr2<rows&&nc2<cols){cells[br][bc].w[bd]=0;cells[nr2][nc2].w[opp]=0;}}
- g.cols=cols;g.rows=rows;g.cells=cells;g.px=0;g.py=0;g.moves=0;g.bumps=0;
- var nStars=g.level===2?7:5;
- var terms=sample(allCards().map(function(c){return c.front;}).filter(function(f){return f.length<=22;}),nStars);
- var spots=shuffle([[2,6],[5,2],[7,5],[4,4],[8,1],[6,7],[3,3],[9,3],[10,7],[1,4]]).filter(function(sp){return sp[0]<rows&&sp[1]<cols;});
- g.stars=terms.map(function(t,i){return{term:t,r:spots[i][0],c:spots[i][1],got:false};});}
-function mazeHtml(st){
- var cells='';
- for(var r=0;r<st.rows;r++)for(var c=0;c<st.cols;c++){var cell=st.cells[r][c];
-  var star=st.stars.filter(function(s){return s.r===r&&s.c===c&&!s.got;})[0];
-  cells+='<span class="mzcell" style="border-top-width:'+(cell.w[0]?3:0)+'px;border-right-width:'+(cell.w[1]?3:0)+
-   'px;border-bottom-width:'+(cell.w[2]?3:0)+'px;border-left-width:'+(cell.w[3]?3:0)+'px">'+
-   (star?'<i class="mzstar">★</i>':'')+
-   (r===st.rows-1&&c===st.cols-1?'<i class="mzexit">يد</i>':'')+'</span>';}
- return '<div class="ghud" id="ghud">'+mazeHud(st)+'</div>'+
- '<div class="maze" id="mazeBox" style="grid-template-columns:repeat('+st.cols+',1fr)">'+cells+
- '<span class="mzplayer" id="mzPlayer">'+boneSvg('mzicon')+'</span></div>'+
- '<div class="mzpad"><span></span><button type="button" data-mz="0" aria-label="فوق">↑</button><span></span>'+
- '<button type="button" data-mz="3" aria-label="يمين">→</button><button type="button" data-mz="2" aria-label="تحت">↓</button>'+
- '<button type="button" data-mz="1" aria-label="يسار">←</button></div>'+
- '<div class="note">حرّك بالأسهم أو اسحب على المتاهة. اجمع النجوم الخمسة واوصل لليد تحت يمين.</div>'+
- '<button type="button" class="act ghost" id="mzGiveUp">أنهي اللعبة</button>';}
-function mazeHud(st){var got=st.stars.filter(function(s){return s.got;}).length;
- return 'المستوى '+st.level+' · نجوم: <b>'+got+' / '+st.stars.length+'</b><span>حركات: '+st.moves+'</span>';}
-function bindMaze(st){var box=document.getElementById('mazeBox'),player=document.getElementById('mzPlayer');
- if(!box||!player)return;
- function place(){player.style.left=((st.px+0.5)/st.cols*100)+'%';
-  player.style.top=((st.py+0.5)/st.rows*100)+'%';}
- place();
- function move(dir){var cell=st.cells[st.py][st.px];
-  if(cell.w[dir]){st.bumps++;player.classList.remove('bump');void player.offsetWidth;
-   player.classList.add('bump');return;}
-  if(dir===0)st.py--;else if(dir===1)st.px++;else if(dir===2)st.py++;else st.px--;
-  st.moves++;place();hud(mazeHud(st));
-  st.stars.forEach(function(s){if(!s.got&&s.r===st.py&&s.c===st.px){s.got=true;
-   var idx=(s.r*st.cols+s.c);var cellEl=box.children[idx];
-   if(cellEl)cellEl.innerHTML='';
-   var r=box.getBoundingClientRect();
-   burst(box,(st.px+0.5)/st.cols*r.width,(st.py+0.5)/st.rows*r.height);
-   toast('نجمة: '+s.term,true);hud(mazeHud(st));}});
-  if(st.py===st.rows-1&&st.px===st.cols-1){
-   var got=st.stars.filter(function(s){return s.got;}).length;
-   st.totalStars+=got;
-   burst(box,box.clientWidth-30,box.clientHeight-30);
-   if(st.level===1){toast('وصلت — المستوى الثاني أكبر',true);
-    setTimeout(function(){st.level=2;buildMaze(st);render();},950);}
-   else{toast('وصلت لليد',true);
-    setTimeout(function(){finishGame('maze',st.totalStars>=11?5:(st.totalStars>=8?4:3));},800);}}}
- document.querySelectorAll('[data-mz]').forEach(function(b){
-  b.onclick=function(){move(Number(b.dataset.mz));};});
- var tx=null,ty=null;
- box.addEventListener('pointerdown',function(e){tx=e.clientX;ty=e.clientY;});
- box.addEventListener('pointerup',function(e){if(tx===null)return;
-  var dx=e.clientX-tx,dy=e.clientY-ty;tx=ty=null;
-  if(Math.max(Math.abs(dx),Math.abs(dy))<18)return;
-  move(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0));});
- on('mzGiveUp',function(){var got=st.stars.filter(function(s){return s.got;}).length;
-  finishGame('maze',(st.totalStars+got)>=8?3:((st.totalStars+got)>=4?2:1));});}
 
 /* ---------- 5) Coloring: detailed anatomical plate, tap region to fill ---------- */
 var COLOR_REGIONS=[
@@ -1392,48 +1296,6 @@ function bindSpot(st){
    b.classList.remove('shake');void b.getBoundingClientRect();b.classList.add('shake');
    toast('دي تسمية صح — خليها',false);}};});}
 
-/* ---------- 14) Sequence: drag lecture parts into taught order ---------- */
-function sequenceHtml(st){
- return '<div class="ghud" id="ghud">محاولات: <b>'+st.attempts+'</b><span class="en">'+esc(st.sheetTitle)+'</span></div>'+
- '<div class="orderlist" id="seqList">'+
- st.items.map(function(it){
-  return '<div class="orderitem" data-ord="'+it.ord+'">'+
-   '<span class="draghandle" aria-hidden="true">⠿</span>'+
-   '<span class="en orderen2">'+esc(it.label)+'</span></div>';}).join('')+
- '</div><button type="button" class="act" id="seqCheck">اتأكد من الترتيب</button>'+
- '<div class="note">رتب أجزاء المحاضرة بالسحب زي ما اتشرحت في الفيديو.</div>';}
-function bindSequence(st){var list=document.getElementById('seqList');if(!list)return;
- list.querySelectorAll('.orderitem').forEach(function(item){
-  item.addEventListener('pointerdown',function(e){
-   e.preventDefault();try{item.setPointerCapture(e.pointerId);}catch(err){}
-   var startY=e.clientY;
-   var startIdx=Array.prototype.indexOf.call(list.children,item);
-   var slotH=item.offsetHeight+9,curIdx=startIdx;
-   item.classList.add('dragging');item.style.zIndex=5;
-   function mv(ev){var dy=ev.clientY-startY;
-    var target=Math.max(0,Math.min(list.children.length-1,startIdx+Math.round(dy/slotH)));
-    if(target!==curIdx){var ref=list.children[target];
-     if(target>curIdx)list.insertBefore(item,ref.nextSibling);
-     else list.insertBefore(item,ref);
-     curIdx=target;}
-    item.style.transform='translateY('+(dy-(curIdx-startIdx)*slotH)+'px)';}
-   function up(){item.removeEventListener('pointermove',mv);
-    item.removeEventListener('pointerup',up);item.removeEventListener('pointercancel',up);
-    item.classList.remove('dragging');item.style.transform='';item.style.zIndex='';}
-   item.addEventListener('pointermove',mv);
-   item.addEventListener('pointerup',up);
-   item.addEventListener('pointercancel',up);});});
- on('seqCheck',function(){st.attempts++;
-  var current=Array.prototype.slice.call(list.children).map(function(el){return Number(el.dataset.ord);});
-  var allOk=current.every(function(ord,i){return ord===i;});
-  Array.prototype.slice.call(list.children).forEach(function(el,i){
-   el.classList.toggle('ok',Number(el.dataset.ord)===i);
-   el.classList.toggle('no',Number(el.dataset.ord)!==i);});
-  hud('محاولات: <b>'+st.attempts+'</b><span>'+(allOk?'الترتيب صح':'في أجزاء في غير مكانها')+'</span>');
-  if(allOk){burst(list,list.clientWidth/2,60);toast('رتبتها زي المحاضرة',true);
-   setTimeout(function(){finishGame('sequence',st.attempts===1?3:(st.attempts===2?2:1));},800);}
-  else toast('لسه في ترتيب غلط — الأخضر في مكانه',false);});}
-
 /* ---------- Shell ---------- */
 function gamesHtml(){if(!SHEETS.length)return '<div class="empty">جاري تحميل الألعاب…</div>';
  return '<h1 class="title">الألعاب</h1><div class="sub">ألعاب حقيقية بمحتوى الشيتات — مرتبة من الأحلى للأخف، وبتتحدث مع كل شيت جديد</div>'+
@@ -1462,7 +1324,6 @@ function gameHtml(){var g=gameDef(view.game),st=view.gstate;
  if(g.id==='memory')body=memoryHtml(st);
  else if(g.id==='wordsearch')body=wordsearchHtml(st);
  else if(g.id==='race')body=raceHtml(st);
- else if(g.id==='maze')body=mazeHtml(st);
  else if(g.id==='color')body=colorHtml(st);
  else if(g.id==='order')body=orderHtml(st);
  else if(g.id==='hunt')body=huntHtml(st);
@@ -1472,7 +1333,6 @@ function gameHtml(){var g=gameDef(view.game),st=view.gstate;
  else if(g.id==='bingo')body=bingoHtml(st);
  else if(g.id==='minute')body=minuteHtml(st);
  else if(g.id==='spot')body=spotHtml(st);
- else if(g.id==='sequence')body=sequenceHtml(st);
  return gameHead(g)+'<div class="gstage" id="gstage">'+body+'<div class="gtoast" id="gtoast"></div></div>';}
 function bindGames(){
  document.querySelectorAll('[data-game]').forEach(function(b){b.onclick=function(){startGame(b.dataset.game);};});
@@ -1483,7 +1343,6 @@ function bindGames(){
  if(view.game==='memory')bindMemory(st);
  else if(view.game==='wordsearch')bindWordsearch(st);
  else if(view.game==='race')bindRace(st);
- else if(view.game==='maze')bindMaze(st);
  else if(view.game==='color')bindColor(st);
  else if(view.game==='order')bindOrder(st);
  else if(view.game==='hunt')bindHunt(st);
@@ -1493,7 +1352,7 @@ function bindGames(){
  else if(view.game==='bingo')bindBingo(st);
  else if(view.game==='minute')bindMinute(st);
  else if(view.game==='spot')bindSpot(st);
- else if(view.game==='sequence')bindSequence(st);}
+}
 
 window.BONE3D_META={"clavicle": {"parts": [{"vOff": 0, "vCount": 2558, "iOff": 15348, "iCount": 15336, "i32": false, "center": [0.01, -0.018, 0.043]}]}, "scapula": {"parts": [{"vOff": 0, "vCount": 7002, "iOff": 42012, "iCount": 42000, "i32": false, "center": [-0.075, 0.044, 0.423]}]}, "humerus": {"parts": [{"vOff": 0, "vCount": 4502, "iOff": 27012, "iCount": 27000, "i32": false, "center": [0.021, 0.018, 0.062]}]}, "radius-ulna": {"parts": [{"vOff": 0, "vCount": 1404, "iOff": 8424, "iCount": 8412, "i32": false, "center": [-0.079, -0.069, -0.105]}, {"vOff": 25248, "vCount": 1798, "iOff": 36036, "iCount": 10776, "i32": false, "center": [0.143, 0.043, 0.196]}]}, "hand": {"parts": [{"vOff": 0, "vCount": 352, "iOff": 2112, "iCount": 2100, "i32": false, "center": [0.134, 0.437, 0.908]}, {"vOff": 6312, "vCount": 352, "iOff": 8424, "iCount": 2100, "i32": false, "center": [0.328, 0.44, 0.891]}, {"vOff": 12624, "vCount": 352, "iOff": 14736, "iCount": 2100, "i32": false, "center": [0.434, 0.379, 0.794]}, {"vOff": 18936, "vCount": 200, "iOff": 20136, "iCount": 1188, "i32": false, "center": [0.446, 0.255, 0.794]}, {"vOff": 22512, "vCount": 352, "iOff": 24624, "iCount": 2100, "i32": false, "center": [-0.019, 0.324, 0.811]}, {"vOff": 28824, "vCount": 252, "iOff": 30336, "iCount": 1500, "i32": false, "center": [0.058, 0.407, 0.715]}, {"vOff": 33336, "vCount": 352, "iOff": 35448, "iCount": 2100, "i32": false, "center": [0.191, 0.424, 0.757]}, {"vOff": 39648, "vCount": 352, "iOff": 41760, "iCount": 2100, "i32": false, "center": [0.335, 0.407, 0.718]}, {"vOff": 45960, "vCount": 452, "iOff": 48672, "iCount": 2700, "i32": false, "center": [-0.249, 0.181, 0.581]}, {"vOff": 54072, "vCount": 452, "iOff": 56784, "iCount": 2700, "i32": false, "center": [-0.066, 0.29, 0.287]}, {"vOff": 62184, "vCount": 452, "iOff": 64896, "iCount": 2700, "i32": false, "center": [0.117, 0.325, 0.273]}, {"vOff": 70296, "vCount": 452, "iOff": 73008, "iCount": 2700, "i32": false, "center": [0.295, 0.309, 0.272]}, {"vOff": 78408, "vCount": 452, "iOff": 81120, "iCount": 2700, "i32": false, "center": [0.463, 0.255, 0.297]}, {"vOff": 86520, "vCount": 227, "iOff": 87882, "iCount": 1350, "i32": false, "center": [-0.469, -0.006, 0.251]}, {"vOff": 90582, "vCount": 227, "iOff": 91944, "iCount": 1350, "i32": false, "center": [-0.261, 0.095, -0.326]}, {"vOff": 94644, "vCount": 227, "iOff": 96006, "iCount": 1350, "i32": false, "center": [0.028, 0.036, -0.347]}, {"vOff": 98706, "vCount": 227, "iOff": 100068, "iCount": 1350, "i32": false, "center": [0.297, 0.051, -0.273]}, {"vOff": 102768, "vCount": 227, "iOff": 104130, "iCount": 1350, "i32": false, "center": [0.546, 0.041, -0.16]}, {"vOff": 106830, "vCount": 227, "iOff": 108192, "iCount": 1350, "i32": false, "center": [-0.374, -0.101, -0.634]}, {"vOff": 110892, "vCount": 227, "iOff": 112254, "iCount": 1350, "i32": false, "center": [-0.027, -0.204, -0.71]}, {"vOff": 114954, "vCount": 227, "iOff": 116316, "iCount": 1350, "i32": false, "center": [0.28, -0.193, -0.63]}, {"vOff": 119016, "vCount": 227, "iOff": 120378, "iCount": 1350, "i32": false, "center": [0.595, -0.134, -0.44]}, {"vOff": 123078, "vCount": 226, "iOff": 124434, "iCount": 1350, "i32": false, "center": [-0.57, -0.157, -0.007]}, {"vOff": 127134, "vCount": 227, "iOff": 128496, "iCount": 1350, "i32": false, "center": [-0.442, -0.316, -0.797]}, {"vOff": 131196, "vCount": 227, "iOff": 132558, "iCount": 1350, "i32": false, "center": [-0.066, -0.421, -0.907]}, {"vOff": 135258, "vCount": 227, "iOff": 136620, "iCount": 1350, "i32": false, "center": [0.269, -0.418, -0.793]}, {"vOff": 139320, "vCount": 229, "iOff": 140694, "iCount": 1350, "i32": false, "center": [0.615, -0.289, -0.623]}]}};
 /* ===== 3D bone viewer — BodyParts3D (CC BY 4.0) ===== */
@@ -1593,7 +1452,7 @@ function bone3dHtml(s){var st=curStation();if(!st||!BONE3D[st.id])return '<div c
  '<div class="v3info" id="v3info"><b>'+esc(st.ar)+'</b> <span class="en">'+esc(st.en)+'</span><p>يظهر اسم معلم واحد بس في المرة عشان ما تحصل زحمة. تنقّل بالسابق والتالي أو اختر من القائمة تحت، واضغط النقطة الصغيرة على العظمة.</p></div>')+
  (d.parts.length>1?'<div class="v3parts"><div class="v3pt">العظام — اعزل أو شفّف أو اخفِ</div><div id="v3partList"></div>'+
  '<label class="v3slider">تفكيك العظام <input type="range" id="v3explode" min="0" max="100" value="0"></label></div>':'')+
- '<div class="v3credit">النموذج: BodyParts3D, © The Database Center for Life Science — CC BY 4.0 · عظمة يمين، مخففة للهاتف</div></div>';}
+ '<div class="v3credit">النموذج: BodyParts3D, © The Database Center for Life Science — CC BY 4.0 · عظمة يمين</div></div>';}
 function v3mat(yaw,pitch){var cy=Math.cos(yaw),sy=Math.sin(yaw),cx=Math.cos(pitch),sx=Math.sin(pitch);
  return [cy,0,-sy, -sx*sy,cx,-sx*cy, cx*sy,sx,cx*cy];}
 function v3rot(m,p){return [m[0]*p[0]+m[1]*p[1]+m[2]*p[2],m[3]*p[0]+m[4]*p[1]+m[5]*p[2],m[6]*p[0]+m[7]*p[1]+m[8]*p[2]];}
@@ -1601,17 +1460,41 @@ function init3d(){var st=curStation();if(!st)return;if(V3.station!==st.id){if(!V
  var canvas=document.getElementById('v3canvas');if(!canvas)return;
  var gl=canvas.getContext('webgl',{antialias:true,alpha:true});V3.gl=gl;
  if(!gl){document.getElementById('v3load').textContent='المتصفح دا ما بدعم WebGL.';return;}
- var vs='attribute vec3 p;attribute vec3 n;uniform mat3 R;uniform float D;uniform float AR;uniform vec3 OFF;uniform mat3 ROT;uniform vec3 PIVOT;varying vec3 N;varying vec3 WP;'+
- 'void main(){vec3 q=R*((ROT*(p-PIVOT)+PIVOT)+OFF);N=R*(ROT*n);WP=q;float f=2.6;gl_Position=vec4(q.x*f/AR,q.z*f,1.5*(q.y+D)-3.,(q.y+D));}';
- var fs='precision mediump float;varying vec3 N;varying vec3 WP;uniform float ALPHA;uniform vec3 TINT;'+
- 'void main(){vec3 n=normalize(N);if(!gl_FrontFacing)n=-n;'+
- 'vec3 L1=normalize(vec3(-.5,-.8,.75));vec3 L2=normalize(vec3(.75,-.35,-.3));vec3 L3=normalize(vec3(.15,.85,.3));'+
- 'float wrap=max((dot(n,L1)+.45)/1.45,0.);float d1=wrap*wrap;'+
- 'float d2=max(dot(n,L2),0.);float d3=max(dot(n,L3),0.);'+
- 'vec3 V=normalize(vec3(0.,-1.,.22));vec3 H=normalize(L1+V);float spec=pow(max(dot(n,H),0.),60.)*.16;'+
- 'float fres=pow(1.-abs(dot(n,V)),3.);'+
- 'vec3 bone=TINT;'+
- 'vec3 col=bone*(.34+.82*d1)+bone*vec3(.72,.8,1.)*.20*d2+bone*vec3(1.,.8,.58)*.34*d3+spec+fres*vec3(.55,.42,.30)*.5;'+
+ var vs='attribute vec3 p;attribute vec3 n;uniform mat3 R;uniform float D;uniform float AR;uniform vec3 OFF;uniform mat3 ROT;uniform vec3 PIVOT;varying vec3 N;varying vec3 WP;varying vec3 OP;'+
+ 'void main(){vec3 q=R*((ROT*(p-PIVOT)+PIVOT)+OFF);N=R*(ROT*n);WP=q;OP=p;float f=2.6;gl_Position=vec4(q.x*f/AR,q.z*f,1.5*(q.y+D)-3.,(q.y+D));}';
+ var fs='precision highp float;varying vec3 N;varying vec3 WP;varying vec3 OP;uniform float ALPHA;uniform vec3 TINT;' +
+ 'float hash(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}' +
+ 'float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);' +
+ 'return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),' +
+ 'mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}' +
+ 'float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*noise(p);p=p*2.03+vec3(11.3);a*=.5;}return s;}' +
+ 'void main(){vec3 n=normalize(N);if(!gl_FrontFacing)n=-n;' +
+ 'vec3 sp=OP*7.;float grain=fbm(sp);float grain2=fbm(OP*26.+4.7);float pores=smoothstep(.62,.92,noise(OP*64.+9.1)*.6+fbm(OP*22.+9.1)*.4);' +
+ 'float streak=fbm(vec3(OP.x*34.,OP.y*34.,OP.z*5.));' +
+ 'vec3 albedo=mix(vec3(.78,.68,.52),vec3(.93,.87,.74),grain);' +
+ 'albedo=mix(albedo,vec3(.62,.48,.34),smoothstep(.55,.85,grain2)*.45);' +
+ 'albedo*= .86+.28*streak;albedo*=1.-pores*.38;' +
+ 'albedo*=TINT;' +
+ 'float e=.012;float h0=noise(OP*30.);' +
+ 'vec3 grad=vec3(noise(OP*30.+vec3(e,0,0))-h0,noise(OP*30.+vec3(0,e,0))-h0,noise(OP*30.+vec3(0,0,e))-h0);' +
+ 'n=normalize(n-grad*1.35);' +
+ 'vec3 V=normalize(vec3(0.,-1.,.18));' +
+ 'vec3 L1=normalize(vec3(-.55,-.75,.85));vec3 L2=normalize(vec3(.8,-.3,-.25));vec3 L3=normalize(vec3(.1,.9,.35));' +
+ 'float wrap=pow(clamp((dot(n,L1)+.55)/1.55,0.,1.),1.6);' +
+ 'float sss=pow(clamp((dot(n,L1)+.9)/1.9,0.,1.),3.)*.35;' +
+ 'float d2=max(dot(n,L2),0.);float d3=max(dot(n,L3),0.);' +
+ 'vec3 hemi=mix(vec3(.16,.13,.11),vec3(.42,.40,.38),n.z*.5+.5);' +
+ 'float rough=mix(.38,.72,grain2);' +
+ 'vec3 H=normalize(L1+V);float ndh=max(dot(n,H),0.);' +
+ 'float ggx=pow(ndh,mix(140.,18.,rough))*mix(.55,.12,rough);' +
+ 'vec3 H2=normalize(L2+V);float spec2=pow(max(dot(n,H2),0.),60.)*.10;' +
+ 'float fres=pow(1.-max(dot(n,V),0.),3.);' +
+ 'vec3 env=mix(vec3(.10,.09,.10),vec3(.55,.50,.44),reflect(-V,n).z*.5+.5);' +
+ 'float ao=.72+.28*smoothstep(.25,.75,grain);ao*=1.-pores*.25;' +
+ 'vec3 col=albedo*(hemi+vec3(1.15,1.02,.86)*wrap*1.05+vec3(.45,.55,.75)*d2*.35+vec3(1.,.72,.48)*d3*.30+vec3(.85,.45,.30)*sss);' +
+ 'col=col*ao+vec3(1.,.96,.90)*ggx+vec3(.7,.8,1.)*spec2+env*fres*.55;' +
+ 'col=col/(col+.62)*1.28;' +
+ 'col=pow(col,vec3(.82));' +
  'gl_FragColor=vec4(col,ALPHA);}';
  function sh(t,src){var s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s;}
  var prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));
@@ -1628,6 +1511,55 @@ function init3d(){var st=curStation();if(!st)return;if(V3.station!==st.id){if(!V
    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
    V3.data[file]=bytes.buffer;v3setup(bytes.buffer);
   }).catch(function(){var l=document.getElementById('v3load');if(l)l.textContent='تعذر تحميل النموذج — اتأكد من النت وحاول تاني.';});}}
+
+/* Loop subdivision: smooths the low-poly BodyParts3D meshes into
+   high-resolution organic surfaces at load (detail bones x2, skeleton
+   limb parts x1; axial/rest stay as-is for phone performance). */
+function v3subdiv(pos,idx,iters){
+ for(var it=0;it<iters;it++){
+  var nv=pos.length/3,edges={},edgeList=[],nbrs=[],bndNbrs=[];
+  for(var i=0;i<nv;i++){nbrs.push({});bndNbrs.push({});}
+  function ekey(a,b){return a<b?a+'_'+b:b+'_'+a;}
+  for(var t=0;t<idx.length;t+=3){
+   var tri=[idx[t],idx[t+1],idx[t+2]];
+   for(var e=0;e<3;e++){var a=tri[e],b=tri[(e+1)%3],c=tri[(e+2)%3];
+    nbrs[a][b]=1;nbrs[b][a]=1;
+    var k=ekey(a,b);
+    if(!edges[k]){edges[k]={a:Math.min(a,b),b:Math.max(a,b),opp:[]};edgeList.push(edges[k]);}
+    edges[k].opp.push(c);}}
+  edgeList.forEach(function(ed){if(ed.opp.length===1){bndNbrs[ed.a][ed.b]=1;bndNbrs[ed.b][ed.a]=1;}});
+  var out=new Float32Array((nv+edgeList.length)*3);
+  for(var vi=0;vi<nv;vi++){
+   var bn=Object.keys(bndNbrs[vi]),ns=Object.keys(nbrs[vi]),x=pos[vi*3],y=pos[vi*3+1],z=pos[vi*3+2];
+   if(bn.length>=2){var bx=0,by=0,bz=0;
+    bn.slice(0,2).forEach(function(n){bx+=pos[n*3];by+=pos[n*3+1];bz+=pos[n*3+2];});
+    out[vi*3]=.75*x+.125*bx;out[vi*3+1]=.75*y+.125*by;out[vi*3+2]=.75*z+.125*bz;}
+   else if(ns.length){var n=ns.length,beta=(5/8-Math.pow(3/8+.25*Math.cos(2*Math.PI/n),2))/n;
+    var sx=0,sy=0,sz=0;
+    ns.forEach(function(m){sx+=pos[m*3];sy+=pos[m*3+1];sz+=pos[m*3+2];});
+    var self=1-n*beta;
+    out[vi*3]=self*x+beta*sx;out[vi*3+1]=self*y+beta*sy;out[vi*3+2]=self*z+beta*sz;}
+   else{out[vi*3]=x;out[vi*3+1]=y;out[vi*3+2]=z;}}
+  edgeList.forEach(function(ed,ei){var m=nv+ei;
+   if(ed.opp.length>=2){var c=ed.opp[0],d=ed.opp[1];
+    out[m*3]=.375*(pos[ed.a*3]+pos[ed.b*3])+.125*(pos[c*3]+pos[d*3]);
+    out[m*3+1]=.375*(pos[ed.a*3+1]+pos[ed.b*3+1])+.125*(pos[c*3+1]+pos[d*3+1]);
+    out[m*3+2]=.375*(pos[ed.a*3+2]+pos[ed.b*3+2])+.125*(pos[c*3+2]+pos[d*3+2]);}
+   else{out[m*3]=.5*(pos[ed.a*3]+pos[ed.b*3]);
+    out[m*3+1]=.5*(pos[ed.a*3+1]+pos[ed.b*3+1]);
+    out[m*3+2]=.5*(pos[ed.a*3+2]+pos[ed.b*3+2]);}
+   ed.mid=m;});
+  var nidx=new Uint32Array(idx.length*4),w=0;
+  for(var t2=0;t2<idx.length;t2+=3){
+   var A=idx[t2],B=idx[t2+1],C=idx[t2+2];
+   var ab=edges[ekey(A,B)].mid,bc=edges[ekey(B,C)].mid,ca=edges[ekey(C,A)].mid;
+   nidx[w++]=A;nidx[w++]=ab;nidx[w++]=ca;
+   nidx[w++]=B;nidx[w++]=bc;nidx[w++]=ab;
+   nidx[w++]=C;nidx[w++]=ca;nidx[w++]=bc;
+   nidx[w++]=ab;nidx[w++]=bc;nidx[w++]=ca;}
+  pos=out;idx=nidx;}
+ return [pos,idx];}
+
 function v3setup(buf){var st=curStation(),d=BONE3D[st.id],gl=V3.gl;if(!gl||!d)return;
  var meta=V3.mode==='skeleton'?{parts:SKEL_META}:window.BONE3D_META[st.id];V3.parts=[];
  meta.parts.forEach(function(pm,i){var q=new Int16Array(buf,pm.vOff,pm.vCount*3);
@@ -1638,6 +1570,10 @@ function v3setup(buf){var st=curStation(),d=BONE3D[st.id],gl=V3.gl;if(!gl||!d)re
    if(weld[key]===undefined){weld[key]=wpos.length/3;wpos.push(pos[vi*3],pos[vi*3+1],pos[vi*3+2]);}remap[vi]=weld[key];}
   pos=new Float32Array(wpos);
   var idx=new Uint32Array(rawIdx.length);for(var ii=0;ii<rawIdx.length;ii++)idx[ii]=remap[rawIdx[ii]];
+  var clean=[];for(var ci=0;ci<idx.length;ci+=3){if(idx[ci]!==idx[ci+1]&&idx[ci+1]!==idx[ci+2]&&idx[ci]!==idx[ci+2])clean.push(idx[ci],idx[ci+1],idx[ci+2]);}
+  idx=new Uint32Array(clean);
+  var iters=V3.mode==='detail'?(pm.vCount<=2200?2:1):1;
+  if(iters){var sd=v3subdiv(pos,idx,iters);pos=sd[0];idx=sd[1];}
   var nor=new Float32Array(pos.length);
   for(var t=0;t<idx.length;t+=3){var a=idx[t]*3,b=idx[t+1]*3,c=idx[t+2]*3;
    var ux=pos[b]-pos[a],uy=pos[b+1]-pos[a+1],uz=pos[b+2]-pos[a+2];
@@ -1670,7 +1606,7 @@ function v3setup(buf){var st=curStation(),d=BONE3D[st.id],gl=V3.gl;if(!gl||!d)re
  else{V3.yaw=iv[0];V3.pitch=iv[1];V3.dist=iv[2];V3.focus=[0,0,0];}
  v3draw();}
 function v3draw(){var canvas=document.getElementById('v3canvas');if(!canvas||!V3.gl)return;
- var gl=V3.gl,dpr=Math.min(window.devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;
+ var gl=V3.gl,dpr=Math.min(window.devicePixelRatio||1,2.5),w=canvas.clientWidth,h=canvas.clientHeight;
  if(canvas.width!==w*dpr){canvas.width=w*dpr;canvas.height=h*dpr;}
  gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  var m=v3mat(V3.yaw,V3.pitch);
