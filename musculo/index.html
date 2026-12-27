@@ -392,7 +392,7 @@ iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:12
 <div class="overlay" id="pickOverlay"><div class="pick"><h2>منو الداخل؟</h2><p>اختار اسمك عشان نقاطك وتقدمك يتحسبوا ليك انت.</p><button type="button" class="b1" onclick="pick('p1')">أنا مزن</button><button type="button" class="b2" onclick="pick('p2')">أنا محمد</button></div></div>
 <script>
 'use strict';
-var VERSION='2026-12-26-board33';
+var VERSION='2026-12-27-board34';
 var PUB=false;
 var BASE=PUB?'../':'';
 var KEY='musculo-challenge-v1';
@@ -542,7 +542,9 @@ function homeHtml(){if(loadErr)return '<div class="empty">تعذر تحميل ا
  '<div class="foot">اضغط أي محطة عشان تلقى البخص عظمتها بس · الإصدار '+VERSION+'</div>';}
 function sheetHtml(){var s=curSheet();if(!s)return '<div class="empty">ما في شيت مفتوح</div>';
  var st=curStation();
- var tools=[['sheet','الشيت'],['bone3d','العظمة 3D'],['lecture','المحاضرة'],['summary','الملخص'],['cards','البطاقات'+(dueCountStation(curSheet(),curStation())?' ('+dueCountStation(curSheet(),curStation())+' مستحقة)':'')],['quiz','الاختبار']];
+ var isBasic=(view.list==='basic');
+ if(isBasic&&view.tool==='bone3d')view.tool='sheet';
+ var tools=[['sheet','الشيت']].concat(isBasic?[]:[['bone3d','العظمة 3D']]).concat([['lecture','المحاضرة'],['summary','الملخص'],['cards','البطاقات'+(dueCountStation(curSheet(),curStation())?' ('+dueCountStation(curSheet(),curStation())+' مستحقة)':'')],['quiz','الاختبار']]);
  if(REFERENCE[s.id]&&refPages(s,st).length)tools.push(['reference','صفحات المرجع']);
  
  var body='';
