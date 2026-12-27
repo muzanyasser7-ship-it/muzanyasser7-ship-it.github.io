@@ -1,1 +1,486 @@
-[]
+[
+ {
+  "id": "basic-01",
+  "title": "Vital Signs (Part 1: 1-50)",
+  "titleEn": "Vital Signs (Part 1: 1-50)",
+  "summary": {
+   "title": "One-page sheet summary",
+   "sections": [
+    {
+     "h": "Temperature",
+     "rows": [
+      [
+       "Normal range",
+       "36.5-37.5 C core; oral 36.5-37.5, axillary about 0.5 lower, rectal about 0.5 higher"
+      ],
+      [
+       "Routes",
+       "Oral posterior sublingual pocket, tympanic pull up and back in adults, axillary dry center, rectal most accurate core"
+      ],
+      [
+       "Abnormal",
+       "Hyperthermia above normal, hypothermia below 35 C, fever/pyrexia raised set point"
+      ]
+     ]
+    },
+    {
+     "h": "Pulse",
+     "rows": [
+      [
+       "Normal adult",
+       "60-100 beats/min; tachycardia above 100, bradycardia below 60"
+      ],
+      [
+       "Sites",
+       "Temporal, carotid, apical, brachial, radial, ulnar, femoral, popliteal, posterior tibial, dorsalis pedis"
+      ],
+      [
+       "Assess",
+       "Rate, rhythm, volume/strength; apical for one full minute when irregular"
+      ]
+     ]
+    },
+    {
+     "h": "Respiration",
+     "rows": [
+      [
+       "Normal adult",
+       "12-20 breaths/min"
+      ],
+      [
+       "Processes",
+       "Ventilation, diffusion, perfusion"
+      ],
+      [
+       "Patterns",
+       "Tachypnea fast, bradypnea slow, apnea absent, hyper/hypoventilation depth and rate changes"
+      ]
+     ]
+    }
+   ]
+  },
+  "flashcards": [
+   {
+    "front": "Normal adult temperature range",
+    "back": "36.5-37.5 C core temperature.",
+    "hint": "Core, not skin"
+   },
+   {
+    "front": "Tympanic route in adults",
+    "back": "Pull the ear up and back.",
+    "hint": "Down and back in children"
+   },
+   {
+    "front": "Tachycardia",
+    "back": "Pulse above 100 beats/min in adults.",
+    "hint": "Fast heart"
+   },
+   {
+    "front": "Bradycardia",
+    "back": "Pulse below 60 beats/min in adults.",
+    "hint": "Slow heart"
+   },
+   {
+    "front": "Apical pulse site",
+    "back": "Fifth intercostal space, midclavicular line.",
+    "hint": "Actual heartbeat"
+   },
+   {
+    "front": "Normal respiratory rate",
+    "back": "12-20 breaths/min in adults.",
+    "hint": "Count secretly"
+   },
+   {
+    "front": "Ventilation",
+    "back": "Movement of air in and out of the lungs.",
+    "hint": "First process"
+   },
+   {
+    "front": "Diffusion",
+    "back": "Gas exchange between alveoli and blood.",
+    "hint": "Second process"
+   },
+   {
+    "front": "Perfusion",
+    "back": "Blood flow delivering oxygen to tissues.",
+    "hint": "Third process"
+   },
+   {
+    "front": "Axillary temperature",
+    "back": "Probe in center of dry axilla; about 0.5 C lower than oral.",
+    "hint": "Dry first"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Normal adult pulse rate is:",
+    "options": [
+     "40-60",
+     "60-100",
+     "100-120",
+     "120-140",
+     "20-40"
+    ],
+    "answer": 1,
+    "why": "Adult pulse 60-100 beats/min."
+   },
+   {
+    "q": "Tympanic temperature in an adult: pull ear:",
+    "options": [
+     "Down and back",
+     "Up and back",
+     "Forward",
+     "Down only",
+     "Up only"
+    ],
+    "answer": 1,
+    "why": "Up and back in adults."
+   },
+   {
+    "q": "Tachycardia means pulse above:",
+    "options": [
+     "60",
+     "80",
+     "90",
+     "100",
+     "120"
+    ],
+    "answer": 3,
+    "why": "Above 100 beats/min."
+   },
+   {
+    "q": "Normal adult respiratory rate:",
+    "options": [
+     "8-10",
+     "12-20",
+     "20-30",
+     "30-40",
+     "5-8"
+    ],
+    "answer": 1,
+    "why": "12-20 breaths/min."
+   },
+   {
+    "q": "Most accurate core temperature route:",
+    "options": [
+     "Oral",
+     "Axillary",
+     "Rectal",
+     "Skin",
+     "Temporal"
+    ],
+    "answer": 2,
+    "why": "Rectal reflects core best."
+   },
+   {
+    "q": "Apical pulse is assessed at:",
+    "options": [
+     "2nd intercostal space",
+     "5th intercostal space midclavicular",
+     "Umbilicus",
+     "Neck",
+     "Wrist"
+    ],
+    "answer": 1,
+    "why": "Apex of heart."
+   },
+   {
+    "q": "Gas exchange in alveoli is:",
+    "options": [
+     "Ventilation",
+     "Perfusion",
+     "Diffusion",
+     "Circulation",
+     "Oxygenation only"
+    ],
+    "answer": 2,
+    "why": "Diffusion across alveolar membrane."
+   },
+   {
+    "q": "Bradypnea is:",
+    "options": [
+     "Fast breathing",
+     "Slow breathing",
+     "No breathing",
+     "Deep breathing",
+     "Painful breathing"
+    ],
+    "answer": 1,
+    "why": "Slow respiratory rate."
+   },
+   {
+    "q": "Axillary reading compared with oral is about:",
+    "options": [
+     "0.5 higher",
+     "0.5 lower",
+     "Same",
+     "2 higher",
+     "2 lower"
+    ],
+    "answer": 1,
+    "why": "Axillary is lower."
+   },
+   {
+    "q": "Pulse volume means:",
+    "options": [
+     "Rate",
+     "Rhythm",
+     "Strength of beat",
+     "Site",
+     "Regularity"
+    ],
+    "answer": 2,
+    "why": "Volume is strength."
+   }
+  ],
+  "originalUrl": "sheets/basic-01/original.pdf.txt",
+  "originalPages": 50,
+  "originalAssets": "assets/original/basic-01",
+  "translatedUrl": "sheets/basic-01/translated.pdf.txt",
+  "translatedPages": 30,
+  "pages": 30,
+  "translatedAssets": "assets/translated/basic-01"
+ },
+ {
+  "id": "basic-02",
+  "title": "Vital Signs (Part 2: 51-99)",
+  "titleEn": "Vital Signs (Part 2: 51-99)",
+  "summary": {
+   "title": "One-page sheet summary",
+   "sections": [
+    {
+     "h": "Blood pressure",
+     "rows": [
+      [
+       "Definition",
+       "Force of blood against arterial wall; systolic peak during ventricular contraction, diastolic during relaxation"
+      ],
+      [
+       "Normal adult",
+       "About 120/80 mmHg; pulse pressure = systolic minus diastolic"
+      ],
+      [
+       "Factors",
+       "Cardiac output, peripheral resistance, blood volume, viscosity, elasticity, age, medication, smoking, emotion"
+      ]
+     ]
+    },
+    {
+     "h": "Measurement",
+     "rows": [
+      [
+       "Cuff",
+       "Correct size, bladder over brachial artery, arm supported at heart level"
+      ],
+      [
+       "Technique",
+       "Inflate above palpated systolic, deflate slowly, first Korotkoff sound systolic, disappearance diastolic"
+      ],
+      [
+       "Mistakes",
+       "Wrong cuff size, arm not at heart level, too fast deflation, stethoscope too firm"
+      ]
+     ]
+    },
+    {
+     "h": "SpO2 and pain",
+     "rows": [
+      [
+       "Pulse oximetry",
+       "Normal 95-100%; cold fingers, nail polish and poor perfusion affect accuracy"
+      ],
+      [
+       "Pain",
+       "Subjective, assess 0-10 scale, location, quality, duration, relieving and aggravating factors"
+      ],
+      [
+       "Escalate",
+       "Report critical values immediately and document accurately"
+      ]
+     ]
+    }
+   ]
+  },
+  "flashcards": [
+   {
+    "front": "Systolic pressure",
+    "back": "Peak pressure when ventricles contract and eject blood.",
+    "hint": "Upper number"
+   },
+   {
+    "front": "Diastolic pressure",
+    "back": "Pressure when ventricles relax and fill.",
+    "hint": "Lower number"
+   },
+   {
+    "front": "Pulse pressure",
+    "back": "Systolic minus diastolic pressure.",
+    "hint": "Difference"
+   },
+   {
+    "front": "Korotkoff sounds",
+    "back": "Sounds heard during cuff deflation; first is systolic, disappearance is diastolic.",
+    "hint": "Listen"
+   },
+   {
+    "front": "Cuff too narrow",
+    "back": "Gives falsely high blood pressure reading.",
+    "hint": "Small cuff, high reading"
+   },
+   {
+    "front": "Cuff too wide",
+    "back": "Gives falsely low blood pressure reading.",
+    "hint": "Large cuff, low reading"
+   },
+   {
+    "front": "Arm position for BP",
+    "back": "Supported at heart level.",
+    "hint": "Level matters"
+   },
+   {
+    "front": "Normal SpO2",
+    "back": "95-100 percent on room air.",
+    "hint": "Oxygen saturation"
+   },
+   {
+    "front": "Pain assessment",
+    "back": "Subjective; use 0-10 scale and ask site, quality, duration.",
+    "hint": "Patient report"
+   },
+   {
+    "front": "Stethoscope bell",
+    "back": "For low-pitched sounds; diaphragm for high-pitched sounds.",
+    "hint": "Two sides"
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Systolic pressure occurs during:",
+    "options": [
+     "Ventricular relaxation",
+     "Ventricular contraction",
+     "Atrial filling",
+     "Expiration",
+     "Sleep"
+    ],
+    "answer": 1,
+    "why": "Peak during ejection."
+   },
+   {
+    "q": "Pulse pressure equals:",
+    "options": [
+     "Systolic plus diastolic",
+     "Systolic minus diastolic",
+     "Diastolic minus systolic",
+     "Mean pressure",
+     "Heart rate"
+    ],
+    "answer": 1,
+    "why": "Difference between the two."
+   },
+   {
+    "q": "A cuff that is too narrow gives:",
+    "options": [
+     "False low",
+     "False high",
+     "Exact",
+     "No reading",
+     "Low systolic only"
+    ],
+    "answer": 1,
+    "why": "Narrow cuff overestimates."
+   },
+   {
+    "q": "Arm for BP should be:",
+    "options": [
+     "Below heart",
+     "Above head",
+     "At heart level supported",
+     "Hanging",
+     "Crossed"
+    ],
+    "answer": 2,
+    "why": "Supported at heart level."
+   },
+   {
+    "q": "First Korotkoff sound marks:",
+    "options": [
+     "Diastolic",
+     "Systolic",
+     "Mean",
+     "Pulse pressure",
+     "End"
+    ],
+    "answer": 1,
+    "why": "First sound is systolic."
+   },
+   {
+    "q": "Normal SpO2 on room air:",
+    "options": [
+     "80-85%",
+     "85-90%",
+     "90-94%",
+     "95-100%",
+     "100-110%"
+    ],
+    "answer": 3,
+    "why": "95-100 percent."
+   },
+   {
+    "q": "Pain is best described as:",
+    "options": [
+     "Objective only",
+     "Subjective experience",
+     "Always visible",
+     "Measured by machine",
+     "Same for all"
+    ],
+    "answer": 1,
+    "why": "Pain is subjective."
+   },
+   {
+    "q": "Diaphragm of stethoscope is for:",
+    "options": [
+     "Low pitch",
+     "High pitch",
+     "No sounds",
+     "BP only",
+     "Bowel only"
+    ],
+    "answer": 1,
+    "why": "High-pitched sounds."
+   },
+   {
+    "q": "Deflating cuff too fast causes:",
+    "options": [
+     "Accurate reading",
+     "Missed sounds and error",
+     "Higher diastolic only",
+     "No effect",
+     "Pain"
+    ],
+    "answer": 1,
+    "why": "Sounds are missed."
+   },
+   {
+    "q": "Blood pressure unit is:",
+    "options": [
+     "cmHg",
+     "mmHg",
+     "kPa only",
+     "beats/min",
+     "Celsius"
+    ],
+    "answer": 1,
+    "why": "Millimetres of mercury."
+   }
+  ],
+  "originalUrl": "sheets/basic-02/original.pdf.txt",
+  "originalPages": 49,
+  "originalAssets": "assets/original/basic-02",
+  "translatedUrl": "sheets/basic-02/translated.pdf.txt",
+  "translatedPages": 30,
+  "pages": 30,
+  "translatedAssets": "assets/translated/basic-02"
+ }
+]
