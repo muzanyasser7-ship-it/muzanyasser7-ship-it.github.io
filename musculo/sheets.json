@@ -1221,7 +1221,7 @@
      9
     ],
     "id": "scapula",
-    "img": "scapula",
+    "img": "shoulder-joint",
     "lecturePartIdx": [
      0,
      1,
@@ -1308,7 +1308,7 @@
      11
     ],
     "id": "humerus",
-    "img": "humerus",
+    "img": "rotator-cuff",
     "lecturePartIdx": [
      4,
      5
@@ -1667,7 +1667,7 @@
      8
     ],
     "id": "radius-ulna",
-    "img": "radius-ulna",
+    "img": "elbow-joint",
     "lecturePartIdx": [
      0,
      1,
@@ -1733,7 +1733,7 @@
      11
     ],
     "id": "hand",
-    "img": "hand",
+    "img": "wrist-hand-joints",
     "lecturePartIdx": [
      4,
      5,
@@ -2103,7 +2103,7 @@
      4
     ],
     "id": "humerus",
-    "img": "humerus",
+    "img": "cutaneous-nerves",
     "lecturePartIdx": [
      0,
      1
@@ -2153,7 +2153,7 @@
      9
     ],
     "id": "radius-ulna",
-    "img": "radius-ulna",
+    "img": "superficial-veins",
     "lecturePartIdx": [
      2,
      3,
@@ -2201,7 +2201,7 @@
      11
     ],
     "id": "hand",
-    "img": "hand",
+    "img": "superficial-lymphatics",
     "lecturePartIdx": [
      5,
      6,
