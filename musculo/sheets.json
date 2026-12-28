@@ -959,5 +959,1352 @@
     ]
    }
   ]
+ },
+ {
+  "compareBones": [
+   {
+    "attachments": "Double synovial plane joint with sternum; anterior/posterior sternoclavicular, interclavicular, and costoclavicular ligaments",
+    "bone": "Clavicle at sternoclavicular joint",
+    "clinical": "Only bony link of upper limb to axial skeleton in this sheet's joint sequence"
+   },
+   {
+    "attachments": "Ball-and-socket with glenoid cavity; capsule to anatomic neck; rotator cuff (SITS) fuses with capsule",
+    "bone": "Humeral head at shoulder joint",
+    "clinical": "Anterior/inferior dislocation may injure axillary nerve and avulse glenoid labrum"
+   }
+  ],
+  "flashcards": [
+   {
+    "back": "A double synovial plane (gliding) joint united by a fibrous capsule.",
+    "front": "Sternoclavicular joint — type",
+    "hint": "Double + gliding"
+   },
+   {
+    "back": "Anterior and posterior sternoclavicular, interclavicular, and costoclavicular ligaments reinforce the joint.",
+    "front": "Sternoclavicular ligaments",
+    "hint": "Four named ligaments"
+   },
+   {
+    "back": "A synovial ball-and-socket joint between the glenoid cavity of the scapula and the head of the humerus; both surfaces are covered with hyaline cartilage.",
+    "front": "Shoulder (glenohumeral) joint — type and surfaces",
+    "hint": "Glenoid + humeral head"
+   },
+   {
+    "back": "Attached superiorly to the margin of the glenoid cavity and inferiorly to the anatomic neck of the humerus.",
+    "front": "Shoulder capsule attachments",
+    "hint": "Glenoid margin to anatomic neck"
+   },
+   {
+    "back": "The rotator cuff, the glenohumeral ligaments, and the coracohumeral ligament.",
+    "front": "What reinforces the shoulder capsule?",
+    "hint": "Cuff + two ligament groups"
+   },
+   {
+    "back": "A fibrocartilaginous rim that deepens the glenoid cavity; the cavity communicates with the subscapular bursa.",
+    "front": "Glenoid labrum",
+    "hint": "Deepens the socket"
+   },
+   {
+    "back": "Abduction and adduction, flexion and extension, circumduction and rotation.",
+    "front": "Shoulder movements",
+    "hint": "Ball-and-socket freedom"
+   },
+   {
+    "back": "Axillary, suprascapular, and lateral pectoral nerves.",
+    "front": "Shoulder joint nerve supply",
+    "hint": "Three nerves"
+   },
+   {
+    "back": "Branches of the suprascapular, anterior and posterior humeral circumflex, and scapular circumflex arteries.",
+    "front": "Shoulder joint blood supply",
+    "hint": "Circumflex arteries dominate"
+   },
+   {
+    "back": "Inferior or anterior dislocation stretches the fibrous capsule, avulses the glenoid labrum, and may injure the axillary nerve.",
+    "front": "Shoulder dislocation — direction and danger",
+    "hint": "Axillary nerve at risk"
+   },
+   {
+    "back": "Supraspinatus, infraspinatus, teres minor, and subscapularis tendons; they fuse with the capsule, keep the humeral head in the glenoid fossa, and stabilise the joint.",
+    "front": "Rotator cuff (SITS)",
+    "hint": "S-I-T-S"
+   },
+   {
+    "back": "Superior, middle, and inferior ligaments run from the supraglenoid tubercle region to the lesser tubercle and lower anatomic neck of the humerus.",
+    "front": "Glenohumeral ligaments",
+    "hint": "Superior, middle, inferior"
+   }
+  ],
+  "lectureMeta": "51:36 · Sternoclavicular joint, then shoulder joint, rotator cuff, bursae and dislocation",
+  "lectureParts": [
+   {
+    "label": "Sternoclavicular Joint — Classification and surfaces",
+    "start": 201,
+    "time": "3:21",
+    "videoId": "Qeke3htB4lQ"
+   },
+   {
+    "label": "Sternoclavicular Joint — Ligaments",
+    "start": 643,
+    "time": "10:43",
+    "videoId": "Qeke3htB4lQ"
+   },
+   {
+    "label": "Sternoclavicular Joint — Movements",
+    "start": 958,
+    "time": "15:58",
+    "videoId": "Qeke3htB4lQ"
+   },
+   {
+    "label": "Shoulder Joint — Classification and surfaces",
+    "start": 1065,
+    "time": "17:45",
+    "videoId": "Qeke3htB4lQ"
+   },
+   {
+    "label": "Shoulder Joint — Ligaments",
+    "start": 1541,
+    "time": "25:41",
+    "videoId": "Qeke3htB4lQ"
+   },
+   {
+    "label": "Rotator Cuff and Bursae",
+    "start": 1993,
+    "time": "33:13",
+    "videoId": "Qeke3htB4lQ"
+   },
+   {
+    "label": "Shoulder Joint — Dislocation and clinical anatomy",
+    "start": 2783,
+    "time": "46:23",
+    "videoId": "Qeke3htB4lQ"
+   }
+  ],
+  "lectureTitle": "Dr Ayman Khanfour — Shoulder Joint + Sternoclavicular Joint",
+  "lectureUrl": "https://www.youtube.com/watch?v=Qeke3htB4lQ&list=PL5Ituyh1PACJlFm_bGBUAGc9TRJHrbf1w",
+  "quiz": [
+   {
+    "answer": 1,
+    "options": [
+     "Synovial hinge",
+     "Double synovial plane (gliding)",
+     "Synovial pivot",
+     "Synovial saddle only",
+     "Fibrous syndesmosis"
+    ],
+    "q": "The sternoclavicular joint is classified as:",
+    "why": "The sheet describes it as a double synovial plane (gliding) joint united by the fibrous capsule."
+   },
+   {
+    "answer": 4,
+    "options": [
+     "Anterior sternoclavicular",
+     "Posterior sternoclavicular",
+     "Interclavicular",
+     "Costoclavicular",
+     "Coracoacromial"
+    ],
+    "q": "Which ligament does NOT reinforce the sternoclavicular joint?",
+    "why": "The coracoacromial ligament belongs to the shoulder region, not the sternoclavicular joint."
+   },
+   {
+    "answer": 2,
+    "options": [
+     "Hinge joint",
+     "Pivot joint",
+     "Ball-and-socket joint",
+     "Plane joint",
+     "Condylar joint"
+    ],
+    "q": "The shoulder joint is a synovial:",
+    "why": "It is a ball-and-socket joint between the glenoid cavity and the head of the humerus."
+   },
+   {
+    "answer": 1,
+    "options": [
+     "Surgical neck of humerus",
+     "Anatomic neck of humerus",
+     "Greater tubercle",
+     "Coracoid process",
+     "Acromion"
+    ],
+    "q": "The shoulder capsule is attached inferiorly to the:",
+    "why": "Superiorly to the glenoid margin, inferiorly to the anatomic neck."
+   },
+   {
+    "answer": 1,
+    "options": [
+     "Articular disc",
+     "Glenoid labrum",
+     "Rotator cuff",
+     "Coracohumeral ligament",
+     "Subacromial bursa"
+    ],
+    "q": "The glenoid cavity is deepened by the:",
+    "why": "The fibrocartilaginous glenoid labrum deepens the cavity."
+   },
+   {
+    "answer": 2,
+    "options": [
+     "Subacromial bursa",
+     "Subdeltoid bursa",
+     "Subscapular bursa",
+     "Olecranon bursa",
+     "Prepatellar bursa"
+    ],
+    "q": "The shoulder joint cavity communicates with the:",
+    "why": "The sheet states it communicates with the subscapular bursa."
+   },
+   {
+    "answer": 3,
+    "options": [
+     "Radial nerve",
+     "Ulnar nerve",
+     "Median nerve",
+     "Axillary nerve",
+     "Musculocutaneous nerve"
+    ],
+    "q": "Which nerve may be injured in anterior/inferior shoulder dislocation?",
+    "why": "Dislocation stretches the capsule, avulses the labrum, and may injure the axillary nerve."
+   },
+   {
+    "answer": 4,
+    "options": [
+     "Supraspinatus",
+     "Infraspinatus",
+     "Teres minor",
+     "Subscapularis",
+     "Deltoid"
+    ],
+    "q": "The rotator cuff is formed by tendons of all EXCEPT:",
+    "why": "SITS = supraspinatus, infraspinatus, teres minor, subscapularis. Deltoid is not part of the cuff."
+   },
+   {
+    "answer": 1,
+    "options": [
+     "Flex the elbow",
+     "Keep the humeral head in the glenoid fossa",
+     "Pronate the forearm",
+     "Elevate the clavicle",
+     "Extend the wrist"
+    ],
+    "q": "The main stabilising action of the rotator cuff is to:",
+    "why": "It keeps the head of the humerus in the glenoid fossa during movements."
+   },
+   {
+    "answer": 4,
+    "options": [
+     "Suprascapular",
+     "Anterior humeral circumflex",
+     "Posterior humeral circumflex",
+     "Scapular circumflex",
+     "Brachial artery directly"
+    ],
+    "q": "Which artery does NOT contribute to the shoulder joint supply in the sheet?",
+    "why": "Supply is from suprascapular, anterior/posterior humeral circumflex, and scapular circumflex branches."
+   }
+  ],
+  "stations": [
+   {
+    "ar": "المفصل القصي الترقوي ومفصل الكتف",
+    "en": "Sternoclavicular and Shoulder Joints",
+    "flashcardIdx": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "id": "scapula",
+    "img": "scapula",
+    "lecturePartIdx": [
+     0,
+     1,
+     2,
+     3,
+     6
+    ],
+    "originalPages": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26
+    ],
+    "quizIdx": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     9
+    ],
+    "summarySectionIdx": [
+     0,
+     1
+    ],
+    "translatedPages": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26
+    ]
+   },
+   {
+    "ar": "الكفة المدورة وأربطة الكتف",
+    "en": "Rotator Cuff and Shoulder Ligaments",
+    "flashcardIdx": [
+     10,
+     11
+    ],
+    "id": "humerus",
+    "img": "humerus",
+    "lecturePartIdx": [
+     4,
+     5
+    ],
+    "originalPages": [
+     27,
+     28,
+     29,
+     30
+    ],
+    "quizIdx": [
+     7,
+     8
+    ],
+    "summarySectionIdx": [
+     2
+    ],
+    "translatedPages": [
+     27,
+     28,
+     29,
+     30
+    ]
+   }
+  ],
+  "summary": {
+   "sections": [
+    {
+     "h": "Sternoclavicular Joint",
+     "rows": [
+      [
+       "Type",
+       "Double synovial plane (gliding) joint with a fibrous capsule"
+      ],
+      [
+       "Ligaments",
+       "Anterior and posterior sternoclavicular, interclavicular, and costoclavicular"
+      ]
+     ]
+    },
+    {
+     "h": "Shoulder (Glenohumeral) Joint",
+     "rows": [
+      [
+       "Type and surfaces",
+       "Synovial ball-and-socket; glenoid cavity and humeral head covered with hyaline cartilage"
+      ],
+      [
+       "Capsule",
+       "Glenoid margin above, anatomic neck of humerus below; reinforced by rotator cuff, glenohumeral and coracohumeral ligaments"
+      ],
+      [
+       "Labrum and movements",
+       "Glenoid labrum deepens the cavity, which communicates with the subscapular bursa; abduction/adduction, flexion/extension, circumduction, rotation"
+      ],
+      [
+       "Supply",
+       "Nerves: axillary, suprascapular, lateral pectoral. Arteries: suprascapular, anterior/posterior humeral circumflex, scapular circumflex"
+      ],
+      [
+       "Dislocation",
+       "Inferior or anterior; stretches capsule, avulses labrum, may injure axillary nerve"
+      ]
+     ]
+    },
+    {
+     "h": "Rotator Cuff and Ligaments",
+     "rows": [
+      [
+       "Rotator cuff (SITS)",
+       "Supraspinatus, infraspinatus, teres minor, subscapularis; fuses with capsule and keeps humeral head in glenoid fossa"
+      ],
+      [
+       "Glenohumeral ligaments",
+       "Superior, middle, and inferior, from supraglenoid region to lesser tubercle / lower anatomic neck"
+      ]
+     ]
+    }
+   ],
+   "title": "One-page sheet summary"
+  },
+  "title": "Joint and Ligament of the Upper Limb — Part 1",
+  "titleEn": "Joint and Ligament of the Upper Limb — Part 1 (Slides 1–30)",
+  "id": "sheet-03",
+  "originalUrl": "sheets/sheet-03/original.pdf.txt",
+  "originalPages": 30,
+  "originalAssets": "assets/original/sheet-03",
+  "translatedUrl": "sheets/sheet-03/translated.pdf.txt",
+  "translatedPages": 30,
+  "translatedAssets": "assets/translated/sheet-03",
+  "pages": 30
+ },
+ {
+  "compareBones": [
+   {
+    "attachments": "Humeroradial hinge at elbow, radial head pivot in annular ligament proximally, ulnar notch distally, radiocarpal condylar joint at wrist",
+    "bone": "Radius at elbow and wrist",
+    "clinical": "Pronation/supination depends on both radioulnar pivot joints"
+   },
+   {
+    "attachments": "Proximal row (scaphoid, lunate, rarely triquetrum) under radius/disk; midcarpal plane joint; trapezium forms saddle joint with first metacarpal",
+    "bone": "Carpal bones at wrist and hand",
+    "clinical": "Thumb saddle joint gives opposition-range movements: flexion/extension, abduction/adduction, circumduction"
+   }
+  ],
+  "flashcards": [
+   {
+    "back": "Extends between the greater and lesser tubercles and holds the tendon of the long head of biceps in the intertubercular groove.",
+    "front": "Transverse humeral ligament",
+    "hint": "Holds biceps tendon"
+   },
+   {
+    "back": "Extends from the coracoid process to the greater tubercle of the humerus.",
+    "front": "Coracohumeral ligament",
+    "hint": "Coracoid to greater tubercle"
+   },
+   {
+    "back": "Extends from the coracoid process to the acromion, forming part of the coracoacromial arch.",
+    "front": "Coracoacromial ligament",
+    "hint": "Coracoid to acromion"
+   },
+   {
+    "back": "From coracoid process to clavicle; consists of trapezoid and conoid ligaments.",
+    "front": "Coracoclavicular ligament",
+    "hint": "Trapezoid + conoid"
+   },
+   {
+    "back": "Between coracoacromial arch and supraspinatus; usually communicates with subdeltoid bursa and protects supraspinatus tendon from friction with acromion.",
+    "front": "Subacromial bursa",
+    "hint": "Protects supraspinatus"
+   },
+   {
+    "back": "Subdeltoid lies between deltoid and shoulder capsule and usually communicates with subacromial bursa. Subscapular lies between subscapularis tendon and neck of scapula and communicates with the shoulder joint cavity.",
+    "front": "Subdeltoid and subscapular bursae",
+    "hint": "One with subacromial, one with joint cavity"
+   },
+   {
+    "back": "Synovial hinge joint of humeroradial and humeroulnar joints allowing flexion and extension; it also includes the proximal radioulnar pivot joint within a common capsule.",
+    "front": "Elbow joint — type and parts",
+    "hint": "Hinge + pivot in one capsule"
+   },
+   {
+    "back": "Annular ligament, radial collateral ligament, and ulnar collateral ligament.",
+    "front": "Elbow ligaments",
+    "hint": "Annular + two collaterals"
+   },
+   {
+    "back": "Both are synovial pivot joints allowing pronation and supination. Proximally the radial head rotates within the annular ligament against the radial notch of ulna; distally the ulnar head meets the ulnar notch of radius.",
+    "front": "Proximal and distal radioulnar joints",
+    "hint": "Pivot = pronation/supination"
+   },
+   {
+    "back": "Synovial condylar joint: radius and articular disk above, proximal carpal row (scaphoid, lunate, rarely triquetrum) below; flexion/extension, abduction/adduction, circumduction.",
+    "front": "Wrist (radiocarpal) joint",
+    "hint": "Radius + disk over proximal row"
+   },
+   {
+    "back": "Midcarpal is a synovial plane joint between proximal and distal carpal rows (gliding). Thumb carpometacarpal is saddle (sellar) between trapezium and first metacarpal; medial four are plane gliding joints.",
+    "front": "Midcarpal and carpometacarpal joints",
+    "hint": "Thumb saddle, others plane"
+   },
+   {
+    "back": "Metacarpophalangeal joints are condyloid (flexion/extension, abduction/adduction); interphalangeal joints are hinge joints (flexion/extension).",
+    "front": "MCP and IP joints",
+    "hint": "Knuckles condyloid, fingers hinge"
+   }
+  ],
+  "lectureMeta": "Elbow and radioulnar joints 36:26, then wrist and small joints of the hand 22:43",
+  "lectureParts": [
+   {
+    "label": "Elbow Joint — Classification, surfaces and ligaments",
+    "start": 88,
+    "time": "1:28",
+    "videoId": "yFwiahZr1Ng"
+   },
+   {
+    "label": "Elbow Joint — Movements",
+    "start": 950,
+    "time": "15:50",
+    "videoId": "yFwiahZr1Ng"
+   },
+   {
+    "label": "Proximal Radioulnar Joint",
+    "start": 1052,
+    "time": "17:32",
+    "videoId": "yFwiahZr1Ng"
+   },
+   {
+    "label": "Distal Radioulnar Joint",
+    "start": 1670,
+    "time": "27:50",
+    "videoId": "yFwiahZr1Ng"
+   },
+   {
+    "label": "Wrist Joint — Classification, surfaces and ligaments",
+    "start": 101,
+    "time": "1:41",
+    "videoId": "mMNWQeTea0A"
+   },
+   {
+    "label": "Wrist Joint — Movements",
+    "start": 732,
+    "time": "12:12",
+    "videoId": "mMNWQeTea0A"
+   },
+   {
+    "label": "Carpometacarpal Joints",
+    "start": 858,
+    "time": "14:18",
+    "videoId": "mMNWQeTea0A"
+   },
+   {
+    "label": "Metacarpophalangeal and Interphalangeal Joints",
+    "start": 1001,
+    "time": "16:41",
+    "videoId": "mMNWQeTea0A"
+   }
+  ],
+  "lectureTitle": "Dr Ayman Khanfour — Elbow, Radioulnar, Wrist and Hand Joints",
+  "lectureUrl": "https://www.youtube.com/watch?v=yFwiahZr1Ng&list=PL5Ituyh1PACJlFm_bGBUAGc9TRJHrbf1w",
+  "quiz": [
+   {
+    "answer": 1,
+    "options": [
+     "Short head of biceps",
+     "Long head of biceps",
+     "Triceps",
+     "Supraspinatus",
+     "Subscapularis"
+    ],
+    "q": "The transverse humeral ligament holds which tendon in the intertubercular groove?",
+    "why": "It holds the tendon of the long head of biceps between the greater and lesser tubercles."
+   },
+   {
+    "answer": 0,
+    "options": [
+     "Trapezoid and conoid ligaments",
+     "Annular and radial collateral ligaments",
+     "Glenohumeral ligaments",
+     "Radial and ulnar collateral ligaments",
+     "Dorsal and palmar radiocarpal ligaments"
+    ],
+    "q": "The coracoclavicular ligament consists of:",
+    "why": "Trapezoid plus conoid parts form the coracoclavicular ligament."
+   },
+   {
+    "answer": 2,
+    "options": [
+     "Infraspinatus",
+     "Teres minor",
+     "Supraspinatus",
+     "Subscapularis",
+     "Long head of triceps"
+    ],
+    "q": "The subacromial bursa protects which tendon from friction with the acromion?",
+    "why": "It lies between the coracoacromial arch and supraspinatus muscle/tendon."
+   },
+   {
+    "answer": 2,
+    "options": [
+     "Subacromial",
+     "Subdeltoid",
+     "Subscapular",
+     "Olecranon",
+     "Prepatellar"
+    ],
+    "q": "Which bursa communicates with the synovial cavity of the shoulder joint?",
+    "why": "The subscapular bursa communicates with the shoulder joint cavity."
+   },
+   {
+    "answer": 1,
+    "options": [
+     "Pronation and supination",
+     "Flexion and extension",
+     "Abduction and adduction",
+     "Circumduction only",
+     "Rotation only"
+    ],
+    "q": "The elbow joint allows mainly:",
+    "why": "It is a synovial hinge joint allowing flexion and extension."
+   },
+   {
+    "answer": 2,
+    "options": [
+     "Shoulder joint",
+     "Elbow hinge only",
+     "Radioulnar pivot joints",
+     "Midcarpal joint",
+     "Interphalangeal joints"
+    ],
+    "q": "Pronation and supination occur at the:",
+    "why": "Proximal and distal radioulnar joints are synovial pivot joints for pronation/supination."
+   },
+   {
+    "answer": 1,
+    "options": [
+     "Ulnar collateral ligament",
+     "Annular ligament",
+     "Coracoclavicular ligament",
+     "Transverse humeral ligament",
+     "Palmar radiocarpal ligament"
+    ],
+    "q": "The proximal radioulnar joint is held by the:",
+    "why": "The radial head rotates within the encircling annular ligament."
+   },
+   {
+    "answer": 3,
+    "options": [
+     "Hinge joint",
+     "Pivot joint",
+     "Plane joint",
+     "Condylar joint",
+     "Ball-and-socket joint"
+    ],
+    "q": "The wrist joint is a synovial:",
+    "why": "Radiocarpal joint is synovial condylar, formed by radius/articular disk and proximal carpal row."
+   },
+   {
+    "answer": 2,
+    "options": [
+     "Plane",
+     "Hinge",
+     "Saddle (sellar)",
+     "Pivot",
+     "Ball-and-socket"
+    ],
+    "q": "The thumb carpometacarpal joint between trapezium and first metacarpal is:",
+    "why": "It is a saddle joint allowing flexion/extension, abduction/adduction, and circumduction."
+   },
+   {
+    "answer": 1,
+    "options": [
+     "Condyloid joints",
+     "Hinge joints",
+     "Plane joints",
+     "Saddle joints",
+     "Pivot joints"
+    ],
+    "q": "Interphalangeal joints are:",
+    "why": "IP joints are hinge joints allowing flexion and extension; MCP joints are condyloid."
+   }
+  ],
+  "stations": [
+   {
+    "ar": "أربطة وأجربة الكتف والمرفق والمفصلان الكعبريان الزنديان",
+    "en": "Shoulder Ligaments, Bursae, Elbow and Radioulnar Joints",
+    "flashcardIdx": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "id": "radius-ulna",
+    "img": "radius-ulna",
+    "lecturePartIdx": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "originalPages": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "quizIdx": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "summarySectionIdx": [
+     0,
+     1
+    ],
+    "translatedPages": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ]
+   },
+   {
+    "ar": "مفاصل الرسغ واليد",
+    "en": "Wrist and Hand Joints",
+    "flashcardIdx": [
+     9,
+     10,
+     11
+    ],
+    "id": "hand",
+    "img": "hand",
+    "lecturePartIdx": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "originalPages": [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ],
+    "quizIdx": [
+     7,
+     8,
+     9
+    ],
+    "summarySectionIdx": [
+     2
+    ],
+    "translatedPages": [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ]
+   }
+  ],
+  "summary": {
+   "sections": [
+    {
+     "h": "Shoulder Ligaments and Bursae",
+     "rows": [
+      [
+       "Ligaments",
+       "Transverse humeral holds long head of biceps; coracohumeral coracoid to greater tubercle; coracoacromial coracoid to acromion; coracoclavicular = trapezoid + conoid"
+      ],
+      [
+       "Bursae",
+       "Subacromial protects supraspinatus and usually communicates with subdeltoid; subscapular communicates with shoulder joint cavity"
+      ]
+     ]
+    },
+    {
+     "h": "Elbow and Radioulnar Joints",
+     "rows": [
+      [
+       "Elbow",
+       "Synovial hinge (humeroradial + humeroulnar) for flexion/extension, with proximal radioulnar pivot in common capsule; ligaments: annular, radial collateral, ulnar collateral"
+      ],
+      [
+       "Radioulnar",
+       "Proximal and distal synovial pivot joints for pronation/supination; radial head rotates in annular ligament"
+      ]
+     ]
+    },
+    {
+     "h": "Wrist and Hand Joints",
+     "rows": [
+      [
+       "Wrist",
+       "Synovial condylar: radius + articular disk over scaphoid, lunate, rarely triquetrum; flexion/extension, abduction/adduction, circumduction"
+      ],
+      [
+       "Midcarpal / CMC",
+       "Midcarpal plane gliding between carpal rows; thumb CMC saddle, medial four CMC plane"
+      ],
+      [
+       "MCP / IP",
+       "MCP condyloid; IP hinge"
+      ]
+     ]
+    }
+   ],
+   "title": "One-page sheet summary"
+  },
+  "title": "Joint and Ligament of the Upper Limb — Part 2",
+  "titleEn": "Joint and Ligament of the Upper Limb — Part 2 (Slides 31–60)",
+  "id": "sheet-04",
+  "originalUrl": "sheets/sheet-04/original.pdf.txt",
+  "originalPages": 30,
+  "originalAssets": "assets/original/sheet-04",
+  "translatedUrl": "sheets/sheet-04/translated.pdf.txt",
+  "translatedPages": 30,
+  "translatedAssets": "assets/translated/sheet-04",
+  "pages": 30
+ },
+ {
+  "compareBones": [
+   {
+    "attachments": "Dorsal venous network, lateral forearm/arm, deltopectoral triangle, pierces costocoracoid membrane to axillary vein; lateral lymphatics accompany it",
+    "bone": "Cephalic vein (lateral)",
+    "clinical": "Connected to basilic by median cubital vein in front of elbow"
+   },
+   {
+    "attachments": "Dorsal venous arch, ulnar forearm with medial antebrachial cutaneous nerve, anterior to medial epicondyle, joins brachial veins forming axillary vein; medial lymphatics accompany it",
+    "bone": "Basilic vein (medial)",
+    "clinical": "Median cubital vein over bicipital aponeurosis protects brachial artery during IV access"
+   }
+  ],
+  "flashcards": [
+   {
+    "back": "From cervical plexus (C3, C4); supplies skin over upper pectoral, deltoid, and outer trapezius areas.",
+    "front": "Supraclavicular nerve",
+    "hint": "C3, C4"
+   },
+   {
+    "back": "Both arise from the medial cord of the brachial plexus; they supply the medial arm and medial forearm respectively.",
+    "front": "Medial brachial and medial antebrachial cutaneous nerves",
+    "hint": "Medial cord = medial side"
+   },
+   {
+    "back": "Lateral brachial arises from axillary nerve (lateral arm); lateral antebrachial arises from musculocutaneous nerve (lateral forearm).",
+    "front": "Lateral brachial and lateral antebrachial cutaneous nerves",
+    "hint": "Axillary above, musculocutaneous below"
+   },
+   {
+    "back": "Arise from the radial nerve and supply posterior arm and posterior forearm.",
+    "front": "Posterior brachial and antebrachial cutaneous nerves",
+    "hint": "Radial = posterior"
+   },
+   {
+    "back": "Lateral cutaneous branch of the second intercostal nerve from the second intercostal space; may communicate with medial brachial cutaneous nerve.",
+    "front": "Intercostobrachial nerve",
+    "hint": "T2"
+   },
+   {
+    "back": "Radial continuation of dorsal venous network, lateral side, connected to basilic by median cubital vein, ascends lateral to biceps, pierces brachial fascia, lies in deltopectoral triangle, pierces costocoracoid membrane, ends in axillary vein.",
+    "front": "Cephalic vein course",
+    "hint": "Lateral vein to axillary"
+   },
+   {
+    "back": "From dorsal venous arch of hand, with medial antebrachial cutaneous nerve along ulnar forearm, anterior to medial epicondyle, pierces deep fascia of arm and joins brachial veins to form axillary vein at lower border of teres major.",
+    "front": "Basilic vein course",
+    "hint": "Medial vein, forms axillary"
+   },
+   {
+    "back": "Connects cephalic to basilic over cubital fossa, superficial to bicipital aponeurosis, separating it from brachial artery which is vulnerable during IV injections and blood transfusion.",
+    "front": "Median cubital vein — danger",
+    "hint": "Aponeurosis protects artery"
+   },
+   {
+    "back": "Arises in palmar venous network, ascends front of forearm, terminates in median cubital or basilic vein.",
+    "front": "Median antebrachial vein",
+    "hint": "Palmar network upward"
+   },
+   {
+    "back": "Formed by dorsal metacarpal veins receiving dorsal digital veins; continues proximally as cephalic and basilic veins.",
+    "front": "Dorsal venous network",
+    "hint": "Source of both main veins"
+   },
+   {
+    "back": "Accompanies basilic vein, passes through cubital/supratrochlear nodes, enters lateral axillary nodes, then central, then apical axillary nodes.",
+    "front": "Medial lymphatic group",
+    "hint": "With basilic vein"
+   },
+   {
+    "back": "Accompanies cephalic vein, drains to lateral axillary nodes and deltopectoral (infraclavicular) node, then to apical nodes.",
+    "front": "Lateral lymphatic group",
+    "hint": "With cephalic vein"
+   }
+  ],
+  "lectureMeta": "Cutaneous nerves 28:04, veins 24:29, lymphatics 14:47",
+  "lectureParts": [
+   {
+    "label": "Cutaneous Nerves of Arm",
+    "start": 330,
+    "time": "5:30",
+    "videoId": "05hfBTKg6FM"
+   },
+   {
+    "label": "Cutaneous Nerves of Forearm",
+    "start": 873,
+    "time": "14:33",
+    "videoId": "05hfBTKg6FM"
+   },
+   {
+    "label": "Superficial Veins — Dorsal Venous Network",
+    "start": 155,
+    "time": "2:35",
+    "videoId": "4me9sXhuWbM"
+   },
+   {
+    "label": "Cephalic and Basilic Veins",
+    "start": 348,
+    "time": "5:48",
+    "videoId": "4me9sXhuWbM"
+   },
+   {
+    "label": "Median Cubital Vein — Clinical anatomy",
+    "start": 819,
+    "time": "13:39",
+    "videoId": "4me9sXhuWbM"
+   },
+   {
+    "label": "Lymphatics of Fingers and Palm",
+    "start": 122,
+    "time": "2:02",
+    "videoId": "sw-mqZJIP3M"
+   },
+   {
+    "label": "Medial and Lateral Lymph Vessel Groups",
+    "start": 223,
+    "time": "3:43",
+    "videoId": "sw-mqZJIP3M"
+   },
+   {
+    "label": "Axillary Lymph Nodes",
+    "start": 465,
+    "time": "7:45",
+    "videoId": "sw-mqZJIP3M"
+   }
+  ],
+  "lectureTitle": "Dr Ayman Khanfour — Cutaneous Nerves, Veins and Lymphatics of the Upper Limb",
+  "lectureUrl": "https://www.youtube.com/watch?v=05hfBTKg6FM&list=PL5Ituyh1PACJlFm_bGBUAGc9TRJHrbf1w",
+  "quiz": [
+   {
+    "answer": 1,
+    "options": [
+     "Medial cord",
+     "Cervical plexus C3, C4",
+     "Axillary nerve",
+     "Radial nerve",
+     "Second intercostal nerve"
+    ],
+    "q": "The supraclavicular nerve arises from:",
+    "why": "Cervical plexus C3, C4, supplying upper pectoral, deltoid, and outer trapezius skin."
+   },
+   {
+    "answer": 2,
+    "options": [
+     "Lateral cord",
+     "Posterior cord",
+     "Medial cord",
+     "Cervical plexus",
+     "Radial nerve"
+    ],
+    "q": "Medial brachial and medial antebrachial cutaneous nerves arise from the:",
+    "why": "Both are branches of the medial cord of the brachial plexus."
+   },
+   {
+    "answer": 3,
+    "options": [
+     "Axillary nerve",
+     "Radial nerve",
+     "Ulnar nerve",
+     "Musculocutaneous nerve",
+     "Median nerve"
+    ],
+    "q": "The lateral antebrachial cutaneous nerve is a branch of the:",
+    "why": "It arises from musculocutaneous nerve and supplies lateral forearm."
+   },
+   {
+    "answer": 0,
+    "options": [
+     "Radial nerve",
+     "Axillary nerve",
+     "Medial cord",
+     "Cervical plexus",
+     "Intercostal nerve"
+    ],
+    "q": "Posterior cutaneous nerves of arm and forearm arise from the:",
+    "why": "Radial nerve gives posterior brachial and antebrachial cutaneous nerves."
+   },
+   {
+    "answer": 1,
+    "options": [
+     "First intercostal nerve",
+     "Second intercostal nerve",
+     "Third intercostal nerve",
+     "Axillary nerve",
+     "Suprascapular nerve"
+    ],
+    "q": "The intercostobrachial nerve is the lateral cutaneous branch of the:",
+    "why": "It emerges from the second intercostal space and may communicate with medial brachial cutaneous nerve."
+   },
+   {
+    "answer": 2,
+    "options": [
+     "Basilic vein",
+     "Brachial vein",
+     "Axillary vein",
+     "Median cubital vein",
+     "Subclavian vein directly in the sheet"
+    ],
+    "q": "The cephalic vein ends in the:",
+    "why": "After piercing the costocoracoid membrane of clavipectoral fascia it ends in axillary vein."
+   },
+   {
+    "answer": 1,
+    "options": [
+     "Pectoralis major",
+     "Teres major",
+     "Deltoid",
+     "Biceps brachii",
+     "Coracobrachialis"
+    ],
+    "q": "The basilic vein joins brachial veins to form axillary vein at the lower border of:",
+    "why": "At the lower border of teres major muscle."
+   },
+   {
+    "answer": 1,
+    "options": [
+     "Deep fascia of arm",
+     "Bicipital aponeurosis",
+     "Clavipectoral fascia",
+     "Annular ligament",
+     "Palmar aponeurosis"
+    ],
+    "q": "During IV injection in the cubital fossa, the brachial artery is protected by the:",
+    "why": "Median cubital vein lies superficial to bicipital aponeurosis, separating it from brachial artery."
+   },
+   {
+    "answer": 1,
+    "options": [
+     "Cephalic vein",
+     "Basilic vein",
+     "Median cubital vein",
+     "Axillary artery",
+     "Radial nerve"
+    ],
+    "q": "The medial lymphatic group accompanies the:",
+    "why": "It accompanies basilic vein through cubital/supratrochlear nodes to lateral axillary nodes."
+   },
+   {
+    "answer": 2,
+    "options": [
+     "Cubital nodes only",
+     "Supratrochlear nodes only",
+     "Deltopectoral (infraclavicular) node",
+     "Cervical nodes",
+     "Inguinal nodes"
+    ],
+    "q": "The lateral lymphatic group also drains into the:",
+    "why": "With cephalic vein to lateral axillary nodes and deltopectoral node, then apical nodes."
+   }
+  ],
+  "stations": [
+   {
+    "ar": "الأعصاب الجلدية",
+    "en": "Cutaneous Nerves",
+    "flashcardIdx": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "id": "humerus",
+    "img": "humerus",
+    "lecturePartIdx": [
+     0,
+     1
+    ],
+    "originalPages": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "quizIdx": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "summarySectionIdx": [
+     0
+    ],
+    "translatedPages": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   {
+    "ar": "الأوردة السطحية",
+    "en": "Superficial Veins",
+    "flashcardIdx": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "id": "radius-ulna",
+    "img": "radius-ulna",
+    "lecturePartIdx": [
+     2,
+     3,
+     4
+    ],
+    "originalPages": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "quizIdx": [
+     5,
+     6,
+     7
+    ],
+    "summarySectionIdx": [
+     1
+    ],
+    "translatedPages": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   {
+    "ar": "اللمفاويات السطحية",
+    "en": "Superficial Lymphatics",
+    "flashcardIdx": [
+     10,
+     11
+    ],
+    "id": "hand",
+    "img": "hand",
+    "lecturePartIdx": [
+     5,
+     6,
+     7
+    ],
+    "originalPages": [
+     21,
+     22,
+     23,
+     24,
+     25,
+     26
+    ],
+    "quizIdx": [
+     8,
+     9
+    ],
+    "summarySectionIdx": [
+     2
+    ],
+    "translatedPages": [
+     21,
+     22,
+     23,
+     24,
+     25,
+     26
+    ]
+   }
+  ],
+  "summary": {
+   "sections": [
+    {
+     "h": "Cutaneous Nerves",
+     "rows": [
+      [
+       "Supraclavicular",
+       "Cervical plexus C3, C4; upper pectoral, deltoid, outer trapezius skin"
+      ],
+      [
+       "Medial side",
+       "Medial brachial + medial antebrachial from medial cord"
+      ],
+      [
+       "Lateral side",
+       "Lateral brachial from axillary; lateral antebrachial from musculocutaneous"
+      ],
+      [
+       "Posterior + T2",
+       "Posterior brachial/antebrachial from radial; intercostobrachial is lateral cutaneous branch of 2nd intercostal nerve"
+      ]
+     ]
+    },
+    {
+     "h": "Superficial Veins",
+     "rows": [
+      [
+       "Cephalic",
+       "Lateral, from dorsal venous network to axillary vein through deltopectoral triangle and costocoracoid membrane"
+      ],
+      [
+       "Basilic",
+       "Medial/ulnar, anterior to medial epicondyle, joins brachial veins forming axillary vein at lower border of teres major"
+      ],
+      [
+       "Median cubital / antebrachial",
+       "Median cubital connects cephalic to basilic over bicipital aponeurosis; median antebrachial from palmar network to median cubital or basilic"
+      ],
+      [
+       "Dorsal venous network",
+       "Dorsal metacarpal + digital veins continuing as cephalic and basilic"
+      ]
+     ]
+    },
+    {
+     "h": "Superficial Lymphatics",
+     "rows": [
+      [
+       "Finger lymphatics",
+       "Drain to dorsal and palmar plexuses forming medial and lateral lymph vessels"
+      ],
+      [
+       "Medial group",
+       "With basilic vein via cubital/supratrochlear nodes to lateral, central, then apical axillary nodes"
+      ],
+      [
+       "Lateral group",
+       "With cephalic vein to lateral axillary and deltopectoral nodes, then apical nodes"
+      ]
+     ]
+    }
+   ],
+   "title": "One-page sheet summary"
+  },
+  "title": "Cutaneous Nerves, Superficial Veins and Lymphatics of the Upper Limb",
+  "titleEn": "Cutaneous Nerves, Superficial Veins and Lymphatics of the Upper Limb",
+  "id": "sheet-05",
+  "originalUrl": "sheets/sheet-05/original.pdf.txt",
+  "originalPages": 26,
+  "originalAssets": "assets/original/sheet-05",
+  "translatedUrl": "sheets/sheet-05/translated.pdf.txt",
+  "translatedPages": 26,
+  "translatedAssets": "assets/translated/sheet-05",
+  "pages": 26
  }
 ]
